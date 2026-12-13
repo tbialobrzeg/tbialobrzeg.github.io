@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: reference/base-principles</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="zasady-bazowe-architektury">Zasady bazowe architektury</h1>
+<p><strong>Spis treści</strong></p>
+<ul>
+<li><a href="#tabela-zasad-w-ramie">Tabela zasad w ramie</a></li>
+<li><a href="#lista">Lista</a></li>
+<li><a href="#opis-zasad">Opis zasad</a></li>
+<li><a href="#spos%C3%B3b-sprawdzenia-i-brak-mechanizmu">Sposób sprawdzenia i brak mechanizmu</a></li>
+</ul>
+<p>Zasady bazowe obowiązują każdy produkt, zanim jego rama wybierze szczegółowe
+podejścia (np. maszynę stanów, obserwatory, architekturę zdarzeń). Nie są
+podejściem z katalogu: każde podejście z katalogu realizuje je na swój sposób.
+Rama produktu nie przepisuje tej listy, tylko w sekcji 2 mówi dla każdej
+zasady, <strong>jak działa w tej ramie</strong> albo <strong>dlaczego jej nie dotyczy</strong>, oraz
+<strong>jak jest sprawdzana</strong> (tabela niżej).</p>
+<p>Zasada stosowana jest w zakresie, w jakim ma sens w danej ramie. „Nie dotyczy”
+jest poprawnym wpisem, gdy ma powód wynikający z natury produktu albo
+wybranego podejścia; brak wpisu nie jest.</p>
+<h2 id="tabela-zasad-w-ramie">Tabela zasad w ramie</h2>
+<p>Sekcja 2 dokumentu architektury zaczyna się tabelą <em>zasada</em> | <em>jak działa w tej
+ramie albo dlaczego nie dotyczy</em> | <em>sposób sprawdzenia</em>, z wierszem na każdą
+zasadę z listy niżej.</p>
+<ul>
+<li>W części koncepcyjnej kolumna „jak działa” mówi pojęciami wybranych koncepcji
+(przykład: „<code>BP-D</code>: obserwator zna magazyn, magazyn nie zna obserwatora”).</li>
+<li>Sposób sprawdzenia uzupełniasz w etapie 11 (sekcja „Sposób sprawdzenia i
+brak mechanizmu” niżej).</li>
+<li>Przykład „nie dotyczy” z powodem: „<code>BP-L</code>: potok bez podmienianych etapów,
+jedna implementacja każdego kontraktu”.</li>
+</ul>
+<p><strong>Rama sprzed zasad bazowych</strong> (bez ich tabeli na początku sekcji 2) dostaje tę
+tabelę przy swojej najbliższej zmianie, w tej samej procedurze i z tą samą
+zgodą Tomasza; naruszenia zasad w istniejącym kodzie zapisujesz jako zadania
+albo uwagi, jak inne rozbieżności kodu z ramą.</p>
+<h2 id="lista">Lista</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Zasada</th>
+<th>Co znaczy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>BP-S</code></td>
+<td>Single Responsibility (SOLID, jedna odpowiedzialność)</td>
+<td>moduł, komponent i funkcja mają jeden powód do zmiany</td>
+</tr>
+<tr>
+<td><code>BP-O</code></td>
+<td>Open/Closed (SOLID, otwarte na rozszerzenie)</td>
+<td>przewidywalny rodzaj zmiany dodaje nowy element zamiast zmieniać działający</td>
+</tr>
+<tr>
+<td><code>BP-L</code></td>
+<td>Liskov Substitution (SOLID, podmienialność)</td>
+<td>każda implementacja kontraktu spełnia ten sam kontrakt i może zastąpić inną</td>
+</tr>
+<tr>
+<td><code>BP-I</code></td>
+<td>Interface Segregation (SOLID, wąskie interfejsy)</td>
+<td>kontrakt daje użytkownikowi tylko to, czego ten potrzebuje</td>
+</tr>
+<tr>
+<td><code>BP-D</code></td>
+<td>Dependency Inversion (SOLID, odwrócenie zależności)</td>
+<td>rdzeń zależy od abstrakcji, którą sam definiuje, a nie od platformy, frameworka ani I/O</td>
+</tr>
+<tr>
+<td><code>BP-SoC</code></td>
+<td>Separation of Concerns (rozdzielenie odpowiedzialności)</td>
+<td>domena, stan, interfejs i infrastruktura są oddzielone</td>
+</tr>
+<tr>
+<td><code>BP-ACY</code></td>
+<td>Acyclic Dependencies (brak cykli)</td>
+<td>graf zależności modułów nie ma cykli</td>
+</tr>
+<tr>
+<td><code>BP-SSOT</code></td>
+<td>Single Source of Truth (jedno źródło prawdy)</td>
+<td>każda dana i każda reguła ma jednego właściciela; reszta ją wylicza albo czyta</td>
+</tr>
+<tr>
+<td><code>BP-COMP</code></td>
+<td>Composition over Inheritance (kompozycja zamiast dziedziczenia)</td>
+<td>zachowanie składa się z części, dziedziczenie tylko dla prawdziwej relacji „jest rodzajem”</td>
+</tr>
+<tr>
+<td><code>BP-NGS</code></td>
+<td>No Global Mutable State (brak globalnego stanu zmiennego)</td>
+<td>stan ma właściciela podanego przez punkt startowy; bez zmiennych globalnych i singletonów</td>
+</tr>
+<tr>
+<td><code>BP-YAGNI</code></td>
+<td>Nic na zapas</td>
+<td>element istnieje, bo wymaga go wymaganie albo scenariusz jakości (test usunięcia, reguła dwóch adapterów)</td>
+</tr>
+</tbody></table>
+<h2 id="opis-zasad">Opis zasad</h2>
+<p>Każda zasada ma: kiedy zwykle nie dotyczy, przykład dobry i zły (ogólny, nie z
+konkretnego produktu) oraz typowy sposób sprawdzenia. Sposób sprawdzenia
+konkretnego produktu wybiera jego rama.</p>
+<h3 id="bp-s--single-responsibility">BP-S — Single Responsibility</h3>
+<ul>
+<li><strong>Nie dotyczy:</strong> praktycznie zawsze dotyczy; zmienia się tylko jednostka
+(moduł, klasa, funkcja).</li>
+<li><strong>Dobrze:</strong> funkcja wylicza cenę koszyka, a osobna formatuje ją do wyświetlenia.</li>
+<li><strong>Źle:</strong> komponent zapisu pliku sam decyduje, jaki komunikat pokazać
+użytkownikowi.</li>
+<li><strong>Sprawdzenie:</strong> przybliżenie — długość pliku (<code>architecture check</code>),
+długość i złożoność funkcji (lint); całość — przegląd.</li>
+</ul>
+<h3 id="bp-o--openclosed">BP-O — Open/Closed</h3>
+<ul>
+<li><strong>Nie dotyczy:</strong> gdy rodzaj przyszłej zmiany nie jest przewidywalny; wtedy
+abstrakcja na zapas łamie <code>BP-YAGNI</code>. Rama nazywa rodzaje zmian, które mają
+być rozszerzeniem (zwykle ze scenariusza zmiany w sekcji 1).</li>
+<li><strong>Dobrze:</strong> nowy rodzaj eksportu to nowy adapter zarejestrowany w punkcie
+startowym, bez zmiany istniejących.</li>
+<li><strong>Źle:</strong> każdy nowy rodzaj eksportu dopisuje gałąź w jednej funkcji <code>switch</code>
+w rdzeniu.</li>
+<li><strong>Sprawdzenie:</strong> przegląd projektu zmiany (czy przewidziany rodzaj zmiany
+dodaje element); metryka zakresu zmiany scenariusza zmiany.</li>
+</ul>
+<h3 id="bp-l--liskov-substitution">BP-L — Liskov Substitution</h3>
+<ul>
+<li><strong>Nie dotyczy:</strong> gdy kontrakt ma jedną implementację i nie ma scenariusza
+wymiany (np. potok funkcji bez podmienianych etapów).</li>
+<li><strong>Dobrze:</strong> dwa adaptery magazynu przechodzą ten sam test kontraktu portu.</li>
+<li><strong>Źle:</strong> adapter testowy zwraca pustą listę tam, gdzie prawdziwy rzuca błąd,
+więc rdzeń nie obsługuje błędu.</li>
+<li><strong>Sprawdzenie:</strong> jeden test kontraktu uruchamiany na każdej implementacji.</li>
+</ul>
+<h3 id="bp-i--interface-segregation">BP-I — Interface Segregation</h3>
+<ul>
+<li><strong>Nie dotyczy:</strong> kontrakt z jednym użytkownikiem, który używa całości.</li>
+<li><strong>Dobrze:</strong> interfejs czyta stan przez widok magazynu tylko do odczytu
+(selektor), a zmienia go osobnymi akcjami; to części API jednego komponentu,
+nie osobne porty (port wymaga reguły dwóch adapterów, <code>BP-YAGNI</code>).</li>
+<li><strong>Źle:</strong> każdy komponent dostaje cały obiekt usług aplikacji.</li>
+<li><strong>Sprawdzenie:</strong> przegląd; przybliżenie — reguła zależności, że moduł
+importuje tylko wskazane interfejsy (widok, akcje).</li>
+</ul>
+<h3 id="bp-d--dependency-inversion">BP-D — Dependency Inversion</h3>
+<ul>
+<li><strong>Nie dotyczy:</strong> rzadko; skrypt jednorazowy bez rdzenia.</li>
+<li><strong>Dobrze:</strong> rdzeń definiuje port zapisu, a dwa adaptery platform go
+realizują; punkt startowy łączy rdzeń z adapterem. Port powstaje tylko
+według reguły dwóch adapterów (<code>BP-YAGNI</code>); bez niej rdzeń dostaje wartości
+od wołającego (np. bieżący czas jako argument) i też nie importuje I/O.</li>
+<li><strong>Źle:</strong> domena importuje bibliotekę HTTP albo framework UI.</li>
+<li><strong>Sprawdzenie:</strong> reguła zależności sprawdzana narzędziem portu
+<code>dependencies</code> (rdzeń nie importuje modułów I/O, sieci, UI, frameworka).</li>
+</ul>
+<h3 id="bp-soc--separation-of-concerns">BP-SoC — Separation of Concerns</h3>
+<ul>
+<li><strong>Nie dotyczy:</strong> praktycznie zawsze dotyczy.</li>
+<li><strong>Dobrze:</strong> reguły gry są w domenie, a ekran tylko pokazuje stan i wysyła akcje.</li>
+<li><strong>Źle:</strong> ekran sam liczy reguły gry i zmienia stan z pominięciem domeny.</li>
+<li><strong>Sprawdzenie:</strong> układ kodu (sekcja 9) i reguły zależności (sekcja 11).</li>
+</ul>
+<h3 id="bp-acy--acyclic-dependencies">BP-ACY — Acyclic Dependencies</h3>
+<ul>
+<li><strong>Nie dotyczy:</strong> nigdy.</li>
+<li><strong>Dobrze:</strong> typ potrzebny dwóm modułom leży w trzecim, który oba importują.</li>
+<li><strong>Źle:</strong> moduł zamówień importuje moduł klientów, a ten importuje moduł
+zamówień.</li>
+<li><strong>Sprawdzenie:</strong> <code>architecture check</code> (cykle importów); między jednostkami
+wdrożenia — test kontraktu.</li>
+</ul>
+<h3 id="bp-ssot--single-source-of-truth">BP-SSOT — Single Source of Truth</h3>
+<ul>
+<li><strong>Nie dotyczy:</strong> nigdy; zmienia się tylko, czego dotyczy (dane, reguła,
+konfiguracja).</li>
+<li><strong>Dobrze:</strong> suma punktów jest wyliczana ze stanu planszy.</li>
+<li><strong>Źle:</strong> suma jest zapisana obok planszy i aktualizowana osobno.</li>
+<li><strong>Sprawdzenie:</strong> model danych bez pól wyliczalnych (etap 6); przegląd;
+przybliżenie — narzędzie duplikacji kodu.</li>
+</ul>
+<h3 id="bp-comp--composition-over-inheritance">BP-COMP — Composition over Inheritance</h3>
+<ul>
+<li><strong>Nie dotyczy:</strong> język albo framework bez dziedziczenia; framework, który
+wymaga dziedziczenia klasy bazowej (wtedy dziedziczenie tylko na tej granicy).</li>
+<li><strong>Dobrze:</strong> wróg składa się z ruchu i ataku podanych jako części.</li>
+<li><strong>Źle:</strong> hierarchia <code>Enemy</code> → <code>FlyingEnemy</code> → <code>FlyingShootingEnemy</code>.</li>
+<li><strong>Sprawdzenie:</strong> przegląd; przybliżenie — lint głębokości dziedziczenia.</li>
+</ul>
+<h3 id="bp-ngs--no-global-mutable-state">BP-NGS — No Global Mutable State</h3>
+<ul>
+<li><strong>Nie dotyczy:</strong> stan, którego właścicielem jest platforma (np. ustawienia
+procesu), czytany przez jeden adapter.</li>
+<li><strong>Dobrze:</strong> magazyn stanu tworzy punkt startowy i podaje go komponentom.</li>
+<li><strong>Źle:</strong> komponent importuje singleton magazynu i zmienia go z dowolnego miejsca.</li>
+<li><strong>Sprawdzenie:</strong> lint (zmienne globalne modułu, singletony), gdzie język na
+to pozwala; całość — przegląd.</li>
+</ul>
+<h3 id="bp-yagni--nic-na-zapas">BP-YAGNI — Nic na zapas</h3>
+<ul>
+<li><strong>Nie dotyczy:</strong> nigdy.</li>
+<li><strong>Dobrze:</strong> jedna reguła wyliczenia rabatu jest zwykłą funkcją rdzenia; interfejs
+strategii powstaje dopiero, gdy scenariusz zmiany nazwie drugą regułę. Dla
+I/O bez drugiego adaptera nie ma portu, a rdzeń dalej go nie importuje:
+wołający woła jedyną implementację i podaje rdzeniowi wynik (<code>BP-D</code>).</li>
+<li><strong>Źle:</strong> port z jednym adapterem i bez scenariusza zmiany, „bo może kiedyś”.</li>
+<li><strong>Sprawdzenie:</strong> test usunięcia komponentu i reguła dwóch adapterów (skill,
+etapy 8 i 11); sygnał martwego kodu, gdy adapter technologii go podaje.</li>
+</ul>
+<h2 id="sposób-sprawdzenia-i-brak-mechanizmu">Sposób sprawdzenia i brak mechanizmu</h2>
+<p>Kolumna „sposób sprawdzenia” w ramie ma jedną z trzech wartości:</p>
+<ol>
+<li><strong>narzędzie</strong> — komenda procesu (<code>architecture check</code>), port <code>lint</code> albo
+<code>dependencies</code> adaptera technologii; bramka <code>task gates</code> uruchamia je przy
+każdym kandydacie;</li>
+<li><strong>przybliżenie: &lt;narzędzie i co sprawdza&gt;; całość — przegląd</strong> — jak reguły
+sekcji 11;</li>
+<li><strong>przegląd</strong> — recenzent z punktu widzenia architektury przy każdym kandydacie i przegląd
+zgodności co 14 dni (skill <code>architecture-conformance-review</code>), z powodem,
+dlaczego narzędzie nie wystarcza.</li>
+</ol>
+<p>Gdy zasadę da się sprawdzać narzędziem, ale proces jeszcze go nie ma (żaden
+produkt dotąd tej zasady nie sprawdzał), rama zapisuje „przegląd” z dopiskiem
+„mechanizm zgłoszony Liderowi procesu”, a Lider produktu zgłasza to przez
+<code>process leaders send</code> (skill <code>leader-process-change-coordination</code>). Lider
+procesu dodaje mechanizm raz, w adapterze technologii albo w <code>architecture check</code>, i każdy produkt, którego rama ma tę zasadę, zmienia sposób sprawdzenia
+na „narzędzie” przy najbliższej zmianie ramy.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/reference/base-principles.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

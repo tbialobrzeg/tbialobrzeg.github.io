@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>task-planning: reference/examples</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="przykłady-dobrego-działania">Przykłady dobrego działania</h1>
+<p>Plik pomocniczy skilla <code>task-planning</code>. Przykłady są ułożone według reguł
+SKILL.md. Tytuł z opisem pokazuje, co robi Wykonawca; powód wyjaśnia modelowi,
+dlaczego to działanie lub artefakt jest dobre. Powodu nie wpisujesz do planu
+przekazywanego Liderowi.</p>
+<h2 id="spis-treści">Spis treści</h2>
+<ul>
+<li><a href="#p1-kanoniczna-granica-decyzji">P1. Kanoniczna granica decyzji</a></li>
+<li><a href="#p1a-projekt-zmiany">P1a. Projekt zmiany</a></li>
+<li><a href="#p2-aktualny-kod-i-architektura">P2. Aktualny kod i architektura</a></li>
+<li><a href="#p2a-przed-pisaniem-i-najmniejsza-pe%C5%82na-zmiana">P2a. Przed pisaniem i najmniejsza pełna zmiana</a></li>
+<li><a href="#p3-ui-i-podr%C3%B3%C5%BC-u%C5%BCytkownika">P3. UI i podróż użytkownika</a></li>
+<li><a href="#p4-integracje-i-parametry">P4. Integracje i parametry</a></li>
+<li><a href="#p5-b%C5%82%C4%99dy-i-odzyskanie">P5. Błędy i odzyskanie</a></li>
+<li><a href="#p6-mapa-dowod%C3%B3w">P6. Mapa dowodów</a></li>
+</ul>
+<h2 id="p1-kanoniczna-granica-decyzji">P1. Kanoniczna granica decyzji</h2>
+<p><strong>Brak szablonu.</strong> „Kontrakt nie wskazuje szablonu nowej karty; przed planem
+zgłaszam brak decyzji i nie projektuję jej sam.” Powód: oddziela blokadę
+decyzji od technicznego rozpoznania.</p>
+<p><strong>Fakt ze źródła.</strong> „Dokumentacja adaptera potwierdza znaczenie kodu błędu;
+zapisuję źródło w planie i planuję istniejącą reakcję kontraktu.” Powód: plan
+opiera się na fakcie, a nie na wiedzy z rozmowy lub domyśle.</p>
+<p><strong>Brak decyzji o ponowieniach.</strong> „Kontrakt nie mówi o retry; zgłaszam Liderowi
+brak decyzji o ponowieniach i nie wybieram liczby prób.” Powód: retry jest
+zachowaniem widocznym dla użytkownika, więc wybiera je właściciel decyzji.</p>
+<h2 id="p1a-projekt-zmiany">P1a. Projekt zmiany</h2>
+<p><strong>Pytanie o publiczną sygnaturę.</strong> „Projekt zmiany przewiduje publiczne
+<code>editTask(id, changes)</code>; kod pokazuje, że klient wywołuje je tylko dla jednego
+pola. Pytam Lidera, czy zostać przy <code>editTask</code>, zanim zaplanuję <code>setDueDate</code>.”
+Powód: publiczną sygnaturę zatwierdził Użytkownik; zmienia ją tylko on.</p>
+<p><strong>Przepływ z projektu.</strong> „Osobne zdarzenie byłoby czytelniejsze, ale projekt
+zmiany go nie zawiera; plan zostaje przy przepływie z projektu, a propozycję
+zgłaszam Liderowi przez <code>task request-lead-decision</code>.” Powód: przepływ
+zaakceptowany przez Użytkownika zmienia się tylko za jego wiedzą.</p>
+<h2 id="p2-aktualny-kod-i-architektura">P2. Aktualny kod i architektura</h2>
+<p><strong>Właściciel ustawienia.</strong> „Ustawienie jest polem <code>Preferences</code>; plan rozszerza
+ten obiekt i jego trwałość, a ekrany tylko je odczytują.” Powód: wiąże zmianę z
+realnym właścicielem i zapobiega lokalnej kopii.</p>
+<p><strong>Konsumenci wspólnego komponentu.</strong> „Wspólny komponent występuje na dwóch
+ekranach; plan sprawdza oba wejścia i długą etykietę.” Powód: rozpoznaje
+konsumentów przed modyfikacją współdzielonego elementu.</p>
+<p><strong>Warstwa według architektury.</strong> „Przycisk jest w widoku, ale wynik należy do
+modelu domeny wskazanego w architekturze; plan zapisuje go tam, a widok tylko go
+odczytuje.” Powód: warstwę wybiera architektura, nie położenie przycisku.</p>
+<h2 id="p2a-przed-pisaniem-i-najmniejsza-pełna-zmiana">P2a. Przed pisaniem i najmniejsza pełna zmiana</h2>
+<p>Aplikacja zamówień z regułami rabatów w module domeny.</p>
+<p><strong>Zakres z przeczytanego kodu.</strong> „Przed pisaniem: <code>priceFor</code> wołają <code>cart.ts</code>
+i <code>invoice.ts</code>; zmiana formatu kodu rabatu dotyka obu i testu
+<code>discount-rules</code>. Szczebel 2: nowy rabat dopisuję do tabeli reguł rabatów
+według wzorca implementacji „nowa reguła” z dokumentu architektury; nie piszę
+nowego kalkulatora.” Powód: zakres wynika z przeczytanego kodu, a nowy kod
+wpada we wzorzec zamiast obok niego.</p>
+<p><strong>Jedno źródło reguł.</strong> „Raport rabatów czyta reguły i progi z modułu domeny
+(szczebel 2); plan nie tworzy ich kopii.” Powód: reguły i progi już są w
+domenie, a druga kopia stałaby się drugim źródłem prawdy, które się rozjedzie.</p>
+<h2 id="p3-ui-i-podróż-użytkownika">P3. UI i podróż użytkownika</h2>
+<p><strong>Wzorzec i pełna podróż.</strong> „Użyję <code>notice-error</code> i <code>NoticeCard</code>, wariant
+<code>warning</code>; różnią się tylko tytuł, treść i akcje. Po kliknięciu użytkownik
+widzi disabled kontrolkę, a po sukcesie kartę pod rekordem.” Powód: daje
+implementacji wzorzec oraz testowi pełną, obserwowalną podróż.</p>
+<p><strong>Zmiana bez UI.</strong> „To zmiana reguły domenowej; plan zapisuje <code>UI: bez zmian</code>
+i test graniczny kalkulatora.” Powód: nie tworzy sztucznego UI, ale wciąż
+wyznacza dowód adekwatny do warstwy.</p>
+<p><strong>Nowy przycisk.</strong> „Przycisk <code>Archiwizuj</code> z istniejącego <code>ActionBar</code>, wariant
+<code>secondary</code>, w prawym górnym rogu karty; po kliknięciu użytkownik widzi
+disabled przycisk, a po sukcesie kartę na liście archiwum.” Powód: podaje
+wygląd, interakcję, widoczny stan i efekt końcowy, a nie tylko działanie
+handlera.</p>
+<h2 id="p4-integracje-i-parametry">P4. Integracje i parametry</h2>
+<p><strong>Parametr z pomiaru.</strong> „<code>retryDelayMs</code> odwołuje się do pomiaru <code>MEASURE-7</code>;
+plan dodaje stałą, komentarz i test jednej próby po tej wartości.” Powód:
+wartość ma niezależne pochodzenie, a test weryfikuje zachowanie zamiast
+usprawiedliwiać zgadywanie.</p>
+<p><strong>Wspólny limit.</strong> „Jedna <code>ModelRequestFactory</code> wpisuje globalny limit do
+wszystkich żądań; test przechwytuje request mimo lokalnej próby nadpisania.”
+Powód: chroni przed rozjechaniem limitów między wywołaniami.</p>
+<p><strong>Timeout z dokumentacji.</strong> „Timeout dostawcy ma wartość z jego dokumentacji,
+do której odwołuje się komentarz stałej; test zadania potwierdza zachowanie po
+tej wartości.” Powód: dowód wyboru liczby istnieje przed zadaniem, a przyszły
+test nim nie jest.</p>
+<h2 id="p5-błędy-i-odzyskanie">P5. Błędy i odzyskanie</h2>
+<p><strong>Wspólna klasa błędu.</strong> „Timeout i 5xx prowadzą do tej samej klasy: trzy
+próby, potem karta <code>Ponów</code>; parametryzowany E2E uruchamia oba źródła.” Powód:
+łączy błędy tylko przy identycznym UI i odzyskaniu oraz pozostawia dowód dla
+każdego źródła.</p>
+<p><strong>Pusty wynik wejścia.</strong> „Pusty wynik wejścia nie idzie do dostawcy; composer
+wraca do edycji z komunikatem i bez automatycznego retry.” Powód: określa
+zakazaną akcję, odzyskanie i dostępny następny krok użytkownika.</p>
+<p><strong>Błędy w planie, nie w implementacji.</strong> „Dla timeoutu, 5xx i odpowiedzi 4xx
+plan wypisuje wejścia, miejsce komunikatu, odzyskanie, akcję użytkownika,
+granicę ponowień i stan końcowy.” Powód: decyzje o zachowaniu i dowodach są w
+planie, zanim zacznie się implementacja.</p>
+<h2 id="p6-mapa-dowodów">P6. Mapa dowodów</h2>
+<p><strong>Kryterium trwałości.</strong> „Kryterium trwałości → <code>e2e_record_summary_success</code> →
+komenda w katalogu produktu → zrzut stanu po ponownym otwarciu oraz zapis.”
+Powód: jeden warunek ma konkretny przebieg, uruchomienie i dowód rezultatu.</p>
+<p><strong>Fake tylko na adapterze.</strong> „Timeout dostawcy wymusza fake tylko na adapterze;
+aplikacja, gateway, UI i trzy próby pozostają prawdziwe.” Powód: fake odtwarza
+niedeterministyczny błąd bez zastępowania podróży użytkownika.</p>
+<p><strong>Mock jako dowód pośredni.</strong> „Przechwycony request mocka zapisuję jako dowód
+pośredni; sukces funkcji potwierdza E2E z ekranem końcowym i prawdziwą granicą
+dostawcy.” Powód: request mocka nie dowodzi ekranu, końcowego efektu ani
+rzeczywistej granicy sukcesu.</p>
+<p><strong>Przypadki z <code>test_design</code>.</strong> „R-1.4 → przypadek R-1.4-a (e2e,
+<code>tests/e2e/hit.spec.ts</code>) i R-1.4-b (unit, <code>test/score.test.ts</code>); przed
+kandydatem jeden przebieg trafienia w uruchomionej aplikacji i zielone
+dotychczasowe testy wymagań.” Powód: każdy przypadek ma jeden test na poziomie
+z projektu, więc recenzent porówna test z przypadkiem.</p>
+<p><strong>Poziom z projektu testów.</strong> „Przypadki unit z R-1…R-4 uruchamiam jako unit,
+a E2E piszę tylko dla przypadków na poziomie e2e.” Powód: zachowuje poziom z
+projektu testów i nie dubluje czasu.</p>
+<p><strong>Najszybszy test w iteracji.</strong> „Po zmianie funkcji punktacji uruchamiam jej
+test jednostkowy; pełne e2e uruchamiam raz, w przebiegu końcowym.” Powód: w
+iteracji ten sam dowód daje najszybszy test pliku dotkniętego zmianą.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/task-planning/reference/examples.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

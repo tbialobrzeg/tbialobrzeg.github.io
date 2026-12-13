@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baza wiedzy</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="process.html">Model procesu Software Factory</a></li><li><a href="process/guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="process/process-requirements.html">Wymagania procesu</a></li><li><a href="process/reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="process/reference/process-testing.html">Testowanie procesu</a></li><li><a href="process/reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="process/reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="process/roles/principles.html">Zasady Tomasza</a></li><li><a href="process/software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="process/telemetry.html">Model telemetrii Software Factory</a></li><li><a href="process/terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="process/guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="process/guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="process/guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="process/guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="process/reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="process/reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="process/roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="process/roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="process/roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="process/roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="process/roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="process/roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="process/roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="process/roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="process/onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="process/onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="process/skills/acceptance-review.html">acceptance-review</a></li><li><a href="process/skills/architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="process/skills/change-design.html">change-design</a></li><li><a href="process/skills/designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="process/skills/knowledge-authoring.html">knowledge-authoring</a></li><li><a href="process/skills/lead-fork.html">lead-fork</a></li><li><a href="process/skills/leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="process/skills/product-architecture-design.html">product-architecture-design</a></li><li><a href="process/skills/product-publication.html">product-publication</a></li><li><a href="process/skills/product-showcase.html">product-showcase</a></li><li><a href="process/skills/product-start.html">product-start</a></li><li><a href="process/skills/product-takeover.html">product-takeover</a></li><li><a href="process/skills/prototype-design.html">prototype-design</a></li><li><a href="process/skills/prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="process/skills/python-project-environment.html">python-project-environment</a></li><li><a href="process/skills/requirement-elicitation.html">requirement-elicitation</a></li><li><a href="process/skills/requirement-specification.html">requirement-specification</a></li><li><a href="process/skills/task-acceptance.html">task-acceptance</a></li><li><a href="process/skills/task-authoring.html">task-authoring</a></li><li><a href="process/skills/task-delegation.html">task-delegation</a></li><li><a href="process/skills/task-execution.html">task-execution</a></li><li><a href="process/skills/task-plan-review.html">task-plan-review</a></li><li><a href="process/skills/task-planning.html">task-planning</a></li><li><a href="process/skills/task-process-audit.html">task-process-audit</a></li><li><a href="process/skills/user-communication.html">user-communication</a></li><li><a href="process/skills/visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><!-- knowledge-read: whole-document -->
+
+<h1 id="baza-wiedzy">Baza wiedzy</h1>
+<h2 id="software-factory">Software Factory</h2>
+<ul>
+<li><a href="process.html">Jak działa Software Factory</a><ul>
+<li><a href="process/software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li>
+<li><a href="process/terminology.html">Słownik pojęć procesu</a></li>
+<li><a href="process/telemetry.html">Model telemetrii</a></li>
+</ul>
+</li>
+<li>Narzędzia procesu<ul>
+<li><a href="process/reference/tools.html">Referencja narzędzi</a></li>
+<li><a href="process/reference/glossary.html">Pojęcia techniczne narzędzi</a></li>
+</ul>
+</li>
+</ul>
+<h2 id="onboarding">Onboarding</h2>
+<ul>
+<li><a href="process/onboarding/product-lead.html">Lider produktu</a></li>
+<li><a href="process/onboarding/executor.html">Wykonawca</a></li>
+</ul>
+<h2 id="skille">Skille</h2>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Opis aktywacji</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="process/skills/acceptance-review.html">acceptance-review</a></td>
+<td>&quot;Ocenia kandydata zadania ze wskazanych punktów widzenia, z dowodem przy każdym ustaleniu, bez zmian w plikach i stanie zadania: zadania produktowego z punktów requirement i architecture (data_model przy zmianie modelu danych), zadania procesu (<code>PROC-*</code>) z punktu requirement. Używa go recenzent kandydata (subagent acceptance-reviewer).&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/architecture-conformance-review.html">architecture-conformance-review</a></td>
+<td>&quot;Prowadzi przegląd jakościowy całego kodu produktu względem całej ramy architektury: świeże agenty tylko do odczytu po częściach ramy, klasyfikacja rozbieżności, weryfikacja Lidera i podsumowanie z poprawką i rekomendacją przy każdej sprawie. Używany przez Lidera produktu co 14 dni (przypomnienie hooka) i na żądanie Użytkownika; nie służy do odbioru pojedynczego kandydata (to recenzent z punktu widzenia architektury).&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/change-design.html">change-design</a></td>
+<td>&quot;Przygotowuje projekt zmiany (projekt niskiego poziomu) zadania produktowego z ramy architektury produktu — klasyfikacja, domena, zdarzenia, pliki i interfejsy, testy — do pokazania Użytkownikowi i zapisu w specyfikacji; jedyne źródło formatu projektu zmiany i granicy odstępstwa planu. Używany przez Lidera produktu przy każdym zadaniu produktowym, wywołany z task-authoring; nie służy do tworzenia ani zmiany samej ramy.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/designer-prototype-collaboration.html">designer-prototype-collaboration</a></td>
+<td>&quot;Przygotowuje brief dla Designera zewnętrznego, odbiera rewizję klikalnego prototypu z katalogiem komponentów, stabilnymi ID i responsywnością (także rewizję Lidera przy designer: internal), a po akceptacji publikuje ją na stałym GitHub Pages. Używany, gdy Lider zamawia, robi albo odbiera nowy prototyp lub rewizję istniejącego; nie służy do implementacji aplikacji ani audytu zgodności gotowego produktu.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/knowledge-authoring.html">knowledge-authoring</a></td>
+<td>&quot;Opisuje, jak tworzyć i zmieniać kanoniczną wiedzę, narzędzia opisujące wiedzę, generator, lokalny widok HTML i onboarding w repozytorium procesu. Używany przy każdym nowym źródłowym Markdownie, narzędziu procesu i mechanizmie widoku wiedzy.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/lead-fork.html">lead-fork</a></td>
+<td>&quot;Oddaje forkowi czynność, która zapchałaby okno kontekstu forkującego (wiele plików, obrazów, długie logi, pętla diagnozy), gdy potrzebny jest wynik z wiedzą o drodze do niego; fork pracuje według zwykłego skilla czynności i zwraca przekaz wiedzy w ośmiu sekcjach. Używany przez Lidera produktu i Wykonawcę; nie służy do rozmowy z Użytkownikiem, decyzji o stanie zadania ani pracy wymagającej niezależności od forkującego.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/leader-process-change-coordination.html">leader-process-change-coordination</a></td>
+<td>&quot;Prowadzi zmianę wspólnego procesu między Liderami: Lider produktu zgłasza problem Liderowi procesu, a Lider procesu kwalifikuje zgłoszenie, konsultuje wpływ z Liderami produktów, prowadzi zmianę jako zadanie PROC-* i ogłasza wyniki paczką wydania (próba na jednym produkcie) — bez równoległych edycji i bez dodatkowej biurokracji. Używany przez Lidera produktu i Lidera procesu przy zmianie procesu i przy wiadomości od innego Lidera.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/product-architecture-design.html">product-architecture-design</a></td>
+<td>&quot;Projektuje albo zmienia architekturę produktu jako ramę normatywną: od natury produktu i mierzalnych scenariuszy jakości, przez koncepcje wyprowadzone z cech produktu, wspólny język, model domeny i stanu w typach z danymi, zdarzenia, do komponentów, układu kodu, sprawdzalnych reguł zależności, wzorców i projektowania zmian; każdy element z łańcuchem wymóg → rozumowanie → wzorzec → przykład. Używany przy starcie produktu (część koncepcyjna po szkicu MVP, techniczna po wyborze technologii), przy zmianie ramy i gdy nowa potrzeba nie mieści się w istniejących wzorcach; nie służy do code review gotowej implementacji.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/product-publication.html">product-publication</a></td>
+<td>&quot;Publikuje albo aktualizuje publiczny wynik produktu pod bialobrzeg.pl — działającą aplikację web, landing page, zaakceptowany prototyp albo pokaz produktu — według jednej konwencji adresów i repozytoriów, z przekierowaniem starych adresów. Używany przez Lidera produktu po odbiorze wyniku i zgodzie Tomasza; nie dla kandydata, lokalnego podglądu ani plików do pobrania.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/product-showcase.html">product-showcase</a></td>
+<td>&quot;Prowadzi Lidera produktu (kontrakt i odbiór) i Wykonawcę (realizacja) przez zbudowanie i sprawdzenie pokazu produktu — odtwarzacza w przeglądarce, który przeprowadza widza przez całe doświadczenie produktu na komponentach zaakceptowanego prototypu — z plikami w prototype/showcase/ w Gicie, stałymi danymi liczonymi przy budowaniu, dźwiękiem zgranym z animacją i sprawdzeniem przebiegiem. Używany, gdy Tomasz prosi o pokaz, prezentację albo przejście przez produkt do obejrzenia; publikację pokazu prowadzi skill product-publication.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/product-start.html">product-start</a></td>
+<td>&quot;Prowadzi start nowego produktu od szkicu MVP przez architekturę koncepcyjną, technologię, architekturę techniczną z modelem danych i prototyp do wspólnego zatwierdzenia wymagań i architektury oraz pierwszego backlogu. Używany przez Lidera produktu, gdy produkt nie ma jeszcze zatwierdzonych wymagań ani kodu; produkt, który ma już kod (przejęcie), prowadzi skill product-takeover.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/product-takeover.html">product-takeover</a></td>
+<td>&quot;Prowadzi przejęcie istniejącego produktu (kod, testy, dokumenty i dane w innym repozytorium, także bez interfejsu użytkownika) od inwentarza przez plan przeniesienia, technologię przejętą i zadanie importu kodu do wymagań i ramy opisujących kod, katalogu testów, przeniesienia danych i backlogu. Używany przez Lidera produktu, gdy produkt ma już kod; nowy produkt bez kodu prowadzi skill product-start.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/prototype-design.html">prototype-design</a></td>
+<td>&quot;Prowadzi Lidera produktu przez samodzielne zaprojektowanie klikalnego prototypu HTML (katalog komponentów, ekrany, stałe ID, responsywność, własne grafiki) wprost w prototype/ repozytorium produktu, gdy process/product-decisions.json ma designer: internal; duże partie robi fork Lidera. Nie służy do współpracy z Designerem zewnętrznym ani do implementacji aplikacji.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/prototype-implementation-diff.html">prototype-implementation-diff</a></td>
+<td>&quot;Porównuje prototyp produktu z rzeczywiście zaimplementowanymi ekranami i przygotowuje oparty na dowodach raport różnic dla Designera. Używany na wyraźną prośbę o audyt zgodności, listę różnic albo przygotowanie aktualizacji prototypu; nie służy do zwykłego odbioru pojedynczego zadania.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/python-project-environment.html">python-project-environment</a></td>
+<td>&quot;Wybiera i jawnie stosuje właściwy interpreter oraz środowisko zależności przed uruchomieniem testu, skryptu albo narzędzia Python w projekcie. Używany przed każdym pierwszym wywołaniem Pythona w danym repozytorium; nie służy do zwykłego odczytu kodu Python.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/requirement-elicitation.html">requirement-elicitation</a></td>
+<td>Prowadzi rozmowę o wymaganiu rundami decyzji z decydującym o produkcie — rozdziela fakty od decyzji, fakty ustala sam, pyta tylko o decyzje z rekomendacją — aż do jawnego zatwierdzenia kryteriów. Używany przez Lidera produktu przy każdej wypowiedzi, która może stać się wymaganiem albo zadaniem, oraz przez skille architektury, projektu zmiany, startu i przejęcia produktu; nie zapisuje wymagania (requirement-specification) ani kontraktu (task-authoring).</td>
+</tr>
+<tr>
+<td><a href="process/skills/requirement-specification.html">requirement-specification</a></td>
+<td>Zapisuje zatwierdzone decyzje jako wymaganie w requirements/requirements.json — sprawdzalne kryteria i projekt testów (wejście, akcja, oczekiwany wynik, poziom, czas, częstotliwość) — tak, żeby test dało się napisać bez pytań. Używany przez Lidera produktu po rozmowie o wymaganiu (requirement-elicitation), przy starcie i przejęciu produktu; nie prowadzi rozmowy i nie tworzy kontraktu zadania (task-authoring).</td>
+</tr>
+<tr>
+<td><a href="process/skills/task-acceptance.html">task-acceptance</a></td>
+<td>&quot;Prowadzi odbiór kandydata zadania względem kontraktu i dowodów: zwrot poprawek albo commit i zamknięcie zadania, a przy odbiorze Użytkownika prośbę o ocenę gustu. Używany przez Lidera produktu (i Lidera procesu dla zadań PROC-*) po zgłoszeniu kandydata.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/task-authoring.html">task-authoring</a></td>
+<td>Zamienia zgłoszenie albo zatwierdzone wymaganie w mały kontrakt jednego zadania, którego Wykonawca nie musi interpretować — właściciel mechanizmu, czy zmienia się wygląd i zachowanie, rozmiar, pozycje wymagania, dowody i zapis specyfikacji z kontraktem maszynowym. Używany przez Lidera produktu przy każdej wypowiedzi Użytkownika, która może stać się zadaniem (także „sprawdź”, pytanie o błąd), przed odpowiedzią merytoryczną; rozmowę o decyzjach prowadzi requirement-elicitation, wymaganie zapisuje requirement-specification.</td>
+</tr>
+<tr>
+<td><a href="process/skills/task-delegation.html">task-delegation</a></td>
+<td>&quot;Przekazuje gotowy kanoniczny kontrakt zadania produktowego jednemu Wykonawcy, zachowując granice decyzji, kolejność komunikacji i dowody procesu. Używany przez Lidera produktu przy starcie zadania produktowego (<code>task start</code>) i przy kolejnych turach tego samego Wykonawcy; nie dla zadań PROC-*.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/task-execution.html">task-execution</a></td>
+<td>&quot;Prowadzi Wykonawcę przez realizację aktualnego kontraktu zadania według planu, z dowodem rezultatu właściwymi testami i przekazaniem Liderowi kompletnych, sprawdzalnych dowodów. Używany przez Wykonawcę od gotowego planu do zgłoszenia kandydata i przy poprawkach po zwrocie.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/task-plan-review.html">task-plan-review</a></td>
+<td>&quot;Porównuje plan Wykonawcy z kanonicznym kontraktem, architekturą i dowodami oraz zatrzymuje decyzje lub dowody niegotowe do kodowania. Używany przez Lidera produktu, gdy Wykonawca pyta o plan (<code>request-lead-decision --cause plan_review</code>) w zadaniu „zmiana ramy” albo ze zmianą modelu danych.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/task-planning.html">task-planning</a></td>
+<td>&quot;Prowadzi Wykonawcę przez zbadanie produktu i przygotowanie sprawdzalnego planu realizacji kanonicznego kontraktu bez podejmowania nowych decyzji produktu. Używany przez Wykonawcę na początku zadania (po <code>task start</code>) i po zmianie kontraktu, przed pierwszą zmianą kodu.&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/task-process-audit.html">task-process-audit</a></td>
+<td>&quot;Prowadzi formalny audyt zakończonego albo przerwanego zadania z historii i telemetrii, oddzielając błędy produktu od przyczyn procesu, oraz kwartalną ocenę procesu. Używany przez Lidera produktu (audyt zadania) i Lidera procesu (także kwartalna ocena procesu).&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/user-communication.html">user-communication</a></td>
+<td>&quot;Tworzy gotowe polskie komunikaty głosowe z właściwym odbiorcą i kontekstowym tłumaczeniem terminów. Używany przez Lidera produktu i Wykonawcę przy każdym komunikacie głosowym (<code>--voice-text</code> operacji albo <code>voice publish</code>).&quot;</td>
+</tr>
+<tr>
+<td><a href="process/skills/visual-capture-comparison.html">visual-capture-comparison</a></td>
+<td>&quot;Prowadzi ręczne porównanie ważnych capture prototypu i aplikacji przy wykonaniu albo odbiorze zadania UI. Używany przez Wykonawcę i Lidera; nie służy do samego technicznego capture bez odpowiednika prototypowego.&quot;</td>
+</tr>
+</tbody></table>
+<footer>Widok tylko do odczytu, wygenerowany z <code>process/docs/home.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

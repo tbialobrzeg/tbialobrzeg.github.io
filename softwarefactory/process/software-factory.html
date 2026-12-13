@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Factory: nasza fabryka oprogramowania</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../process.html">Model procesu Software Factory</a></li><li><a href="guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="process-requirements.html">Wymagania procesu</a></li><li><a href="reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="reference/process-testing.html">Testowanie procesu</a></li><li><a href="reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="roles/principles.html">Zasady Tomasza</a></li><li class="current"><a href="software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="telemetry.html">Model telemetrii Software Factory</a></li><li><a href="terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="skills/acceptance-review.html">acceptance-review</a></li><li><a href="skills/architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="skills/change-design.html">change-design</a></li><li><a href="skills/designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="skills/knowledge-authoring.html">knowledge-authoring</a></li><li><a href="skills/lead-fork.html">lead-fork</a></li><li><a href="skills/leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="skills/product-architecture-design.html">product-architecture-design</a></li><li><a href="skills/product-publication.html">product-publication</a></li><li><a href="skills/product-showcase.html">product-showcase</a></li><li><a href="skills/product-start.html">product-start</a></li><li><a href="skills/product-takeover.html">product-takeover</a></li><li><a href="skills/prototype-design.html">prototype-design</a></li><li><a href="skills/prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="skills/python-project-environment.html">python-project-environment</a></li><li><a href="skills/requirement-elicitation.html">requirement-elicitation</a></li><li><a href="skills/requirement-specification.html">requirement-specification</a></li><li><a href="skills/task-acceptance.html">task-acceptance</a></li><li><a href="skills/task-authoring.html">task-authoring</a></li><li><a href="skills/task-delegation.html">task-delegation</a></li><li><a href="skills/task-execution.html">task-execution</a></li><li><a href="skills/task-plan-review.html">task-plan-review</a></li><li><a href="skills/task-planning.html">task-planning</a></li><li><a href="skills/task-process-audit.html">task-process-audit</a></li><li><a href="skills/user-communication.html">user-communication</a></li><li><a href="skills/visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="software-factory-nasza-fabryka-oprogramowania">Software Factory: nasza fabryka oprogramowania</h1>
+<p>Software factory (fabryka oprogramowania) to sposób wytwarzania, w którym agenci AI piszą, testują i recenzują kod
+w powtarzalnym przebiegu, a człowiek wyznacza cel i ocenia wynik. Ta strona opisuje, na którym poziomie jest nasza
+fabryka, jak działa i czego nie ma. Stan każdego elementu i powód decyzji ma jedno źródło:
+<a href="roles/principles.html#5-elementy-fabryki">zasady Tomasza, sekcja 5</a>. Źródła z branży zbiera
+<a href="roles/guidance/software-factory.html">baza wiedzy o fabrykach</a>.</p>
+<h2 id="poziom-fabryki">Poziom fabryki</h2>
+<p>Punktem odniesienia jest skala Dana Shapiro
+(<a href="https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/">The Five Levels, 2026-01-23</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Poziom</th>
+<th>Kto pisze kod</th>
+<th>Rola człowieka</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>L0</td>
+<td>człowiek; AI co najwyżej podpowiada</td>
+<td>pisze i zatwierdza każdy znak</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>człowiek; AI robi wydzielone drobne zadania</td>
+<td>pisze ważny kod</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>AI w parze z człowiekiem</td>
+<td>prowadzi i przegląda na bieżąco</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>AI pisze większość kodu</td>
+<td>przegląda każdą zmianę</td>
+</tr>
+<tr>
+<td><strong>L4</strong></td>
+<td><strong>agenci wykonują całe zadania</strong></td>
+<td><strong>pisze specyfikację i spiera się o nią z agentem, sprawdza, czy testy przechodzą</strong></td>
+</tr>
+<tr>
+<td>L5 („ciemna fabryka”)</td>
+<td>agenci zamieniają specyfikację w oprogramowanie</td>
+<td>nie uczestniczy w wytwarzaniu</td>
+</tr>
+</tbody></table>
+<p><strong>Nasz poziom: L4.</strong> Człowiek nie pisze ani nie przegląda kodu. Kod pisze Wykonawca (agent), a sprawdzają go
+bramki deterministyczne (skrypty) i recenzent (osobny agent). Specyfikację pisze Lider produktu w rozmowie z
+Tomaszem; to u nas odpowiednik sporu o specyfikację z poziomu L4, a przejście testów sprawdzają bramki. Tomasz
+zatwierdza wymagania, ramę architektury produktu (wzorce i reguły zależności, które kod musi spełniać) i model danych oraz ocenia gust: wygląd, odczucie i
+dźwięk. W trybie autonomicznym te decyzje podejmuje Reprezentant produktu albo procesu według zasad Tomasza, a
+Tomasz dostaje raport po fakcie.</p>
+<p>Od L5 dzieli nas to, że człowiek ustala specyfikację i ocenia wynik. L5 nie budujemy
+(<a href="roles/principles.html#4-wizja-software-factory">zasady, sekcja 4</a>). Jedyny opisany przypadek L5 (StrongDM) nie
+opublikował miar jakości (<a href="https://factory.strongdm.ai/">StrongDM Software Factory, 2026-02-06</a>), a Addy Osmani opisuje w takich fabrykach „dług zrozumienia”: testy przechodzą, ale nikt
+nie rozumie kodu (<a href="https://addyosmani.com/blog/software-factories/">Software Factories, Light and Dark, 2026-07-20</a>).</p>
+<h2 id="jak-działa-nasza-fabryka">Jak działa nasza fabryka</h2>
+<table>
+<thead>
+<tr>
+<th>Obszar</th>
+<th>Po co</th>
+<th>Jak u nas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Specyfikacja</td>
+<td>agent nie zgaduje celu</td>
+<td>Lider prowadzi z Tomaszem rozmowę o wymaganiu rundami decyzji; wymaganie ma kryteria i projekt testów (wejście, akcja i oczekiwany wynik każdego przypadku) w <code>requirements/requirements.json</code> produktu; wygląd wyznacza zaakceptowany prototyp</td>
+</tr>
+<tr>
+<td>Architektura</td>
+<td>nowy kod składa się z gotowych komponentów</td>
+<td>rama architektury produktu, katalog komponentów domeny <code>architecture/components.json</code>, katalog komponentów prototypu, projekt zmiany (pliki, interfejsy i testy zadania ustalone przed kodem) przed każdym zadaniem produktowym</td>
+</tr>
+<tr>
+<td>Podział pracy</td>
+<td>małe zadania o jednym rezultacie</td>
+<td>kontrakt zadania: rezultat, zakres, kryteria odbioru i wymagane kontrole</td>
+</tr>
+<tr>
+<td>Harness (środowisko pracy agentów: narzędzia, instrukcje i granice)</td>
+<td>powtarzalny przebieg, granice ról, powrót po przerwie</td>
+<td>Claude Code z hookami (skryptami sprawdzającymi każde wywołanie narzędzia), skille ról (instrukcje ładowane przez agenta, gdy zadanie ich potrzebuje), maszyna stanów zadania i komenda <code>process</code>; każde zadanie produktowe dostaje nowego Wykonawcę</td>
+</tr>
+<tr>
+<td>Weryfikacja</td>
+<td>dowód, którego agent nie obejdzie</td>
+<td>test projektowany razem z wymaganiem, przed kodem; łańcuch wymaganie → przypadek testowy → test → odcisk (skrót treści przypadku testowego zapisany, gdy recenzent przyjmie zadanie; gdy przypadek zmieni się później albo odcisku brak, test jest nieaktualny i zadania nie da się zamknąć) → bramka; testy własności (jedna reguła sprawdzona na setkach losowych wejść); testy uruchamiane w izolowanej sesji testowej (osobna instancja aplikacji bez okna, niezależna od pracy innych sesji)</td>
+</tr>
+<tr>
+<td>Bramki deterministyczne</td>
+<td>o przejściu decyduje skrypt, nie model</td>
+<td><code>process task gates</code>: kontrole kontraktu, testy wymagań, ślad wymagań, model danych, architektura, lint i warunki zadania sprzątającego; informacyjnie sygnały jakości (miary analizy kodu, np. duplikacja), zmienione asercje testów i znaczniki skrótów (oznaczone w kodzie świadome uproszczenia do usunięcia później); po dwóch porażkach tej samej bramki eskalacja do Lidera</td>
+</tr>
+<tr>
+<td>Recenzja kandydata</td>
+<td>rezultat ocenia ktoś inny niż autor</td>
+<td>nowy recenzent (<code>acceptance-reviewer</code>) przy każdym kandydacie, czyli wyniku zadania zgłoszonym do odbioru</td>
+</tr>
+<tr>
+<td>Przegląd zgodności z ramą</td>
+<td>kod nie oddala się od architektury</td>
+<td>Lider produktu co 14 dni porównuje cały kod z ramą; rozbieżności zapisuje w rejestrze ustaleń produktu (<code>process/backlog/findings-register.json</code>), poprawki idą osobnymi zadaniami, a podsumowanie podaje liczbę rozbieżności w każdym obszarze ramy i porównanie z poprzednim przeglądem</td>
+</tr>
+<tr>
+<td>Pomiar</td>
+<td>wiadomo, czy zmiana pomogła</td>
+<td>cztery liczby z <a href="roles/principles.html#3-kryteria-proces-dzia%C5%82a">zasad, sekcja 3</a>, liczone przez <code>process metrics tasks</code> i <code>process metrics code</code>; evale ról (zestawy przypadków sprawdzających zachowanie agenta) przed i po zmianie instrukcji</td>
+</tr>
+<tr>
+<td>Powtarzający się problem</td>
+<td>ten sam błąd nie wraca</td>
+<td>ustalenie, które wraca w przeglądach zgodności, staje się regułą lintera z komunikatem naprawy (bramka <code>lint</code>); kiedy zmieniamy sam proces, mówi reguła „Kiedy zmieniamy proces” z <a href="roles/principles.html#4-wizja-software-factory">zasad, sekcja 4</a></td>
+</tr>
+<tr>
+<td>Sprzątanie</td>
+<td>dług techniczny spłacany małymi zadaniami</td>
+<td>stała zgoda na zadania sprzątające: kod łamie ramę, zachowanie się nie zmienia, do ok. 300 zmienionych linii, raport po fakcie; warunki pilnuje bramka <code>cleanup</code></td>
+</tr>
+<tr>
+<td>Obserwowalność</td>
+<td>agent znajduje przyczynę błędu w logach aplikacji</td>
+<td>w budowie: operacja <code>observe</code> adaptera technologii (zestawu komend procesu dla danej technologii), zbierająca logi testów i sesji testowej (konsola, sieć), jeszcze nie istnieje</td>
+</tr>
+<tr>
+<td>Koszt</td>
+<td>wydatki pod kontrolą</td>
+<td>o płatnych usługach decyduje Tomasz (<a href="guides/paid-services.html">płatne usługi</a>); przebieg evali albo sesja modelu ponad 10 USD na zadanie wymaga jego zgody</td>
+</tr>
+<tr>
+<td>Zmiana fabryki</td>
+<td>proces poprawia się bez psucia produktów</td>
+<td>proces zmienia tylko Lider procesu; zmiana przechodzi evale przed i po oraz testy procesu, przyjmuje ją recenzent, a do produktów trafia w wydaniu paczką, najpierw na jednym produkcie</td>
+</tr>
+<tr>
+<td>Wiedza i widok</td>
+<td>agenci czytają źródła, człowiek czyta widok</td>
+<td>źródła na dysku: skille, dokumenty <code>process/docs/</code>, wygenerowane referencje; ten widok HTML generuje komenda <code>knowledge/cli docs html</code></td>
+</tr>
+</tbody></table>
+<h2 id="czego-nie-mamy-i-dlaczego">Czego nie mamy i dlaczego</h2>
+<p>Pełna lista ze stanem jest w <a href="roles/principles.html#5-elementy-fabryki">zasadach, sekcja 5</a>. Najważniejsze:</p>
+<ul>
+<li><strong>Fabryka bez przeglądu (L5).</strong> Nikt nie pokazał miar, że jakość się w niej utrzymuje (sekcja „Poziom fabryki”).</li>
+<li><strong>Mutation testing jako bramka.</strong> Mutation testing wprowadza do kodu celowe błędy i sprawdza, czy testy je wykryją.
+U nas liczy tylko sygnał siły testów na zmienionych plikach logiki domeny (pilot w jednym produkcie); bramki nie
+będzie (rewizja procesu 2026-12-08).</li>
+<li><strong>Scenariusze ukryte przed Wykonawcą</strong> (testy w folderze, którego Wykonawca nie widzi). Decyzja po danych z
+mutation testing.</li>
+<li><strong>Sandbox systemowy i telemetria tokenów.</strong> Granic ról pilnują hooki, telemetria mierzy czas, a kosztu tokenów
+ról nie liczymy. Wrócimy do tego przy ablacji hooków, czyli próbie ich usunięcia z pomiarem, czy wyniki się nie
+pogorszą.</li>
+<li><strong>Równoległe zespoły agentów przy jednym kodzie.</strong> Nie ma dowodów zysku; zadanie ma jednego Wykonawcę.</li>
+<li><strong>Ukrywanie niestabilnych testów kolejnymi powtórkami.</strong> Test, który padł, dostaje jedną powtórkę; test zielony
+dopiero w powtórce trafia do rejestru niestabilnych testów do naprawy.</li>
+<li><strong>Spec Kit i BMAD (gotowe metody pracy ze specyfikacją), płatna recenzja każdej zmiany, bramka „pliki ⊆ projekt
+zmiany”.</strong> Nie ma dowodów, że dają zysk ponad naszą specyfikację, recenzenta i bramki.</li>
+</ul>
+<h2 id="jak-rozwijamy-fabrykę">Jak rozwijamy fabrykę</h2>
+<p>Kierunek wyznaczają pięć cech fabryki i reguła „Kiedy zmieniamy proces” z
+<a href="roles/principles.html#4-wizja-software-factory">zasad, sekcja 4</a>. Co kwartał Lider procesu ocenia proces czterema liczbami
+z <a href="roles/principles.html#3-kryteria-proces-dzia%C5%82a">sekcji 3</a> i usuwa elementy, których model już nie potrzebuje.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>process/docs/software-factory.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: reference/architecture-catalog</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="katalog-architektur-i-podejść">Katalog architektur i podejść</h1>
+<p><strong>Spis treści</strong></p>
+<ul>
+<li><a href="#cztery-pi%C4%99tra">Cztery piętra</a></li>
+<li><a href="#jak-u%C5%BCywa%C4%87">Jak używać</a></li>
+<li><a href="#spis">Spis</a></li>
+<li><a href="#antywzorce">Antywzorce</a></li>
+<li><a href="#format-wpisu">Format wpisu</a></li>
+<li><a href="#zaplanowane-wpisy">Zaplanowane wpisy</a></li>
+</ul>
+<p>Plik pomocniczy etapów wyboru stylu i projektowania komponentów. Służy do
+nazwania podejścia bez zgadywania i do sprawdzenia, czy dokładany mechanizm nie
+zmienia go w inne podejście. Katalog obejmuje dowolne systemy, nie tylko
+aplikacje na urządzenia. Każde podejście ma osobny plik w <code>architectures/</code>;
+ten plik jest spisem. Realizacje (kategorie technologii i produkty) opisuje
+<code>reference/technology-map.md</code>.</p>
+<h2 id="cztery-piętra">Cztery piętra</h2>
+<ol>
+<li><strong>Potrzeba</strong> — co system ma umieć, bez technologii.</li>
+<li><strong>Podejście</strong> — jak elementy są ułożone i jak się komunikują (ten katalog).</li>
+<li><strong>Kategoria technologii</strong> — rodzaj realizacji, np. relacyjna baza SQL.</li>
+<li><strong>Produkt</strong> — konkretna realizacja kategorii, np. Postgres. Dostawca chmury
+dostarcza produkty; nie jest koncepcją.</li>
+</ol>
+<p>Poziomy podejścia: <strong>system i komunikacja</strong> (jak komponenty współpracują),
+<strong>kontrakt komponentu</strong> (co komponent pokazuje na zewnątrz), <strong>środek
+komponentu</strong> (jak jest zbudowany wewnątrz), <strong>dane</strong>, <strong>AI</strong>, <strong>wzorzec
+projektowy</strong> (mechanizm w kodzie jednego procesu, nie architektura). Wzorce
+komunikacji między komponentami (przykłady: publish–subscribe, kolejka z
+konkurującymi konsumentami) należą do poziomu system i komunikacja, nie do
+wzorców projektowych. Kontrakt i środek tego
+samego komponentu to dwie osobne decyzje: ten sam kontrakt można zrealizować
+różnym środkiem.</p>
+<h2 id="jak-używać">Jak używać</h2>
+<ul>
+<li>Przeczytaj spis, wybierz kandydatów i otwórz ich pliki oraz pliki z kolumny
+„Bywa mylone z”.</li>
+<li>Nazywając podejście, wskaż wpis i jego poziom. Zasady dwóch poziomów
+komponentu i warunków koniecznych podaje sekcja „Katalog podejść i poziomy”
+skilla.</li>
+</ul>
+<h2 id="spis">Spis</h2>
+<table>
+<thead>
+<tr>
+<th>Podejście</th>
+<th>Poziom</th>
+<th>Czym jest</th>
+<th>Czym różni się od podobnych</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="architectures/event-driven-architecture.html">Event-driven architecture</a></td>
+<td>system i komunikacja</td>
+<td>Styl całego systemu: niezależne komponenty, każdy z własnym stanem (own state), współpracują wyłącznie przez zdarzenia (events) — fakty dokonane; nadawca (producer) nie zna odbiorców (consumers).</td>
+<td><strong>Observable state store:</strong> jest jeden wspólny stan, który wszyscy czytają. <strong>Choreography:</strong> dotyczy tylko prowadzenia jednego procesu wieloetapowego wewnątrz takiego systemu. <strong>Observer:</strong> mechanizm między obiektami w kodzie, nie styl systemu.</td>
+</tr>
+<tr>
+<td><a href="architectures/observable-state-store.html">Observable state store</a></td>
+<td>kontrakt komponentu (albo styl całej aplikacji klienckiej)</td>
+<td>Jeden właściciel stanu (single source of truth): stan zmienia tylko intencja (action), pozostali subskrybują zmiany (subscribe) i czytają stan (read state).</td>
+<td><strong>Event-driven architecture:</strong> każdy komponent ma własny stan, nikt nie czyta cudzego jako źródła prawdy. <strong>Observer:</strong> brak reguły jednego właściciela i zmiany tylko intencją.</td>
+</tr>
+<tr>
+<td><a href="architectures/observer.html">Observer</a></td>
+<td>wzorzec projektowy</td>
+<td>Podmiot (subject) powiadamia obserwatorów (observers), którzy zarejestrowali się bezpośrednio u niego.</td>
+<td><strong>Publish–subscribe:</strong> między stronami jest pośrednik (broker), strony się nie znają. <strong>Observable state store:</strong> dodaje jednego właściciela stanu i zmianę tylko intencją.</td>
+</tr>
+<tr>
+<td><a href="architectures/publish-subscribe.html">Publish–subscribe</a></td>
+<td>system i komunikacja</td>
+<td>Nadawca (publisher) wysyła komunikat do pośrednika (broker), który rozsyła kopię każdemu zainteresowanemu odbiorcy (subscriber); strony się nie znają.</td>
+<td><strong>Observer:</strong> brak pośrednika. <strong>Competing consumers:</strong> komunikat dostaje tylko jeden odbiorca. <strong>Event streaming:</strong> trwały dziennik, który można odtwarzać. <strong>Request–reply:</strong> nadawca czeka na odpowiedź osobnym kanałem. <strong>Event-driven architecture:</strong> to styl systemu, pub/sub to mechanizm przekazu.</td>
+</tr>
+<tr>
+<td><a href="architectures/orchestration.html">Orchestration</a></td>
+<td>system i komunikacja</td>
+<td>Prowadzenie procesu wieloetapowego przez koordynatora (orchestrator), który zna cały przebieg, wydaje polecenia (commands) konkretnym uczestnikom i trzyma stan procesu.</td>
+<td><strong>Choreography:</strong> nie ma koordynatora, nikt nie zna całego przebiegu.</td>
+</tr>
+<tr>
+<td><a href="architectures/choreography.html">Choreography</a></td>
+<td>system i komunikacja</td>
+<td>Prowadzenie procesu wieloetapowego bez koordynatora (przykład procesu: zamówienie → płatność → wysyłka): każdy uczestnik reaguje na zdarzenie poprzednika i ogłasza swój wynik; błąd naprawiają działania kompensujące (compensating actions).</td>
+<td><strong>Orchestration:</strong> jest koordynator wydający polecenia. <strong>Event-driven architecture:</strong> to styl całego systemu, a choreografia to sposób prowadzenia jednego procesu w nim; system zdarzeń może w ogóle nie mieć procesu wieloetapowego.</td>
+</tr>
+<tr>
+<td><a href="architectures/ports-and-adapters.html">Ports and adapters</a></td>
+<td>kontrakt komponentu</td>
+<td>Granica aplikacji z technologią. Aplikacja definiuje w sobie porty (ports) — interfejsy nazwane według celu rozmowy (purpose of conversation), nie według technologii (przykład: „zapis zamówień”, a nie „klient Postgresa”). Adaptery (adapters) implementują ten sam port, każdy dla innej technologii; ponieważ interfejs leży w środku, adaptery zależą od środka (dependency inversion).</td>
+<td><strong>Layered architecture</strong> — kto określa kontrakt. Zasada: w warstwach kontrakt określa warstwa niższa, a wyższa się do niego dopasowuje; tu kontrakt określa aplikacja według swojej potrzeby, bez związku z technologią, a adapter realizuje go dowolną technologią. Przykład: gdy warstwą niższą jest baza SQL, w warstwach logika mówi pojęciami SQL (tabele, wiersze, zapytania); tu aplikacja ma port <code>save(note)</code>, a adapter zapisuje SQL-em, plikiem na iPhonie albo w pamięci przeglądarki. Pełne porównanie we wpisie. <strong>Interfejs przy każdej klasie:</strong> to nie port — port jest tylko na granicy z technologią.</td>
+</tr>
+<tr>
+<td><a href="architectures/layered-architecture.html">Layered architecture</a></td>
+<td>kontrakt komponentu albo system</td>
+<td>Warstwy odpowiedzialności (layers) ułożone jedna nad drugą; warstwa wyższa korzysta z niższej, nigdy odwrotnie, a kontrakt między nimi określa warstwa niższa. Przykład: prezentacja → logika → dostęp do danych.</td>
+<td><strong>Ports and adapters</strong> — kto określa kontrakt. Zasada: tu kontrakt określa warstwa niższa i wyższa mówi jej pojęciami; tam kontrakt określa aplikacja według swojej potrzeby, a technologia dopasowuje się przez adapter. Przykład: gdy warstwą niższą jest baza SQL, tu logika mówi pojęciami SQL; tam ma port <code>save(note)</code>, a adapter używa SQL-a w środku. <strong>Tiers:</strong> warstwy fizyczne na osobnych maszynach, a nie podział kodu.</td>
+</tr>
+<tr>
+<td><a href="architectures/modular-monolith.html">Modular monolith</a></td>
+<td>system i komunikacja</td>
+<td>Jedna jednostka wdrożenia (deployment unit) podzielona na moduły (modules) według zdolności biznesowych; moduł udostępnia tylko kontrakt (contract), resztę ukrywa; moduły wołają się w jednym procesie.</td>
+<td><strong>Microservices:</strong> części wdraża się osobno, każda ma własne dane i komunikuje się przez sieć. Przykład: zamówienie i płatność — w monolicie jedna transakcja, w mikrousługach saga. <strong>Big ball of mud</strong> (monolit bez modułów, antywzorzec): też jedno wdrożenie, ale bez granic — kod sięga dowolnie do innych części.</td>
+</tr>
+<tr>
+<td><a href="architectures/competing-consumers.html">Competing consumers</a></td>
+<td>system i komunikacja</td>
+<td>Pula jednakowych konsumentów (consumers) pobiera zadania z jednej kolejki (queue); każdy komunikat jest przeznaczony dla jednego konsumenta, nie dla wszystkich — podział pracy i skalowanie.</td>
+<td><strong>Publish–subscribe:</strong> każdy subskrybent dostaje każdy komunikat (rozgłaszanie informacji), tu każdy komunikat dostaje jeden konsument (podział pracy). <strong>Event streaming:</strong> zdarzenie zostaje w dzienniku po odczycie, z kolejki znika.</td>
+</tr>
+<tr>
+<td><a href="architectures/event-streaming.html">Event streaming</a></td>
+<td>system i komunikacja</td>
+<td>Zdarzenia w trwałym, uporządkowanym dzienniku (log) z tematami (topics); odczyt nie usuwa zdarzenia, czytelnik sam prowadzi pozycję (offset) i może odtworzyć przeszłość (replay).</td>
+<td><strong>Publish–subscribe:</strong> pośrednik pcha komunikat i nie przechowuje go dla nowych odbiorców — nowy odbiorca nie widzi przeszłości. <strong>Competing consumers:</strong> komunikat znika po przetworzeniu. <strong>Event sourcing</strong> (wpis planowany): dziennik jako źródło prawdy o stanie jednej usługi, a nie kanał między systemami.</td>
+</tr>
+<tr>
+<td><a href="architectures/request-reply.html">Request–reply</a></td>
+<td>system i komunikacja</td>
+<td>Para komunikatów na dwóch kanałach: żądający (requestor) wysyła żądanie kanałem żądań, odpowiadający (replier) odsyła odpowiedź osobnym kanałem do żądającego.</td>
+<td><strong>Publish–subscribe:</strong> kanał jednokierunkowy, bez odpowiedzi. <strong>Wywołanie synchroniczne (np. HTTP):</strong> żądanie i odpowiedź w jednym połączeniu, bez kanałów i pośrednika. <strong>Event-driven architecture:</strong> producent nie zależy od odpowiedzi.</td>
+</tr>
+<tr>
+<td><a href="architectures/microservices.html">Microservices</a></td>
+<td>system i komunikacja</td>
+<td>Autonomiczne usługi (services), każda z jedną zdolnością biznesową, wdrażana niezależnie (independently deployable) i będąca jedynym właścicielem swoich danych; komunikacja przez sieć.</td>
+<td><strong>Modular monolith:</strong> ten sam podział biznesowy, ale jedno wdrożenie i wywołania w procesie. <strong><a href="architectures/distributed-monolith.html">Distributed monolith</a>:</strong> usługi dzielą bazę albo muszą być wdrażane razem — koszty sieci bez niezależności. Pełne porównanie we wpisie.</td>
+</tr>
+<tr>
+<td><a href="architectures/data-warehouse.html">Data warehouse</a></td>
+<td>dane</td>
+<td>Centralne repozytorium danych zintegrowanych z wielu źródeł, bieżących i historycznych, w schemacie ustalonym przed zapisem (schema-on-write), zoptymalizowane pod analizy i raporty (BI, OLAP); typowo model wymiarowy: fakty i wymiary.</td>
+<td><strong>Data lake:</strong> przyjmuje surowe dane każdego rodzaju, strukturę nadaje przy odczycie (schema-on-read). <strong>Lakehouse:</strong> jedna kopia w otwartym formacie na tanim magazynie, a transakcje i schemat daje warstwa metadanych — bez osobnej hurtowni. <strong>Relational database (OLTP):</strong> wiele drobnych transakcji jednej aplikacji, nie analizy historyczne z wielu systemów.</td>
+</tr>
+<tr>
+<td><a href="architectures/data-lake.html">Data lake</a></td>
+<td>dane</td>
+<td>Magazyn bardzo dużych ilości danych w surowej postaci (ustrukturyzowanych, półstrukturalnych, nieustrukturyzowanych); struktura dopiero przy odczycie (schema-on-read); magazyn i przetwarzanie rozdzielone.</td>
+<td><strong>Data warehouse:</strong> struktura ustalana przy ładowaniu, tylko dane ustrukturyzowane. <strong>Lakehouse:</strong> jezioro z warstwą metadanych dającą transakcje ACID i wymuszanie schematu — samo jezioro ich nie ma.</td>
+</tr>
+<tr>
+<td><a href="architectures/lakehouse.html">Lakehouse</a></td>
+<td>dane</td>
+<td>Dane w otwartych formatach na tanim magazynie obiektów jak w jeziorze, a warstwa metadanych (np. Delta Lake) daje transakcje ACID i schemat jak w hurtowni; BI i ML na tej samej kopii. Typowo porządkowany warstwami medalionowymi: brąz (surowe), srebro (oczyszczone), złoto (gotowe do raportów).</td>
+<td><strong>Data warehouse:</strong> osobna kopia we własnym formacie, tylko dane ustrukturyzowane. <strong>Data lake:</strong> bez transakcji i wymuszania jakości. Przykład: raport sprzedaży i model ML z tych samych danych — hurtownia wymaga drugiej kopii dla ML, jezioro daje niespójne odczyty przy ładowaniu, lakehouse obsługuje oba z jednej kopii. Pełne porównanie we wpisie.</td>
+</tr>
+<tr>
+<td><a href="architectures/etl.html">ETL</a></td>
+<td>dane</td>
+<td>Extract, transform, load: dane ze źródeł przekształca się w osobnym silniku według reguł biznesowych, a do magazynu docelowego ładuje dopiero gotowe; wsadowo, zwykle według harmonogramu.</td>
+<td><strong>ELT:</strong> różnica wyłącznie w miejscu przekształcenia — ELT ładuje surowe dane i przekształca je w magazynie docelowym. <strong>Reverse ETL:</strong> ten sam proces z magazynu analitycznego do systemów operacyjnych. <strong>Przetwarzanie strumieniowe:</strong> dane na bieżąco, nie wsadami.</td>
+</tr>
+<tr>
+<td><a href="architectures/elt.html">ELT</a></td>
+<td>dane</td>
+<td>Extract, load, transform: surowe dane ładuje się do magazynu docelowego i przekształca tam jego mocą obliczeniową; ten sam magazyn służy do przekształcania i odczytu.</td>
+<td><strong>ETL:</strong> przekształcenie w osobnym silniku przed załadowaniem. Przykład: dzienne zamówienia i płatności — ETL ładuje do hurtowni tylko gotową tabelę sprzedaży; ELT ładuje surowe dane do warstwy brąz lakehouse i przekształca je SQL-em do srebra i złota. Pełne porównanie we wpisie.</td>
+</tr>
+<tr>
+<td><a href="architectures/pipes-and-filters.html">Pipes and Filters</a></td>
+<td>styl systemu albo budowa środka komponentu</td>
+<td>Przetwarzanie jako ciąg niezależnych filtrów (filters) połączonych łączami (pipes) bez logiki; filtr czyta tylko swoje wejścia, pisze tylko swój wynik, filtry nie mają wspólnego stanu, a kolejność i stan przebiegu należą do potoku albo koordynatora. Wariant wsadowy: łącza jako pliki z manifestem.</td>
+<td><strong>Workflow (LLM):</strong> inny poziom — kto wybiera ścieżkę (kod), a nie jak zbudowane są kroki; łańcuch promptów z filtrów jest jednym i drugim. <strong>Orchestration:</strong> uczestnicy dostają polecenia i mogą mieć własny stan i zależności; filtry się nie znają. <strong>ETL:</strong> przypadek szczególny z magazynem docelowym i trzema fazami. <strong>Event streaming:</strong> dziennik dla dowolnych odbiorców, a nie wynik jako wejście następnego kroku. Wspólny scenariusz we wpisie.</td>
+</tr>
+<tr>
+<td><a href="architectures/llm-workflow.html">Workflow (LLM)</a></td>
+<td>AI</td>
+<td>Model językowy i narzędzia wywoływane według ścieżek ustalonych w kodzie (predefined code paths); kod decyduje o krokach i końcu, model wykonuje kroki. Typowe układy: łańcuch promptów, routing, równoległość, orchestrator-workers, evaluator-optimizer.</td>
+<td><strong>Agent:</strong> ścieżkę wybiera model, nie kod. <strong>Orkiestracja przepływów wsadowych (kategoria pipeline orchestrator, np. Airflow):</strong> też ustalony graf kroków, ale uruchamiany wsadowo, zwykle według harmonogramu, a nie jako jedno zadanie w czasie działania aplikacji.</td>
+</tr>
+<tr>
+<td><a href="architectures/llm-agent.html">Agent (LLM)</a></td>
+<td>AI</td>
+<td>Model sam kieruje procesem i użyciem narzędzi w pętli: działanie → informacja zwrotna ze środowiska → decyzja, aż uzna zadanie za skończone albo zadziała warunek zatrzymania.</td>
+<td><strong>Workflow:</strong> ścieżki wyznacza kod — przewidywalność dla dobrze określonych zadań; agent — elastyczność dla zadań otwartych kosztem ceny i ryzyka błędów. Przykład: obsługa zamówień — workflow klasyfikuje i kieruje do jednego narzędzia; agent sam łączy pobranie zamówienia, status przesyłki i zwrot. <strong>Orchestration:</strong> koordynator zna przebieg z góry, agent ustala go w trakcie.</td>
+</tr>
+<tr>
+<td><a href="architectures/rag.html">RAG</a></td>
+<td>AI</td>
+<td>Retrieval-augmented generation: przed odpowiedzią system wyszukuje istotne fragmenty w zewnętrznym zbiorze treści i dołącza je do promptu; wiedzę aktualizuje się w indeksie, bez trenowania modelu.</td>
+<td><strong>Agentic RAG</strong> (wpis planowany): model sam planuje kilka zapytań zamiast jednego. <strong>Fine-tuning</strong> (wpis planowany): zmienia wagi modelu, RAG daje wiedzę w prompcie. <strong>Wyszukiwarka:</strong> zwraca dokumenty człowiekowi, RAG — modelowi, który formułuje odpowiedź.</td>
+</tr>
+<tr>
+<td><a href="architectures/tool-protocol.html">Tool protocol</a></td>
+<td>AI</td>
+<td>Narzędzia, dane i szablony promptów dostarczają osobne programy — serwery — przez standardowy protokół; aplikacja AI (host) ma klienta na każdy serwer, odkrywa jego możliwości w czasie działania i przekazuje mu wywołania modelu. Przykład: MCP.</td>
+<td><strong>Narzędzia w kodzie aplikacji (function calling):</strong> funkcja należy do jednej aplikacji; przez protokół to samo narzędzie jest dostępne dla każdego hosta. <strong>Agent / workflow:</strong> mówią, kto decyduje o użyciu narzędzia; protokół — skąd narzędzie pochodzi. <strong>Ports and adapters:</strong> serwer MCP bywa adapterem wejściowym własnej aplikacji.</td>
+</tr>
+<tr>
+<td><a href="architectures/ddd.html">Domain-driven design (DDD)</a></td>
+<td>wzorce strategiczne: system; wzorce taktyczne: środek komponentu</td>
+<td>Struktura wyprowadzona z dziedziny biznesowej, ze wspólnym językiem (ubiquitous language). Wzorce strategiczne (strategic) dzielą system na konteksty ograniczone (bounded contexts), każdy z jednym modelem; wzorce taktyczne (tactical) budują model w kontekście: encje (entities) z regułami, obiekty wartości (value objects), agregaty (aggregates) jako granice spójności.</td>
+<td><strong>Anemic domain model</strong> (antywzorzec): encje to same dane, reguły są w usługach. <strong>Event-driven architecture:</strong> zdarzenia dziedziny (domain events) wewnątrz komponentu nie czynią z systemu architektury zdarzeń.</td>
+</tr>
+</tbody></table>
+<h2 id="antywzorce">Antywzorce</h2>
+<p>Antywzorzec (anti-pattern) to stan, w który system wpada przez błędne
+zastosowanie podejścia — nie podejście do wyboru. Wpis antywzorca opisuje,
+po czym go rozpoznać, od jakiego podejścia odbiega i jak go naprawić.</p>
+<table>
+<thead>
+<tr>
+<th>Antywzorzec</th>
+<th>Poziom</th>
+<th>Czym jest</th>
+<th>Od czego odbiega i jak naprawić</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="architectures/distributed-monolith.html">Distributed monolith</a></td>
+<td>system i komunikacja</td>
+<td>Osobno uruchamiane usługi, które nadal zachowują się jak jedna sprzężona aplikacja: dzielą bazę, wymagają wspólnych wdrożeń (lockstep deployment) albo tworzą synchroniczne łańcuchy wywołań; koszty rozproszenia bez korzyści mikrousług.</td>
+<td>Odbiega od <strong>microservices</strong>: tam usługi są niezależne — własne dane i osobne wdrożenie; mikrousługi określa niezależność zmian, nie liczba usług. Naprawa: własna baza każdej usługi i granice według dziedziny albo świadomy powrót do <strong>modular monolith</strong> (jedno wdrożenie, części rozdzielone kontraktami w kodzie).</td>
+</tr>
+<tr>
+<td><a href="architectures/big-ball-of-mud.html">Big ball of mud</a> (monolit bez modułów)</td>
+<td>system i komunikacja</td>
+<td>System o przypadkowej strukturze wynikającej z doraźnych poprawek: części sięgają do kodu i danych dowolnych innych, dane są globalne albo powielone, granic nie da się wskazać.</td>
+<td>Odbiega od <strong>modular monolith</strong>: tam też jedno wdrożenie, ale części mają granice i kontrakty — monolit sam w sobie nie jest antywzorcem, antywzorcem jest brak granic. Naprawa: wydzielanie modułów według zdolności biznesowych z regułami zależności, krok po kroku.</td>
+</tr>
+<tr>
+<td><a href="architectures/data-swamp.html">Data swamp</a> (bagno danych)</td>
+<td>dane</td>
+<td>Jezioro danych bez katalogu, metadanych i zarządzania: dane są, ale nie da się ich znaleźć, zrozumieć ani im zaufać.</td>
+<td>Odbiega od <strong>data lake</strong>: surowa postać danych jest cechą jeziora, brak ich opisu — antywzorcem. Naprawa: katalog z metadanymi i właścicielami, kontrola jakości przy ładowaniu, warstwy jakości (np. medalionowe).</td>
+</tr>
+<tr>
+<td><a href="architectures/anemic-domain-model.html">Anemic domain model</a></td>
+<td>środek komponentu</td>
+<td>Obiekty nazwane jak pojęcia dziedziny, ale bez zachowania (same pola z getterami i setterami); reguły biznesowe żyją w usługach.</td>
+<td>Odbiega od <strong>DDD</strong> (wzorce taktyczne): reguły w encjach i obiektach wartości, usługa aplikacji tylko koordynuje. Naprawa: przeniesienie reguł do encji, których dotyczą. Świadomie prosty kod bez modelu to <em>transaction script</em> (wpis planowany) — błędem jest model, który udaje DDD.</td>
+</tr>
+</tbody></table>
+<h2 id="format-wpisu">Format wpisu</h2>
+<p>Plik <code>architectures/&lt;nazwa&gt;.md</code>, nagłówek <code># &lt;nazwa w oryginale&gt; (&lt;polska nazwa&gt;)</code> i pola w tej kolejności:</p>
+<pre><code class="language-text">**Poziom:**
+**Czym jest z zewnątrz:**
+**Warunki konieczne:**
+**Co jest dowolne:**
+**Podobne podejścia i co je odróżnia:**
+**Typowe realizacje:**
+**Źródła:**
+**Punkty niezweryfikowane:**
+</code></pre>
+<p>Zasadę i przykład zapisujesz według sekcji „Pisanie zasad i przykładów”
+skilla <a href="../../knowledge-authoring.html">knowledge-authoring</a>: zasada
+ogólnie, przykład osobno i jawnie, bez produktu jako przykładu.</p>
+<p>Kluczowe pojęcie po polsku ma przy pierwszym użyciu angielski termin w
+nawiasie, np. „pośrednik (broker)”, żeby tłumaczenie dało się sprawdzić. W
+spisie kolumna „Czym jest” mówi, co odróżnia wpis, a kolumna „Czym różni się
+od podobnych” nazywa różnicę wobec każdego podobnego wpisu, nie tylko jego
+nazwę. Gdy dwa podejścia rozwiązują ten sam problem, porównanie pokazuje
+wspólny minimalny scenariusz i to, jak każde z nich go rozwiązuje; bez
+takiego scenariusza różnica jest tylko deklaracją. Pełne porównanie jest w
+jednym z dwóch wpisów, drugi do niego odsyła.</p>
+<p>Źródła to dokumentacja online albo strona autora, odczytane przy pisaniu
+wpisu; książka bez dostępnego tekstu nie jest jedynym źródłem. Nowy wpis
+dopisujesz do spisu; test procesu sprawdza, że spis i pliki się zgadzają.</p>
+<h2 id="zaplanowane-wpisy">Zaplanowane wpisy</h2>
+<p>Nazwy, na które porównania już się powołują: event sourcing, transaction script, star schema (schemat gwiazdy), reverse ETL,
+stream processing (przetwarzanie strumieniowe), agentic RAG, fine-tuning,
+multi-agent, saga, function calling (narzędzia w kodzie aplikacji), API
+gateway (brama API). Nazwy, na które powołują się przykłady w <code>SKILL.md</code> i
+<code>examples/</code> sprzed katalogu: local-first, outbox,
+entity–component–system (ECS).</p>
+<p>Reguła: każda nazwana architektura, wzorzec albo antywzorzec, na który
+powołuje się porównanie, ma własny wpis albo jest tu na liście planowanych.
+Wyjątek: pojęcia, które nie są podejściem (przykłady: warstwy fizyczne,
+tiers; „interfejs przy każdej klasie” jako błąd użycia portów; zwykłe
+wywołanie synchroniczne; łańcuch wywołań; wspólny stan zmienny) — wystarczy
+zdanie w porównaniu.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/reference/architecture-catalog.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

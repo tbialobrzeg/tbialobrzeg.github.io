@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Słownik pojęć procesu</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../process.html">Model procesu Software Factory</a></li><li><a href="guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="process-requirements.html">Wymagania procesu</a></li><li><a href="reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="reference/process-testing.html">Testowanie procesu</a></li><li><a href="reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="roles/principles.html">Zasady Tomasza</a></li><li><a href="software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="telemetry.html">Model telemetrii Software Factory</a></li><li class="current"><a href="terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="skills/acceptance-review.html">acceptance-review</a></li><li><a href="skills/architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="skills/change-design.html">change-design</a></li><li><a href="skills/designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="skills/knowledge-authoring.html">knowledge-authoring</a></li><li><a href="skills/lead-fork.html">lead-fork</a></li><li><a href="skills/leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="skills/product-architecture-design.html">product-architecture-design</a></li><li><a href="skills/product-publication.html">product-publication</a></li><li><a href="skills/product-showcase.html">product-showcase</a></li><li><a href="skills/product-start.html">product-start</a></li><li><a href="skills/product-takeover.html">product-takeover</a></li><li><a href="skills/prototype-design.html">prototype-design</a></li><li><a href="skills/prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="skills/python-project-environment.html">python-project-environment</a></li><li><a href="skills/requirement-elicitation.html">requirement-elicitation</a></li><li><a href="skills/requirement-specification.html">requirement-specification</a></li><li><a href="skills/task-acceptance.html">task-acceptance</a></li><li><a href="skills/task-authoring.html">task-authoring</a></li><li><a href="skills/task-delegation.html">task-delegation</a></li><li><a href="skills/task-execution.html">task-execution</a></li><li><a href="skills/task-plan-review.html">task-plan-review</a></li><li><a href="skills/task-planning.html">task-planning</a></li><li><a href="skills/task-process-audit.html">task-process-audit</a></li><li><a href="skills/user-communication.html">user-communication</a></li><li><a href="skills/visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><!-- knowledge-read: whole-document -->
+
+<h1 id="słownik-pojęć-procesu">Słownik pojęć procesu</h1>
+<blockquote>
+<p>Ten plik jest wygenerowany. Nie edytuj go ręcznie: zmień wkład właściciela terminu, odtwórz referencje interfejsu wiersza poleceń komendy <code>process</code>, a następnie uruchom <code>knowledge/cli docs terminology-generate</code>.</p>
+</blockquote>
+<h2 id="cel">Cel</h2>
+<p>Słownik scala indeks definicji należących do modelu procesu, modelu telemetrii i implementacji publicznego interfejsu wiersza poleceń komendy <code>process</code>. Każdy wpis prowadzi do jedynego miejsca, w którym właściciel definiuje pojęcie; słownik nie powiela tych definicji.</p>
+<h2 id="rodzaje-rzeczy">Rodzaje rzeczy</h2>
+<table>
+<thead>
+<tr>
+<th>Rodzaj</th>
+<th>Znaczenie</th>
+<th>Przykład</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pojęcie procesu</td>
+<td>rzecz, decyzja albo relacja potrzebna do opisu pracy</td>
+<td>kontrakt zadania, odbiór</td>
+</tr>
+<tr>
+<td>Trwały rekord danych</td>
+<td>zapisane dane odczytywane przez narzędzia procesu; trwałość nie oznacza wersjonowania w Git</td>
+<td>rekord zadania, zakres telemetrii audytu</td>
+</tr>
+<tr>
+<td>Komenda <code>process</code></td>
+<td>publiczne polecenie narzędzi procesu, które konkretny agent LLM może wywołać z argumentami; odczytuje albo zmienia lokalny stan zgodnie z własnym kontraktem</td>
+<td><code>process task submit-candidate --candidate-file &lt;plik&gt;</code></td>
+</tr>
+<tr>
+<td>Artefakt plikowy</td>
+<td>plik będący dowodem albo wynikiem</td>
+<td><code>audit.md</code>, migawka JSON</td>
+</tr>
+</tbody></table>
+<p>ID pojęcia jest stabilnym kluczem słownika używanym przez odnośniki widoku HTML. Nie jest nazwą pola danych ani wartością przekazywaną do komendy <code>process</code>.</p>
+<h2 id="konwencja-ścieżek">Konwencja ścieżek</h2>
+<ul>
+<li><code>requirements/...</code>, <code>prototype/...</code>, <code>architecture/...</code> oraz <code>process/onboarding/...</code>, <code>process/skills/...</code>, <code>process/backlog/...</code> i <code>process/*.json</code> oznaczają ścieżki względem korzenia repozytorium produktu, wskazanego przez <code>--project</code>.</li>
+<li><code>tmp/...</code> oznacza lokalną ścieżkę względem tego samego repozytorium produktu.</li>
+<li>Pozostałe <code>process/...</code> (np. <code>process/runtime/</code>, <code>process/docs/</code>) oznaczają ścieżkę względem repozytorium procesu.</li>
+<li><code>knowledge/...</code> oznacza ścieżkę względem tego samego repozytorium; zawiera generator wiedzy i widoku HTML.</li>
+</ul>
+<h2 id="konwencja-nazw">Konwencja nazw</h2>
+<ul>
+<li><code>task-*</code> — pojęcia cyklu życia konkretnego zadania;</li>
+<li><code>telemetry-*</code> — dane, obserwacje i zakresy telemetrii;</li>
+<li><code>flutter-*</code>, <code>capture-*</code>, <code>voice-*</code> — pojęcia konkretnych adapterów;</li>
+<li>bez prefiksu tylko pojęcia jednoznaczne w całym procesie, np. <code>backlog</code>, <code>llm-agent</code> i <code>process-role</code>.</li>
+</ul>
+<p>Nazwa komendy nie musi być ID pojęcia. Komenda wykonuje operację, rekord przechowuje dane, a artefakt zawiera wynik. Słownik pokazuje relację między nimi, zamiast mieszać je pod jednym terminem.</p>
+<h2 id="narzędzia-i-dane-procesu">Narzędzia i dane procesu</h2>
+<table>
+<thead>
+<tr>
+<th>Pojęcie</th>
+<th>Właściciel</th>
+<th>Definicja</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Uchwyt komendy</td>
+<td><code>task_process.command_execution</code></td>
+<td><a href="reference/glossary.html#command-handle">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Rejestr kosztu</td>
+<td><code>task_process.cost</code></td>
+<td><a href="reference/glossary.html#cost-ledger">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Eval instrukcji</td>
+<td><code>task_process.evals</code></td>
+<td><a href="reference/glossary.html#instruction-eval">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Zgoda na koszt</td>
+<td><code>task_process.cost</code></td>
+<td><a href="reference/glossary.html#paid-services-consent">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Lokalny stan procesu</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#process-local-state">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Narzędzia procesu</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#process-tools">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Uwaga produktu</td>
+<td><code>task_process.notes</code></td>
+<td><a href="reference/glossary.html#product-note">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Reguły testów procesu</td>
+<td><code>task_process.self_tests</code></td>
+<td><a href="reference/glossary.html#self-test-scope">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Dane tymczasowe produktu</td>
+<td><code>task_process.tmp_cleanup</code></td>
+<td><a href="reference/glossary.html#temporary-data">przejdź do definicji</a></td>
+</tr>
+</tbody></table>
+<h2 id="uczestnicy-procesu">Uczestnicy procesu</h2>
+<table>
+<thead>
+<tr>
+<th>Pojęcie</th>
+<th>Właściciel</th>
+<th>Definicja</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Wykonawca</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#executor">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Designer zewnętrzny</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#external-designer">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Projekt Lidera</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#lead-prototype-design">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Konkretny agent LLM</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#llm-agent">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Lider procesu</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#process-lead">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Rola w procesie</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#process-role">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Lider produktu</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#product-lead">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Reprezentant produktu</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#product-representative">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Identyfikator aktora telemetrycznego</td>
+<td><code>process/docs/telemetry-model.md</code></td>
+<td><a href="telemetry.html#telemetry-actor-id">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Użytkownik</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#user">przejdź do definicji</a></td>
+</tr>
+</tbody></table>
+<h2 id="uzasadnianie-i-dowody">Uzasadnianie i dowody</h2>
+<table>
+<thead>
+<tr>
+<th>Pojęcie</th>
+<th>Właściciel</th>
+<th>Definicja</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dowód bezpośredni</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#direct-evidence">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Hipoteza</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#hypothesis">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Dowód pośredni</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#indirect-evidence">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Właściciel mechanizmu</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#mechanism-owner">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Obserwacja</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#observation">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Norma produktu (cel)</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#product-norm">przejdź do definicji</a></td>
+</tr>
+</tbody></table>
+<h2 id="cykl-życia-zadania">Cykl życia zadania</h2>
+<table>
+<thead>
+<tr>
+<th>Pojęcie</th>
+<th>Właściciel</th>
+<th>Definicja</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Backlog</td>
+<td><code>task_process.task_lifecycle</code></td>
+<td><a href="reference/glossary.html#backlog">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Mapa kodu</td>
+<td><code>task_process.codebase</code></td>
+<td><a href="reference/glossary.html#code-map">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Zmiana kluczowa modelu danych</td>
+<td><code>task_process.data_model</code></td>
+<td><a href="reference/glossary.html#data-model-change">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Przeszkoda zewnętrzna</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#external-blocker">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Cykl importów</td>
+<td><code>task_process.architecture</code></td>
+<td><a href="reference/glossary.html#import-cycle">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Raport audytu procesu</td>
+<td><code>task_process.task_lifecycle</code></td>
+<td><a href="reference/glossary.html#process-audit-report">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Znacznik shortcut</td>
+<td><code>task_process.codebase</code></td>
+<td><a href="reference/glossary.html#shortcut-marker">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Zadanie procesu</td>
+<td><code>task_process.task_lifecycle</code></td>
+<td><a href="reference/glossary.html#task">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Odbiór zadania</td>
+<td><code>task_process.task_lifecycle</code></td>
+<td><a href="reference/glossary.html#task-acceptance">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Kryterium odbioru zadania</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#task-acceptance-criterion">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Zgłoszony rezultat wykonania zadania do odbioru</td>
+<td><code>task_process.task_lifecycle</code></td>
+<td><a href="reference/glossary.html#task-candidate">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Kontrola kontraktowa</td>
+<td><code>task_process.task_lifecycle</code></td>
+<td><a href="reference/glossary.html#task-check">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Potwierdzenie kontroli</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#task-check-receipt">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Aktywny kontekst zadania</td>
+<td><code>task_process.task_lifecycle</code></td>
+<td><a href="reference/glossary.html#task-context">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Kontrakt zadania</td>
+<td><code>task_process.task_lifecycle</code></td>
+<td><a href="reference/glossary.html#task-contract">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Plan wykonania zadania</td>
+<td><code>task_process.task_lifecycle</code></td>
+<td><a href="reference/glossary.html#task-execution-plan">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Stan zadania</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#task-state">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Akceptacja użytkownika</td>
+<td><code>task_process.task_lifecycle</code></td>
+<td><a href="reference/glossary.html#user-acceptance">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Widok dla Użytkownika</td>
+<td><code>task_process.data_model</code></td>
+<td><a href="reference/glossary.html#user-view">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Ręczny przegląd wizualny</td>
+<td><code>task_process.task_lifecycle</code></td>
+<td><a href="reference/glossary.html#visual-review">przejdź do definicji</a></td>
+</tr>
+</tbody></table>
+<h2 id="adaptery-i-dokumentacja">Adaptery i dokumentacja</h2>
+<table>
+<thead>
+<tr>
+<th>Pojęcie</th>
+<th>Właściciel</th>
+<th>Definicja</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sesja ręczna w tle</td>
+<td><code>task_process.flutter_application</code></td>
+<td><a href="reference/glossary.html#application-background-session">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Przygotowanie artefaktu aplikacji</td>
+<td><code>task_process.flutter_application</code></td>
+<td><a href="reference/glossary.html#application-build-preparation">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Tryb danych aplikacji</td>
+<td><code>task_process.flutter_application</code></td>
+<td><a href="reference/glossary.html#application-data-mode">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Scenariusz E2E aplikacji</td>
+<td><code>task_process.flutter_application</code></td>
+<td><a href="reference/glossary.html#application-e2e-scenario">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Potwierdzenie porównywalności zrzutów</td>
+<td><code>task_process.capture</code></td>
+<td><a href="reference/glossary.html#capture-comparison-receipt">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Manifest zrzutu weryfikacyjnego</td>
+<td><code>task_process.capture</code></td>
+<td><a href="reference/glossary.html#capture-manifest">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Zrzut komponentu</td>
+<td><code>task_process.capture</code></td>
+<td><a href="reference/glossary.html#component-capture">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Raport pokrycia</td>
+<td><code>task_process.coverage</code></td>
+<td><a href="reference/glossary.html#coverage-report">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Artefakt pochodny</td>
+<td><code>task_process.documentation</code></td>
+<td><a href="reference/glossary.html#derived-documentation">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Pełny zrzut weryfikacyjny całego ekranu</td>
+<td><code>task_process.capture</code></td>
+<td><a href="reference/glossary.html#full-capture">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Plik pochodzenia obrazu</td>
+<td><code>task_process.image</code></td>
+<td><a href="reference/glossary.html#image-provenance">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Katalog Liderów</td>
+<td><code>task_process.leaders</code></td>
+<td><a href="reference/glossary.html#leader-directory">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Operacja produktu</td>
+<td><code>task_process.product_operation</code></td>
+<td><a href="reference/glossary.html#product-operation">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Deklaracja procesu produktu</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#product-process-configuration">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Target referencyjny</td>
+<td><code>task_process.flutter_application</code></td>
+<td><a href="reference/glossary.html#reference-target">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Konfiguracja wymagań</td>
+<td><code>task_process.requirements</code></td>
+<td><a href="reference/glossary.html#requirements-configuration">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Adapter technologii procesu</td>
+<td><code>process/docs/process-model.md</code></td>
+<td><a href="../process.html#technology-adapter">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Zdolność technologii</td>
+<td><code>task_process.technology</code></td>
+<td><a href="reference/glossary.html#technology-capability">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Komunikat głosowy</td>
+<td><code>task_process.voice_communication</code></td>
+<td><a href="reference/glossary.html#voice-message">przejdź do definicji</a></td>
+</tr>
+</tbody></table>
+<h2 id="telemetria-i-obserwowalność">Telemetria i obserwowalność</h2>
+<table>
+<thead>
+<tr>
+<th>Pojęcie</th>
+<th>Właściciel</th>
+<th>Definicja</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Historia jakości kodu</td>
+<td><code>task_process.metrics</code></td>
+<td><a href="reference/glossary.html#code-quality-history">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Odsetek przyjętych za pierwszym razem</td>
+<td><code>task_process.metrics</code></td>
+<td><a href="reference/glossary.html#first-pass-rate">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Aktor telemetryczny</td>
+<td><code>task_process.telemetry</code></td>
+<td><a href="reference/glossary.html#telemetry-actor">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Zakres telemetrii audytu</td>
+<td><code>task_process.telemetry</code></td>
+<td><a href="reference/glossary.html#telemetry-audit-scope">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Migawka telemetrii audytu</td>
+<td><code>process/docs/telemetry-model.md</code></td>
+<td><a href="telemetry.html#telemetry-audit-snapshot">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Zdarzenie telemetryczne</td>
+<td><code>task_process.telemetry</code></td>
+<td><a href="reference/glossary.html#telemetry-event">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Obserwacja wywołania narzędzia</td>
+<td><code>process/docs/telemetry-model.md</code></td>
+<td><a href="telemetry.html#telemetry-tool-observation">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Kategoria pracy</td>
+<td><code>task_process.telemetry</code></td>
+<td><a href="reference/glossary.html#telemetry-work-category">przejdź do definicji</a></td>
+</tr>
+<tr>
+<td>Wywołanie narzędzia</td>
+<td><code>process/docs/telemetry-model.md</code></td>
+<td><a href="telemetry.html#tool-invocation">przejdź do definicji</a></td>
+</tr>
+</tbody></table>
+<footer>Widok tylko do odczytu, wygenerowany z <code>generated/process/terminology/process-terminology.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill: designer-prototype-collaboration</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="acceptance-review.html">acceptance-review</a></li><li><a href="architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="change-design.html">change-design</a></li><li class="current"><a href="designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="knowledge-authoring.html">knowledge-authoring</a></li><li><a href="lead-fork.html">lead-fork</a></li><li><a href="leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="product-architecture-design.html">product-architecture-design</a></li><li><a href="product-publication.html">product-publication</a></li><li><a href="product-showcase.html">product-showcase</a></li><li><a href="product-start.html">product-start</a></li><li><a href="product-takeover.html">product-takeover</a></li><li><a href="prototype-design.html">prototype-design</a></li><li><a href="prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="python-project-environment.html">python-project-environment</a></li><li><a href="requirement-elicitation.html">requirement-elicitation</a></li><li><a href="requirement-specification.html">requirement-specification</a></li><li><a href="task-acceptance.html">task-acceptance</a></li><li><a href="task-authoring.html">task-authoring</a></li><li><a href="task-delegation.html">task-delegation</a></li><li><a href="task-execution.html">task-execution</a></li><li><a href="task-plan-review.html">task-plan-review</a></li><li><a href="task-planning.html">task-planning</a></li><li><a href="task-process-audit.html">task-process-audit</a></li><li><a href="user-communication.html">user-communication</a></li><li><a href="visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="designer-prototype-collaboration">Designer Prototype Collaboration</h1>
+<p>Prototyp jest kontraktem designu i zachowania, nie kodem do kopiowania: Wykonawca nie kopiuje
+HTML/CSS prototypu.</p>
+<p>Nową rewizję zamawiasz tylko, gdy zadanie zmienia wygląd ekranu (nowy albo zmieniony element,
+układ, stan widoczny). Przykład: nowa reguła punktacji z tym samym licznikiem — bez rewizji;
+nowy licznik combo — rewizja.</p>
+<p>Format paczki, manifestu v3, paska narzędzi podglądu i anchoru capture opisuje wyłącznie
+<a href="../reference/prototype-package-standard.html"><code>process/docs/prototype-package-standard.md</code></a>:
+czytasz go w całości przed briefem i odbiorem i w briefie do niego odsyłasz.</p>
+<h2 id="kto-projektuje">Kto projektuje</h2>
+<p>Pole <code>designer</code> w <code>process/product-decisions.json</code>: <code>external</code> (domyślnie), <code>internal</code> albo
+<code>none</code> (bez UI). Wygląd akceptuje decydujący z <code>decided_by</code> (Użytkownik albo Reprezentant
+produktu). Wyjątek: styl grafiki i muzyki wybiera zawsze Tomasz z próbek
+(<a href="designer-prototype-collaboration/reference/images.html#nowy-styl-grafiki-albo-muzyki">reference/images.md</a>).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>external</code></th>
+<th><code>internal</code> (skill <code>prototype-design</code>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Brief</td>
+<td>z <a href="designer-prototype-collaboration/reference/designer-brief-template.html">szablonu</a>; wymiana: <a href="designer-prototype-collaboration/reference/external-designer.html">reference/external-designer.md</a>, przykłady: <a href="designer-prototype-collaboration/reference/examples.html">reference/examples.md</a></td>
+<td>bez briefu, decyzje wprost z decydującym</td>
+</tr>
+<tr>
+<td>Rewizja</td>
+<td>ZIP w kanonicznym układzie</td>
+<td>ta sama zawartość wprost w <code>prototype/</code> (tylko najnowsza)</td>
+</tr>
+<tr>
+<td>Kandydat</td>
+<td>rozpakowana paczka w <code>tmp/designer-briefs/</code></td>
+<td>niezatwierdzony diff <code>prototype/</code></td>
+</tr>
+<tr>
+<td>Akceptacja</td>
+<td><code>prototype/</code> zastąpione paczką, commit</td>
+<td>commit diffu <code>prototype/</code></td>
+</tr>
+<tr>
+<td>Odrzucenie</td>
+<td>paczka zostaje w <code>tmp/</code></td>
+<td>Lider poprawia rewizję albo cofa diff <code>prototype/</code> poza <code>prototype/showcase/</code></td>
+</tr>
+</tbody></table>
+<p>Przygotowując brief, zostawiasz produkt i prototyp bez zmian.</p>
+<p><code>prototype/showcase/</code> (skill <code>product-showcase</code>) nie należy do rewizji: nie wchodzi do paczki
+ani publikacji prototypu i nie jest zastępowany przy akceptacji.</p>
+<h2 id="katalog-przed-ekranami">Katalog przed ekranami</h2>
+<p>Katalog komponentów jest akceptowany przed ekranami; ekrany używają tylko jego komponentów.
+Katalog, cztery poziomy ID, kontrakty interakcji i szablony stanów:
+<a href="designer-prototype-collaboration/reference/catalog-and-ids.html">reference/catalog-and-ids.md</a>. Rewizja zachowuje ID spoza
+zmiany; zmiana semantyki tylko z wpisem w <code>changelog.md</code> (baza, nowa rewizja, dodane, zmienione,
+usunięte ID). Nowa decyzja po zamknięciu katalogu: gdy zmienia zachowanie albo
+znaczenie/dostępność, ponownie otwiera fragment katalogu; wspólny wygląd nie jest zgodą na
+ujednolicenie zachowania.</p>
+<h2 id="responsywność">Responsywność</h2>
+<p>Domyślne targety (<code>target_id</code>): <code>mac-wide</code> 1440×900, <code>iphone-standard</code> 393×852,
+<code>android-standard</code> 412×915, <code>mobile-compact</code> 360×800, <code>mobile-large</code> 440×956; zmiana wymaga
+akceptacji decydującego. Każdy zmieniany układ opisujesz deklaratywnie (kolumny i szerokości,
+kolejność, widoczność, wariant, scroll, minima), żeby implementacja nie analizowała HTML/CSS.
+Każdy target ma rozmiar powierzchni roboczej (<code>targets[].width</code>, <code>height</code>) i dokładnie jeden
+nieinteraktywny anchor <code>data-element-id=&quot;element.product-work-surface&quot;</code> w każdym stanie; visual
+review mierzy w aplikacji ten sam anchor w tym samym rozmiarze.</p>
+<h2 id="odbiór">Odbiór</h2>
+<p>Autor rewizji przed oddaniem sprawdza strukturę i checksumy, manifest, lokalne zasoby,
+deterministyczne otwarcie każdego stanu i kontrakty interakcji; wynik w sekcji <strong>Raport
+kontroli</strong> w <code>README.md</code>. Wersja rewizji nie zależy od numeru pliku z Downloads.</p>
+<p>Odrzucasz rewizję, gdy: format jest legacy albo alternatywny (bez adaptera); anchor brakuje, jest
+wieloznaczny, interaktywny albo ma inny rozmiar niż <code>targets[]</code>; chronione ID zmieniono bez
+changelogu; odbiega od briefu. Grafika rastrowa: <a href="designer-prototype-collaboration/reference/images.html">reference/images.md</a>.
+Do akceptacji decydującego rewizja jest kandydatem. Kontrakt implementacji odwołuje się do
+semantyki i widocznego zachowania prototypu, nigdy do struktury HTML/CSS.</p>
+<h2 id="publikacja-zaakceptowanej-rewizji">Publikacja zaakceptowanej rewizji</h2>
+<p>Akceptacja jest stałą zgodą na publikację pod <code>https://prototypes.bialobrzeg.pl/&lt;slug&gt;/</code>
+(repozytorium <code>tbialobrzeg/prototypes.bialobrzeg.pl</code>, katalog <code>&lt;slug&gt;/</code>); numeru rewizji nie ma
+w URL. Kandydata, starsze rewizje i inny produkt publikujesz tylko na nowe polecenie. Kroki:
+skill <a href="product-publication.html">product-publication</a>.</p>
+<ol>
+<li>Zweryfikuj manifest i <code>checksums.sha256</code> zaakceptowanej rewizji.</li>
+<li>Opublikuj kanoniczną paczkę (przy <code>internal</code>: zatwierdzony <code>prototype/</code>) bez briefów, <code>tmp/</code>,
+<code>prototype/showcase/</code>, ZIP-ów i danych użytkownika.</li>
+<li>Potwierdź <code>revision_id</code> pod stałym URL i zapisz wynik przy decyzji odbiorczej.</li>
+</ol>
+<p>Usunięcie starych rewizji z publicznego repozytorium albo ograniczenie dostępu to osobna decyzja
+Tomasza, nie część publikacji.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/designer-prototype-collaboration/SKILL.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

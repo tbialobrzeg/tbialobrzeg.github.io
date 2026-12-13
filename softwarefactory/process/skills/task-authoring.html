@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill: task-authoring</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="acceptance-review.html">acceptance-review</a></li><li><a href="architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="change-design.html">change-design</a></li><li><a href="designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="knowledge-authoring.html">knowledge-authoring</a></li><li><a href="lead-fork.html">lead-fork</a></li><li><a href="leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="product-architecture-design.html">product-architecture-design</a></li><li><a href="product-publication.html">product-publication</a></li><li><a href="product-showcase.html">product-showcase</a></li><li><a href="product-start.html">product-start</a></li><li><a href="product-takeover.html">product-takeover</a></li><li><a href="prototype-design.html">prototype-design</a></li><li><a href="prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="python-project-environment.html">python-project-environment</a></li><li><a href="requirement-elicitation.html">requirement-elicitation</a></li><li><a href="requirement-specification.html">requirement-specification</a></li><li><a href="task-acceptance.html">task-acceptance</a></li><li class="current"><a href="task-authoring.html">task-authoring</a></li><li><a href="task-delegation.html">task-delegation</a></li><li><a href="task-execution.html">task-execution</a></li><li><a href="task-plan-review.html">task-plan-review</a></li><li><a href="task-planning.html">task-planning</a></li><li><a href="task-process-audit.html">task-process-audit</a></li><li><a href="user-communication.html">user-communication</a></li><li><a href="visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="kontrakt-zadania">Kontrakt zadania</h1>
+<h2 id="1-przebieg">1. Przebieg</h2>
+<ol>
+<li>Zbadaj zgłoszenie (sekcja 2). Brakujące decyzje wydobywasz skillem
+<code>requirement-elicitation</code>, wymaganie zapisujesz skillem
+<code>requirement-specification</code>. Uwagę z <code>process notes list</code>, która staje się
+tym zadaniem, zamykasz przez <code>notes close --task-id</code>.</li>
+<li>Odpowiedz na dwa pytania i ustal rozmiar (sekcje 3–4).</li>
+<li>Przygotuj projekt zmiany (skill <code>change-design</code>) i pokaż brief: stan
+obecny, rezultat, zakres i wyłączenia, hipoteza o właścicielu, projekt
+zmiany, sposób sprawdzenia. Kryteria pokazujesz do jawnego zatwierdzenia
+jako scenariusze (wejście, akcja, widoczny skutek) z ID wymagań; kryterium
+oparte tylko na przyjętej rekomendacji albo Twoim rozstrzygnięciu oznaczasz
+„(rekomendacja)” albo „(rozstrzygnięcie Lidera)”. Przy zmianie wyglądu
+brief nazywa stan aplikacji, publiczne ID elementów i zamkniętą listę
+atrybutów porównania (sekcja 5).</li>
+<li>Po jawnej akceptacji zapisz specyfikację (sekcja 6).</li>
+</ol>
+<p>Bez decyzji nie tworzysz zadania gotowego do pracy i nie implementujesz. Przed
+zapisem sprawdzasz listę gotowości: <code>reference/readiness.md</code>.</p>
+<h2 id="2-od-objawu-do-właściciela">2. Od objawu do właściciela</h2>
+<p>Objaw (symptom) nie jest diagnozą ani poleceniem lokalnej poprawki. Zapisz
+osobno: obserwację z warunkami, normę (wymaganie, prototyp), hipotezę o
+właścicielu mechanizmu, zależnych konsumentów i przypadek, który hipotezę
+potwierdzi albo obali. Zakres wyznacza potwierdzenie właściciela mechanizmu;
+lokalna poprawka tylko, gdy właścicielem jest lokalny komponent. Błąd przy
+istniejącym wymaganiu nie zmienia wymagania: zadanie przywraca zgodność i
+dopisuje brakujący przypadek testu.</p>
+<h2 id="3-wygląd-i-zachowanie">3. Wygląd i zachowanie</h2>
+<ul>
+<li><strong>Czy zmienia się wygląd?</strong> Tak, gdy zmienia się prototyp albo widoczny
+element; dowodem jest porównanie zrzutu aplikacji z prototypem
+(<code>visual_review.required: true</code> z parami).</li>
+<li><strong>Czy zmienia się zachowanie?</strong> Zachowanie to obserwowalny skutek dla
+użytkownika albo na granicy produktu (dane trwałe, plik, API) przy danym
+wejściu i akcji; wymaga uruchomionego testu tego skutku.</li>
+</ul>
+<p>Sama interaktywność elementu nie jest zmianą zachowania, a zmiana samego
+zachowania nie ma pary z prototypem. Zadanie bez obu (refaktor, narzędzia,
+testy) dowodzi się testami regresji i przeglądem architektury.</p>
+<h2 id="4-rozmiar">4. Rozmiar</h2>
+<p>Zadanie zmienia jedną część produktu (reguły, zapis danych, ekran, dźwięk) i
+jedno zachowanie (jedna akcja albo zdarzenie z jego skutkiem; nazwa „X i Y”
+zwykle znaczy dwa). Więcej części dzielisz na zadania z osobnym odbiorem;
+naprawa błędu i nowa funkcja to osobne zadania. Zadanie przygotowujące
+(architektura, prototyp, szkielet) ma jeden rezultat i stoi przed zadaniami,
+które od niego zależą.</p>
+<p>Lista zadań to tabela: zadanie, część, zachowanie (albo rezultat), zmienia
+wygląd, zmienia zachowanie, kryteria, zależy od. Wiersz z dwiema częściami
+albo dwoma zachowaniami dzielisz; podziału przyjętego już przez decydującego
+nie pytasz ponownie. Rezultat z kilkoma akcjami („dodaj, zjedzone, cofnij”) to
+tyle zadań, ile akcji; testy istniejącego zachowania to osobne zadanie.
+Zadanie zmieniające wygląd zależy od rewizji prototypu i ma pary na profilach
+ze <code>## Środowisko docelowe</code>; zadanie zmieniające model danych przytacza zgodę
+decydującego (numer <code>Q…</code> i słowa).</p>
+<h3 id="zadanie-sprzątające-stała-zgoda">Zadanie sprzątające (stała zgoda)</h3>
+<p>Poprawka kodu łamiącego ramę bez zmiany zachowania, wymagań i ramy nie wymaga
+akceptacji briefu (także przy Reprezentancie produktu). Źródło to dokładnie
+jedno: pozycja <code>F-…</code> z <code>process/backlog/findings-register.json</code> albo punkt z
+<code>process metrics code</code>. Kontrakt ma <code>&quot;cleanup&quot;: {&quot;source&quot;: &quot;F-…&quot;}</code> (albo
+<code>&quot;metrics code: &lt;liczba&gt;&quot;</code>), a specyfikacja zdanie „Stała zgoda na zadanie
+sprzątające, źródło …”. Zakładasz je bez pytania i prowadzisz jak każde;
+bramka <code>cleanup</code> w <code>task gates</code> sprawdza limit linii, brak zmian
+<code>requirements/</code>, <code>architecture/</code> i asercji testów — gdy nie przechodzi,
+dzielisz zadanie albo robisz zwykłe z briefem. Po zamknięciu informujesz
+decydującego, co poprawiono. Nowe narzędzie analizy to nie sprzątanie.</p>
+<h2 id="5-pozycja-wymagania-i-dowód">5. Pozycja wymagania i dowód</h2>
+<p>Każda pozycja specyfikacji ma pięć części: <code>Obecny fakt</code>, <code>Właściciel zmiany</code>, <code>Zakres przypadków</code>, <code>Pożądany rezultat</code>, <code>Walidacja jakościowa</code>.
+Bez słów „napraw”, „dopasuj”, „jak w prototypie”, „wszystkie”, „w razie
+potrzeby”, „zbadaj”, „wybierz” bez doprecyzowania i bez numerów sekcji
+dokumentów. Zmiana UI podaje stan aplikacji i prototypu, <code>element_id</code> każdego
+elementu, zamkniętą listę atrybutów i elementy poza zakresem; gdy element
+renderuje wspólny komponent, wymieniasz jego innych konsumentów.</p>
+<p>Dowód właściwości pokazuje ją bezpośrednio: wygląd — ręczne porównanie cropa
+aplikacji i prototypu w tym samym stanie i profilu; działanie — przepływ w
+uruchomionym produkcie albo test, którego wejście, akcja i asercja obejmują
+ten skutek. Kod, CSS, log, nazwa testu i zielony wynik to dowód pośredni.
+Pary <code>visual_review</code>: <code>reference/visual-review-pairs.md</code>. Przy zmianie UI
+wskazujesz istniejące testy zmienianego elementu z decyzją <code>bez zmiany</code>,
+<code>rozszerzyć</code>, <code>skorygować</code> albo <code>dodać</code> i uruchamiasz najmniejszy zakres, nie
+całego pakietu UI.</p>
+<h2 id="6-zapis">6. Zapis</h2>
+<p>Jeden plik <code>tmp/tasks/&lt;ID&gt;/specification.md</code>: dwie linie „Zmienia wygląd:
+tak/nie, bo …” i „Zmienia zachowanie: tak/nie, bo …”, polski opis (fakty,
+decyzje z numerami <code>Q…</code> i słowami decydującego, pozycje, sekcja „Projekt zmiany”, linia
+„Sprawdzone pliki ustawień: …”), <code>## Ryzyka odbioru</code>, <code>## Środowisko docelowe</code>, <code>## Kontrakt maszynowy</code> z blokiem JSON. Linię plików ustawień i
+ryzyka sprawdza <code>task start</code>.</p>
+<p><strong>Pliki ustawień.</strong> Przeszukujesz po nazwie każdej zmienianej operacji, testu i
+komponentu pliki konfiguracji produktu (lista: <code>reference/readiness.md</code>);
+każdy trafiony plik idzie do zakresu albo wyłączeń z powodem.</p>
+<p><strong>Ryzyka odbioru.</strong> Każde ryzyko z <code>independent_acceptance</code> ma pozycję
+<code>- &lt;ryzyko&gt; → &lt;pokrycie&gt;</code>: <code>kryterium N</code>, ID przypadku wymagania (<code>R-3.2-a</code>)
+albo <code>akceptujemy: &lt;powód&gt;</code> z decyzją Użytkownika lub regułą procesu. Bez
+ryzyk: „Brak ryzyk, bo …”. Ryzyko bez kryterium wraca jako błąd u Użytkownika.</p>
+<pre><code class="language-markdown">## Ryzyka odbioru
+
+- przeciąganie na telefonie przewija stronę → `R-4.3-b`
+- WebKit zamiast Safari → akceptujemy: emulacja (decyzja Tomasza)
+</code></pre>
+<p><code>## Środowisko docelowe</code> ma trzy pozycje (sprawdza je <code>task start</code>):</p>
+<pre><code class="language-markdown">- **Platformy:** web w Chromium: widok telefonu i Mac.
+- **Sieć i urządzenie:** telefon średniej klasy przez LTE; Mac przez Wi-Fi.
+- **Dowód:** emulacja (albo `urządzenie`, albo `lokalnie` dla produktu bez interfejsu).
+</code></pre>
+<p>Ograniczenie środowiska zmieniające rezultat jest decyzją do rundy; szczegóły:
+<code>reference/target-environment.md</code>.</p>
+<p>Blok JSON: <code>result</code>, <code>scope</code>, <code>exclusions</code>, <code>sources</code>, <code>resume_context</code>,
+<code>requirement_refs</code> (zadanie techniczne — pusta lista z powodem w opisie),
+<code>acceptance_criteria</code>, <code>execution_protocol</code> (<code>executor_checks</code>,
+<code>leader_checks</code>, <code>leader_receipt_policy</code>, <code>visual_evidence</code>, <code>visual_review</code>,
+<code>independent_acceptance</code>), <code>checks</code>, <code>requires_user_acceptance</code>.
+<code>execution_protocol.independent_acceptance</code> opisuje ryzyko do niezależnego
+zbadania albo „brak sensownego ryzyka”, nie gotowy przypadek ani
+przedwczesną checklistę. <code>plan_review_required: true</code> ustawiasz, gdy projekt
+zmiany zmienia trwały model danych. Wynik do odbioru Użytkownika ma
+<code>requires_user_acceptance: true</code>. Zadanie dodające narzędzie analizy ma sekcję
+„Rozpatrzone gotowe narzędzia”: <code>reference/analysis-tools.md</code>. W <code>checks</code>
+tylko kontrole potwierdzające rezultat.</p>
+<p>Zapisujesz przez <code>process task create --specification-file …</code>; kryteria
+odsyłają do ID wymagań. Przed zapisem nie mówisz, że zadanie jest zapisane.</p>
+<p><strong>Znana porażka testu.</strong> Test, który nie przechodzi z powodu decyzji Tomasza,
+pomijasz z nazwy w <code>argv</code> kontroli, nie całym plikiem. Pytest <code>-k</code> dopasowuje
+podciąg, a <code>--deselect</code> prefiks, więc <code>--deselect plik::test_x</code> pomija też
+<code>test_x_list</code> (wtedy <code>-k &#39;not test_x or test_x_list&#39;</code>); listą zebranych testów
+z tym samym <code>argv</code> (<code>--collect-only -q</code>) sprawdzasz, że pomijasz dokładnie znane
+porażki. Specyfikacja wymienia je w punkcie „Znane porażki”: test, komunikat,
+powód, decyzja (<code>Q…</code>). Test bez takiej decyzji poprawiasz albo pytasz Tomasza.</p>
+<p><strong>Zmiana kontraktu i płatne usługi:</strong> <code>reference/special-cases.md</code> (zmiana
+zachowania albo osłabienie kryterium wymaga zgody Użytkownika).</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/task-authoring/SKILL.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

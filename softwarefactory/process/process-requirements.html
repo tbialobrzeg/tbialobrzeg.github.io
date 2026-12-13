@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wymagania procesu</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../process.html">Model procesu Software Factory</a></li><li><a href="guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li class="current"><a href="process-requirements.html">Wymagania procesu</a></li><li><a href="reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="reference/process-testing.html">Testowanie procesu</a></li><li><a href="reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="roles/principles.html">Zasady Tomasza</a></li><li><a href="software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="telemetry.html">Model telemetrii Software Factory</a></li><li><a href="terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="skills/acceptance-review.html">acceptance-review</a></li><li><a href="skills/architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="skills/change-design.html">change-design</a></li><li><a href="skills/designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="skills/knowledge-authoring.html">knowledge-authoring</a></li><li><a href="skills/lead-fork.html">lead-fork</a></li><li><a href="skills/leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="skills/product-architecture-design.html">product-architecture-design</a></li><li><a href="skills/product-publication.html">product-publication</a></li><li><a href="skills/product-showcase.html">product-showcase</a></li><li><a href="skills/product-start.html">product-start</a></li><li><a href="skills/product-takeover.html">product-takeover</a></li><li><a href="skills/prototype-design.html">prototype-design</a></li><li><a href="skills/prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="skills/python-project-environment.html">python-project-environment</a></li><li><a href="skills/requirement-elicitation.html">requirement-elicitation</a></li><li><a href="skills/requirement-specification.html">requirement-specification</a></li><li><a href="skills/task-acceptance.html">task-acceptance</a></li><li><a href="skills/task-authoring.html">task-authoring</a></li><li><a href="skills/task-delegation.html">task-delegation</a></li><li><a href="skills/task-execution.html">task-execution</a></li><li><a href="skills/task-plan-review.html">task-plan-review</a></li><li><a href="skills/task-planning.html">task-planning</a></li><li><a href="skills/task-process-audit.html">task-process-audit</a></li><li><a href="skills/user-communication.html">user-communication</a></li><li><a href="skills/visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><!-- knowledge-read: whole-document -->
+
+<h1 id="wymagania-procesu">Wymagania procesu</h1>
+<p>Ten dokument jest jedynym źródłem celu i wymagań procesu Software
+Factory. Brzmienie celu i wymagań <code>P-…</code> zatwierdza Użytkownik; części
+„Realizacja” i „Sprawdzenie” pisze Lider w zadaniu procesu i muszą z nich
+wynikać. Zadanie procesu (<code>PROC-*</code>) wskazuje w specyfikacji wymagania, które
+realizuje. Źródłem pierwotnych założeń był folder <code>v4-plan/</code> repozytorium
+procesu (pliki <code>06-koncepcja-wnioski.md</code> i <code>11-koncepcja-wymagania-testy-petla.md</code>);
+dziś jest on historią.</p>
+<h2 id="cel-nadrzędny">Cel nadrzędny</h2>
+<p>Proces daje modelowi informację zwrotną na wielu poziomach, od zgodności z
+wymaganiem Użytkownika po lint i zależności. Pętla obejmuje Użytkownika: proces
+zmusza do wyjaśnienia wymagań tak, żeby nie były sprzeczne ani niezgodne z
+dobrymi praktykami. Nowa funkcja nie psuje tego, co działa, a kod nie degraduje
+się z czasem.</p>
+<h2 id="jak-czytać-i-oceniać-wymagania">Jak czytać i oceniać wymagania</h2>
+<p>Każde wymaganie ma dwie części:</p>
+<ul>
+<li><strong>Realizacja</strong> — mechanizmy, które dziś je spełniają (skill, hook, bramka,
+komenda), stan (<code>działa</code>, <code>częściowo</code>, <code>brak</code>, <code>odłożone</code>), luki oraz kierunki
+z pierwotnych założeń (W1–W8), które mu służą.</li>
+<li><strong>Sprawdzenie</strong> — pytanie kontrolne, źródła dowodów, sygnały mierzalne, skala
+z opisem poziomów i dowód wymagany do werdyktu.</li>
+</ul>
+<p>Wymagania <code>P-…</code> opisują cel i mechanizmy procesu; nie są listą do odhaczania
+przy każdej ocenie (rewizja 2026-12-08, Tomasz: „nie chcę w nieskończoność
+poprawiać”). Ocena procesu odbywa się co kwartał: Lider procesu liczy skryptem
+cztery liczby z sekcji 3 zasad (<code>process/docs/principles.md</code>) dla wszystkich
+produktów, porównuje trend z poprzednim raportem i zapisuje raport
+<code>process/assessments/RRRR-MM-DD.md</code> repozytorium procesu. Zmianę procesu
+proponuje tylko dla problemu, który się powtórzył i kosztuje jakość produktu
+albo szybkość pracy (zasady, sekcja 4, „Kiedy zmieniamy proces”), oraz
+wskazuje elementy procesu do usunięcia. Części „Sprawdzenie” wymagań służą
+wtedy jako pytania kontrolne przy badaniu takiego problemu; świeży
+<code>process-auditor</code> bada jedno wymaganie na wywołanie, gdy liczby albo zgłoszenia
+Liderów wskazują problem w jego obszarze. Poziomy skali są wspólne:
+<strong>spełnione</strong>, <strong>częściowo</strong>, <strong>niespełnione</strong>, <strong>brak dowodów</strong>; „brak
+dowodów” oznacza, że proces nie zapisuje materiału, z którego da się
+odpowiedzieć na pytanie kontrolne. Kiedy Lider zleca ocenę, opisuje
+<code>process/onboarding/lead.md</code>, a sposób pracy skill <code>task-process-audit</code>.</p>
+<p>Wspólne źródła dowodów: historia zadań (<code>process task show</code>, <code>process task archive-list --full</code>, <code>process task list --full</code>: przejścia, zwroty planu i kandydata, pytania Wykonawcy,
+zmiany kontraktu, wstrzymania z przyczyną, recenzje), liczby z tej historii
+(<code>process metrics tasks</code>: zadania przyjęte za pierwszym razem, zwroty według
+przyczyny i bramki, eskalacje, z okresem <code>--since</code>/<code>--until</code>), trend jakości kodu
+produktu (<code>process metrics code</code>: długie pliki, cykle importów, nowe zależności,
+znaczniki <code>shortcut:</code>, duplikacja i martwy kod z punktów zapisanych przy
+zamknięciu zadań), raport telemetrii
+(<code>process telemetry report</code>), uwagi produktu (<code>process notes list</code>), historia
+Git repozytoriów produktu i procesu oraz poprzednie raporty w
+<code>process/assessments/</code>.</p>
+<h2 id="wymagania">Wymagania</h2>
+<h3 id="p-1-wymagania-wyjaśnione-przed-pracą">P-1. Wymagania wyjaśnione przed pracą</h3>
+<p>Nieprecyzyjne zgłoszenie nie staje się nieprecyzyjnym kontraktem; wymagania
+wyjaśnia się na początku, nie w trakcie.</p>
+<h4 id="realizacja">Realizacja</h4>
+<ul>
+<li>Stan: <code>częściowo</code>.</li>
+<li>Mechanizmy: skill <code>requirement-elicitation</code> (rozdzielenie obserwacji, faktu, normy i hipotezy; rundy decyzji z rekomendacją; porównanie z istniejącymi wymaganiami; klasy sytuacji, o których kryteria milczą; jawne zatwierdzenie kryteriów przez Użytkownika); skill <code>task-authoring</code> (przeszukanie plików ustawień sterujących
+zmienianym zachowaniem przed zapisem zakresu, z linią „Sprawdzone pliki
+ustawień” w specyfikacji, Q723; <code>task start</code> odmawia bez tej linii z
+treścią, Q1000); kontrola <code>requirement_refs</code> przy <code>task create</code>,
+<code>update-contract</code> i <code>task start</code>, przy której dopisanie kryteriów do
+wymagania przy niezmienionych dotychczasowych i reszcie wymagania nie
+unieważnia kontraktu (skrót każdego kryterium; dla starszych
+kontraktów rekord odtworzony z historii Git, Q950); projekt testów Lidera z Użytkownikiem
+przed planowaniem (<code>requirements design-check</code>, Q932); pytanie Wykonawcy zapisywane przez
+<code>task request-lead-decision</code>; kategoria przyczyny (<code>--cause</code>, m.in.
+<code>ambiguous_requirement</code>) obowiązkowa przy pytaniu, zwrocie i zmianie
+kontraktu po starcie pracy (Q524, Q525); rozdział 12 modelu procesu rozdziela
+trwałe źródła prawdy (wymagania, testy, prototyp, rama architektury, kod,
+decyzje implementacyjne) od dokumentów zadania, a decyzja z rozmowy trafia
+według tabeli „Gdzie trafia decyzja” skilla <code>product-architecture-design</code>
+(Q759, Q760); w kryterium i projekcie testów tylko zdania sprawdzane testem
+(<code>requirement-specification</code>), a recenzent <code>requirement</code> zgłasza zdanie
+wymagania unieważnione przez diff (Q793); lista „Czego nie ma w wymaganiu” w <code>requirement-specification</code> (Q798);
+wymaganie bez testu ma zadanie, a ocena kwartalna uruchamia pełny
+<code>requirements trace</code> (Q799); wymaganie i jego testy są jedną całością: test
+pokrywa przypadek <code>test_design</code> z odciskiem jego treści, który zapisuje
+komplet przyjęć bieżącej próby (requirement i architecture) bez zwrotu recenzenta (Q932), więc zmiana <code>input</code>, <code>action</code>,
+<code>expected</code> albo <code>level</code> czyni test nieaktualnym (<code>stale_cases</code> w <code>trace</code>),
+a <code>task gates --final</code> odmawia przy luce, a <code>close</code> przy teście wymagania
+zadania bez aktualnego odcisku (Q820–Q823, Q932); <code>expected</code> nie ma słowa, które test musi zgadywać
+(Q840), a treść przypadku po kodzie zmienia tylko decyzja o wymaganiu, nie
+Wykonawca (Q838).</li>
+<li>Kierunki: W4 (liczba i rodzaj interakcji Lider–Wykonawca; dużo pytań o
+wymaganie oznacza słaby kontrakt) jako źródło sygnałów tego wymagania.</li>
+<li>Luki: brak kroku, który porównuje nowe wymaganie z dobrymi praktykami (cel
+nadrzędny); sprzeczność wykrywana jest tylko względem istniejących wymagań;
+pytania i zmiany kontraktu sprzed Q524 nie mają kategorii przyczyny i ich
+rodzaj ustala się z treści (Q530).</li>
+</ul>
+<h4 id="sprawdzenie">Sprawdzenie</h4>
+<ul>
+<li>Pytanie: czy w zakresie oceny kontrakty były na tyle precyzyjne, że praca nie
+wymagała wyjaśniania wymagania w trakcie?</li>
+<li>Sygnały: liczba pytań Wykonawcy dotyczących znaczenia wymagania na zadanie;
+zmiany kontraktu po <code>task start</code>; zwroty kandydata, których przyczyną było
+niejednoznaczne kryterium; uwagi Użytkownika przy odbiorze typu „nie o to
+chodziło”.</li>
+<li>Skala:<ul>
+<li><strong>spełnione</strong>: w zakresie oceny najwyżej jedno takie zdarzenie na pięć zadań, a każde ma ustaloną przyczynę.</li>
+<li><strong>częściowo</strong>: zdarzenia występują częściej, lecz każde ma ustaloną przyczynę i nie powtarza się ten sam rodzaj niejednoznaczności.</li>
+<li><strong>niespełnione</strong>: ten sam rodzaj niejednoznaczności powtarza się w co najmniej dwóch zadaniach albo zadanie zostało odebrane wbrew intencji Użytkownika.</li>
+<li><strong>brak dowodów</strong>: historia zadań nie pozwala odróżnić pytań o wymaganie od innych pytań.</li>
+</ul>
+</li>
+<li>Dowód werdyktu: identyfikatory zadań i zdarzeń z historii dla każdego policzonego sygnału.</li>
+</ul>
+<h3 id="p-2-działa-tak-jak-klika-użytkownik">P-2. Działa tak, jak klika użytkownik</h3>
+<p>Produkt działa na każdej swojej platformie docelowej tak, jak klika
+użytkownik.</p>
+<h4 id="realizacja-1">Realizacja</h4>
+<ul>
+<li>Stan: <code>częściowo</code>.</li>
+<li>Mechanizmy: poziom <code>e2e</code> w kontrakcie zdolności technologii (<code>process technology status</code>); <code>task start</code> odmawia, gdy technologia nie ma
+poziomu użytego w projekcie testów wymagania albo produkt nie deklaruje
+portu komend tego poziomu (<code>test</code>, <code>e2e</code>); testy wymagań
+uruchamiane przez <code>requirements run</code> z werdyktem per kryterium; uruchamianie
+aplikacji przez <code>process application</code>; sekcja „Ryzyka odbioru”
+specyfikacji, w której każde ryzyko niezależnej kontroli ma kryterium,
+przypadek testu albo „akceptujemy: powód”, sprawdzana przez <code>task start</code>
+i recenzenta (Q1001), a błąd zauważony przy odbiorze staje się kryterium
+albo <code>unverified_external</code> (<code>task-acceptance</code>); sekcja „Środowisko docelowe”
+specyfikacji (platformy, sieć i urządzenie, dowód z emulacji, urządzenia albo
+lokalnie; skill <code>task-authoring</code>), której brak odrzuca <code>task start</code>;
+przejście ścieżki zmiany przez Lidera przy odbiorze w środowisku z pozycji
+„Dowód”, opisane w decyzji <code>close</code> (skill <code>task-acceptance</code>). Produkt bez
+interfejsu (np. pipeline) dowodzi „lokalnie”: przejściem jest przebieg
+komendy na wskazanym wejściu (Q872, skill <code>product-takeover</code>).</li>
+<li>Kierunki: W5 (próbne uruchomienie krótkiego kodu na dokładnie tej wersji
+zależności, zanim zachowanie trafi do produktu; opis przy P-5).</li>
+<li>Luki: pole <code>platforms</code> wymagania jest tylko opisem; proces nie sprawdza, że
+dowód działania obejmuje każdą platformę docelową produktu; proces nie
+wymaga poziomu <code>e2e</code> w projekcie testów kryterium zachowania (wymaga tego
+tylko tabela poziomów w skillu <code>requirement-specification</code>); dowód działania
+pochodzi z emulacji przeglądarki, bez fizycznego urządzenia (akceptowane na
+teraz, Q504); proces nie zapisuje osobno przejścia Lidera (rewizja
+2026-12-08): jego opis jest w decyzji <code>close</code>.</li>
+</ul>
+<h4 id="sprawdzenie-1">Sprawdzenie</h4>
+<ul>
+<li>Pytanie: czy każde odebrane zachowanie użytkownika ma dowód z uruchomionego
+produktu na każdej platformie docelowej?</li>
+<li>Sygnały: kryteria zachowania bez testu całej ścieżki albo bez zapisanego
+przejścia przez Lidera; kryteria, których dowód obejmuje tylko część
+platform; błędy działania zgłoszone przez Użytkownika po odbiorze.</li>
+<li>Skala:<ul>
+<li><strong>spełnione</strong>: każde kryterium zachowania w zakresie ma dowód z uruchomionego produktu dla każdej platformy docelowej i nie ma zgłoszonego błędu działania po odbiorze.</li>
+<li><strong>częściowo</strong>: dowody istnieją, lecz dla części platform albo części kryteriów brakuje ich, bez zgłoszonego błędu.</li>
+<li><strong>niespełnione</strong>: Użytkownik albo późniejsze zadanie wykryło błąd działania w odebranym zachowaniu.</li>
+<li><strong>brak dowodów</strong>: nie da się ustalić, na jakich platformach wykonano dowód.</li>
+</ul>
+</li>
+<li>Dowód werdyktu: lista kryteriów z rodzajem dowodu i platformą oraz zgłoszenia błędów z odwołaniem do zadania.</li>
+</ul>
+<h3 id="p-3-wygląda-tak-jak-powinien">P-3. Wygląda tak, jak powinien</h3>
+<p>Produkt wygląda tak, jak powinien.</p>
+<h4 id="realizacja-2">Realizacja</h4>
+<ul>
+<li>Stan: <code>częściowo</code>.</li>
+<li>Mechanizmy: prototyp jako źródło wyglądu (standard paczki prototypu, skill
+<code>designer-prototype-collaboration</code>); zrzuty i ich porównanie (<code>process capture</code>); ręczne porównanie przez Wykonawcę i Lidera (skill
+<code>visual-capture-comparison</code>) z zapisem <code>task record-visual-review</code>; <code>close</code>
+kandydata zmieniającego pliki interfejsu przy <code>visual_review.required=false</code>
+wymaga <code>--invisible-ui-reason</code>, zapisanego przy zamknięciu (Q1002); świadome
+odstępstwo tylko jako uzgodniona różnica w wymaganiu (<code>accepted_differences</code>
+w <code>requirements/requirements.json</code> produktu), którą każda para na objętym
+stanie musi wskazać już przy <code>task create</code> i <code>task update-contract</code>; profile
+obowiązkowe produktu (<code>required_review_targets</code> w
+<code>process/capture-targets.json</code> produktu), dla których każdy stan z par ma
+parę albo jawny wyjątek <code>skipped_targets</code> z powodem; ostrzeżenie
+<code>submit-candidate</code> i <code>task gates</code> o zmienionych plikach z folderów
+interfejsu (<code>layout.ui</code>) przy <code>visual_review.required=false</code>; audyt
+zgodności na żądanie (skill <code>prototype-implementation-diff</code>).</li>
+<li>Luki: zasadność <code>visual_review.required=false</code> ocenia Lider na podstawie
+ostrzeżenia, nie narzędzie; kompletność wybranych stanów nie jest
+sprawdzana mechanicznie.</li>
+</ul>
+<h4 id="sprawdzenie-2">Sprawdzenie</h4>
+<ul>
+<li>Pytanie: czy każda odebrana zmiana widoczna ma porównanie z prototypem dla
+tego samego stanu i profilu, a różnice są uzgodnione?</li>
+<li>Sygnały: zmiany widoczne bez zapisanego przeglądu wizualnego; różnice wykryte
+po odbiorze; różnice zaakceptowane bez <code>accepted_difference</code>.</li>
+<li>Skala:<ul>
+<li><strong>spełnione</strong>: każda zmiana widoczna w zakresie ma zapisany przegląd wizualny, a po odbiorze nie wykryto nieuzgodnionej różnicy.</li>
+<li><strong>częściowo</strong>: przeglądy istnieją, lecz pojedyncze profile albo stany pominięto bez wykrytej różnicy.</li>
+<li><strong>niespełnione</strong>: po odbiorze wykryto nieuzgodnioną różnicę wyglądu.</li>
+<li><strong>brak dowodów</strong>: zmiany widocznej nie da się powiązać z przeglądem.</li>
+</ul>
+</li>
+<li>Dowód werdyktu: zadania ze zmianą widoczną z odwołaniem do zapisu przeglądu i do zgłoszonych różnic.</li>
+</ul>
+<h3 id="p-4-architektura-ustalona-przed-pracą">P-4. Architektura ustalona przed pracą</h3>
+<p>Architekturę ustala się z Użytkownikiem przed pracą; model dostaje przed
+zadaniem opis, który pozwala kodować bez zgadywania, a kod pozostaje czytelny
+dla człowieka.</p>
+<h4 id="realizacja-3">Realizacja</h4>
+<ul>
+<li>Stan: <code>częściowo</code>.</li>
+<li>Mechanizmy: skill <code>product-architecture-design</code> (rama architektury w rozmowie
+z Użytkownikiem, od natury produktu po reguły zależności); skill
+<code>change-design</code> (projekt zmiany każdego zadania produktowego przed briefem:
+pliki, interfejsy, zdarzenia, testy), którego sekcji z pięcioma punktami
+w specyfikacji wymaga <code>task start</code>; mapa kodu (<code>process codebase map</code>);
+recenzent z punktu widzenia architektury (skill <code>acceptance-review</code>,
+<code>viewpoints/architecture.md</code>) jako siatka po fakcie; widok architektury z
+całym modelem danych dla Użytkownika (<code>process architecture render</code>, Q699).
+Rama przy starcie produktu jest szkieletem bez list plików i funkcji MVP i
+rośnie z kodem (Q846): nazwa albo ścieżka z ramy bez kodu przechodzi
+<code>architecture check</code> tylko ze wskazaniem otwartego zadania, które ją doda, w
+<code>process/planned-gaps.json</code> produktu, a przebieg końcowy bramek tego zadania
+blokuje, dopóki luka istnieje (Q847); recenzent architektury zgłasza
+powtarzalne rozwiązanie, którego rama nie opisuje (Q849), a odbiór zadania
+kończy się pytaniem, czy wzorzec trafia do ramy (task-acceptance krok 7,
+Q848). Przejmowany produkt z kodem (skill <code>product-takeover</code>, Q869) ma ramę
+opisującą kod już zaimportowany: pierwsze zadanie ma klasę „import bez
+zmiany zachowania” z commitem źródła jako normą, a <code>task start</code> odrzuca
+tę klasę, gdy rama istnieje (Q870). Katalog komponentów
+(<code>architecture/components.json</code>) daje ostrzeżenie o nowym pliku kodu spoza
+ścieżek komponentów w <code>source/</code> i pod stałymi prefiksami tych ścieżek, więc
+działa też w produkcie bez <code>source/</code> (fork OpenWebUI, PROC-kod-poza-source).</li>
+<li>Kierunki: W2 (jedno maszynowe źródło reguł architektury, tylko w zakresie
+potrzebnym kontrolom; wyprowadzone z uzgodnionej architektury), W2a (reguły
+typów domenowych jako reguła architektury produktu).</li>
+<li>Luki: <code>task start</code> sprawdza obecność i niepustość punktów projektu
+zmiany, nie jego zgodność z ramą; to, czy wzorzec kategorii problemów trafił
+do ramy, zależy od pytania przy odbiorze, nie od mechanizmu; nowy katalog
+kodu poza <code>source/</code> i poza prefiksami ścieżek komponentów nie dostaje
+ostrzeżenia, bo w forku nie da się go odróżnić od kodu upstream.</li>
+</ul>
+<h4 id="sprawdzenie-3">Sprawdzenie</h4>
+<ul>
+<li>Pytanie: czy opis architektury i projekt zmiany przed zadaniem wystarczyły
+Wykonawcy do implementacji bez zgadywania?</li>
+<li>Sygnały: pytania Wykonawcy o architekturę; odstępstwa planu od projektu
+zmiany; zwroty recenzenta architektury; zmiany ramy architektury wymuszone
+dopiero przez implementację.</li>
+<li>Skala:<ul>
+<li><strong>spełnione</strong>: każde zadanie produktowe w zakresie miało projekt zmiany, a pytania o architekturę i zwroty recenzenta architektury są pojedyncze i mają ustaloną przyczynę.</li>
+<li><strong>częściowo</strong>: projekty zmian istnieją, lecz zwroty albo pytania o architekturę powtarzają się bez zmiany ramy.</li>
+<li><strong>niespełnione</strong>: zadanie było implementowane bez projektu zmiany albo ten sam problem architektury wraca w kilku zadaniach.</li>
+<li><strong>brak dowodów</strong>: nie da się powiązać pytań i zwrotów z architekturą.</li>
+</ul>
+</li>
+<li>Dowód werdyktu: zadania z odwołaniem do projektu zmiany w specyfikacji oraz do pytań, odstępstw i zwrotów.</li>
+</ul>
+<h3 id="p-5-model-nie-zgaduje">P-5. Model nie zgaduje</h3>
+<p>Model nie zgaduje: sprawdza u źródła i ma do tego narzędzia.</p>
+<h4 id="realizacja-4">Realizacja</h4>
+<ul>
+<li>Stan: <code>częściowo</code>.</li>
+<li>Mechanizmy: zasady rozumowania o zgłoszeniach i pełnego odczytu źródeł w
+bootstrapach ról (<code>process/docs/roles/common.md</code>); skille <code>requirement-elicitation</code> (fakty ustala Lider sam, o fakt nie pyta Użytkownika) i <code>task-authoring</code> (adekwatność dowodu); mapa kodu; opis adaptera technologii
+(pole <code>guide</code> w <code>process technology status</code>).</li>
+<li>Kierunki: W5 (minimum zdolności: dokumentacja i kod źródłowy dokładnie tej
+wersji zależności oraz próbne uruchomienie krótkiego kodu) — <code>częściowo</code>;
+W7 (czysty kontekst Lidera na zadanie: ciągłość trzymają pliki zadania i
+dziennik uwag <code>process notes</code>, nie pamięć rozmowy; po kompresji hooki
+podają bootstrap i onboarding roli, a Lider czyta <code>task resume-context</code>; pamięć Claude Code tylko na preferencje
+Użytkownika wspólne dla produktów) — <code>działa</code>.</li>
+<li>Luki: brak narzędzia źródeł zależności z W5; zwroty sprzed Q524 nie mają
+kategorii przyczyny; od Q524 zwrot planu i kandydata zapisuje ją
+(<code>unverified_assumption</code> dla założenia niesprawdzonego u źródła), więc
+sygnał liczy się z danych.</li>
+</ul>
+<h4 id="sprawdzenie-4">Sprawdzenie</h4>
+<ul>
+<li>Pytanie: czy decyzje i zmiany w zakresie opierały się na sprawdzonych
+źródłach, a nie na założeniach modelu?</li>
+<li>Sygnały: zwroty i błędy, których przyczyną było założenie bez sprawdzenia
+(API zależności, zachowanie produktu, stan pliku); hipotezy przedstawione jako
+fakt w kontrakcie albo raporcie.</li>
+<li>Skala:<ul>
+<li><strong>spełnione</strong>: w zakresie nie ma zwrotu ani błędu z przyczyną „nie sprawdzono u źródła”.</li>
+<li><strong>częściowo</strong>: takie przypadki są pojedyncze i każdy został wykryty przed odbiorem.</li>
+<li><strong>niespełnione</strong>: taki przypadek dotarł do odbioru albo powtarza się ten sam rodzaj założenia.</li>
+<li><strong>brak dowodów</strong>: przyczyny zwrotów nie są zapisane.</li>
+</ul>
+</li>
+<li>Dowód werdyktu: zwroty i błędy z przyczyną z historii zadań albo raportu RCA.</li>
+</ul>
+<h3 id="p-6-co-mierzalne-mierzy-się-deterministycznie">P-6. Co mierzalne, mierzy się deterministycznie</h3>
+<p>Co da się zbadać deterministycznie, bada się deterministycznie; model
+zajmuje się tylko resztą analizy.</p>
+<h4 id="realizacja-5">Realizacja</h4>
+<ul>
+<li>Stan: <code>częściowo</code>.</li>
+<li>Mechanizmy: bramki zadania (<code>task gates</code>: kontrole kontraktu, szybkie testy
+wymagań, porównanie modelu danych, fakty architektury z <code>process architecture check</code> i odrzucenie zmiany dokumentu ramy przez zadanie
+sklasyfikowane „w ramie” (Q761), brakujące odwołania dokument–kod — ścieżki i
+nazwy z kodu cytowane w architekturze, decyzjach implementacyjnych i dodatkach
+skilli produktu (Q776–Q779), bramka <code>lint</code> z portów komend adaptera technologii
+(<code>typecheck</code>, <code>lint</code>, <code>dependencies</code>; lista portów i braki w <code>process technology status</code>; w adapterze Python te porty są nieobowiązkowe, Q858),
+fakty architektury tylko z plików na liście Gita produktu — plik
+ignorowany nie jest kodem (Q859), rejestr znaczników <code>shortcut:</code>, informacyjna bramka
+<code>signals</code> z operacji <code>technology.signals</code> produktu — w Sumlands martwy kod
+(knip), duplikacja (jscpd), długość pliku i liczby wpisane w kod (ESLint));
+recenzent opiera te właściwości na wyniku <code>signals</code> (skill
+<code>acceptance-review</code>), a liczby z wyjścia jscpd i knip, z faktów architektury i
+rejestru <code>shortcut:</code> końcowy przebieg bramek zapisuje, <code>task close</code> zadania
+produktowego dopisuje do historii jakości kodu produktu, a <code>process metrics code</code> pokazuje ich trend; powiązania wymagań z
+testami (<code>requirements trace</code>) i projekt testów (<code>requirements design-check</code>);
+hooki egzekwujące granice ról, folderów i uruchamiania testów; generatory w
+trybie <code>--check</code> i <code>docs validate</code>; test struktury tego dokumentu; test
+ścieżek repozytorium procesu cytowanych w skillach, agentach i dokumentach
+procesu (Q780); evale instrukcji ról (<code>process evals run</code>, Q1017): przypadki
+z historii procesu uruchamiane jako sesje <code>claude -p</code> na prawdziwym harnessie
+repozytorium procesu i oceniane kodem po czynnościach sesji i stanie produktu
+testowego, zamiast oceny modelu, czy instrukcja działa (<code>claude plugin eval</code>
+nie ładuje hooków ani <code>CLAUDE.md</code> projektu); przypadki Wykonawcy i recenzenta
+kandydata biegną jako sesja Lidera uruchamiająca tego subagenta, a oceniacze
+sprawdzają jego czynności i raport (PROC-evale-rol). Resztę, której narzędzie nie obejmuje albo tylko przybliża,
+bada co 14 dni przegląd jakościowy całego kodu względem ramy (skill
+<code>architecture-conformance-review</code>, Q789); rama oznacza regułę przybliżaną
+narzędziem w sposobie sprawdzenia. Rejestr ustaleń produktu
+(<code>process/backlog/findings-register.json</code>, Q1050) przenosi powtórzone
+ustalenie do narzędzia: ustalenie przeglądu ramy albo odbioru, które wraca
+bez reguły <code>check</code>, dostaje rekomendację reguły deterministycznej z
+komunikatem naprawy.</li>
+<li>Kierunki: W2 (maszynowe reguły architektury), W2a (reguły typów domenowych
+sprawdzane narzędziem; opis przy P-4), W3 (zakazane synonimy).</li>
+<li>Luki: reguły zależności produktu działają w narzędziach produktu, nie w
+adapterze technologii procesu (proces wymaga tylko portu <code>dependencies</code> i
+nie sprawdza, czy jego skrypt istnieje i działa); brak zakazanych synonimów; sygnały tylko
+informują (blokowanie po przeglądzie ich wyników); pokrycie kodu procesu
+testami mierzy <code>process self-tests coverage</code> (coverage.py przez <code>uv</code>, bez
+progu; kod w podprocesach niemierzony; Q1004, Q1010), a pokrycie produktu
+<code>process coverage report</code> z raportu LCOV jego narzędzi (Flutter, TypeScript),
+bez sygnału w bramce; brak sygnałów dostępności, błędów konsoli, złożoności i rozmiaru paczki.</li>
+</ul>
+<h4 id="sprawdzenie-5">Sprawdzenie</h4>
+<ul>
+<li>Pytanie: czy ustalenia recenzentów i Lidera, które dało się sprawdzić
+narzędziem, były sprawdzane narzędziem?</li>
+<li>Sygnały: ustalenia recenzji i zwroty, które dotyczą właściwości mierzalnej
+(cykl importów, długość pliku, brak testu, reguła zależności), bez wyniku
+narzędzia; reguły instrukcji, które hook albo walidacja mogłyby egzekwować.</li>
+<li>Skala:<ul>
+<li><strong>spełnione</strong>: w zakresie żadne ustalenie dotyczące właściwości mierzalnej nie opiera się wyłącznie na ocenie modelu.</li>
+<li><strong>częściowo</strong>: takie ustalenia są pojedyncze, a dla każdego istnieje zapisany kierunek narzędzia.</li>
+<li><strong>niespełnione</strong>: ta sama właściwość mierzalna wraca jako ustalenie modelu w kilku zadaniach.</li>
+<li><strong>brak dowodów</strong>: ustaleń recenzji nie da się odczytać.</li>
+</ul>
+</li>
+<li>Dowód werdyktu: ustalenia recenzji z odwołaniem do zadania i wskazaniem, jakie narzędzie mogłoby je mierzyć.</li>
+</ul>
+<h3 id="p-7-bez-cichej-regresji">P-7. Bez cichej regresji</h3>
+<p>Nowa funkcja nie psuje po cichu tego, co już działa.</p>
+<h4 id="realizacja-6">Realizacja</h4>
+<ul>
+<li>Stan: <code>częściowo</code>.</li>
+<li>Mechanizmy: <code>task gates</code> dobiera testy wymagań do diffu zadania według reguł
+<code>change_scopes</code> katalogu produktu (plik bez reguły wybiera wszystkie
+szybkie), w iteracji zawęża je do poziomu <code>unit</code>, wymagań zadania i
+zmienionych testów, a <code>task gates --final</code> przed zgłoszeniem uruchamia cały
+wybór dla diffu zadania razem z szybkimi testami wymagań zadania, których
+żadna reguła nie wybrała (Q736–Q743, Q981; <code>requirements scope</code> pokazuje
+wybór dla dowolnego diffu), a <code>requirements trace</code> wymienia testy, które
+nigdy nie biegły przez proces (<code>never_run</code>); hook startu rozmowy przypomina
+Liderowi produktu o pełnym przebiegu testów wymagań co 7 dni
+(<code>tmp/requirement-full-run.json</code>, Q1006); <code>submit-candidate</code> odrzuca
+dowód wskazujący brakujący albo nieudany receipt (Q982); testy wymagań mają ID wymagania i nie może ich edytować
+Wykonawca (hook); testy własnej logiki kodu (<code>domain: code</code>) są w katalogu,
+więc reguły je wybierają; wybór testów do ponowienia
+(<code>requirements select-tests</code>); odebrane wymagania zostają w
+<code>requirements/requirements.json</code> produktu. W zadaniu procesu iteracja
+uruchamia moduły testów procesu wybrane z diffu regułami
+<code>process/development/tests/change-scopes.json</code> (<code>process self-tests run</code>;
+zmiana samego tekstu → testy dokumentów, kod i plik bez reguły → wszystkie),
+a zgłoszenie wymaga zielonego pełnego <code>process-tests</code> dla bieżącego odcisku
+wejść (Q744, Q746–Q747), który zapisuje też zielony <code>self-tests run</code> z
+wyborem wszystkich modułów albo z wyborem od wejść ostatnich zielonych
+pełnych testów (Q895); odcisk obejmuje też moduły <code>.mjs</code>, <code>.mts</code>, <code>.cjs</code>,
+obrazy i pliki prototypu (Q749). Test, którego przypadek zmienił treść od
+odcisku, nie liczy się jako ochrona: <code>task gates --final</code> pokazuje go, a
+<code>close</code> odmawia przy takim teście wymagania zadania; odcisku nie odnawia
+Wykonawca ani fork (hook, Q820–Q823). Test napisany albo przepisany w
+zadaniu ocenia recenzent, a odcisk zapisuje komplet przyjęć bieżącej próby (requirement i architecture) bez zwrotu recenzenta; plik
+odcisków nie unieważnia wyników kontroli (Q932).
+Testy wymagań zadania pisze Wykonawca razem z kodem, z podłączeniem według
+punktów testowalności projektu zmiany, a kandydat zawiera te testy, więc
+bramka końcowa kandydata je obejmuje (Q841, Q932). Kryterium albo przypadek
+bez testu jest dozwolony tylko ze wskazaniem otwartego zadania, które doda
+test, w <code>process/planned-gaps.json</code> produktu: <code>requirements trace</code> pokazuje
+go osobno (<code>planned</code>), wpis na zadanie zamknięte, anulowane albo nieznane
+nie wystarcza, a <code>task gates --final</code> zadania wskazanego we wpisie odmawia,
+dopóki luka istnieje (Q847). Zachowanie wykryte w zadaniu, którego wymagania
+nie opisują, trafia przy odbiorze do wymagań za zgodą decydującego o
+produkcie (Q848). Osłabienie istniejącego testu jest widoczne: informacyjna
+bramka <code>test_assertions</code> w <code>task gates</code> wymienia hunki diffu zadania, które
+zmieniają albo usuwają linię asercji w istniejącym pliku testu spoza wpisów
+katalogu pokrywających wymagania zadania, a odbiór przyjmuje taki wpis ze
+wskazaniem kryterium albo projektu zmiany, który wprost zmienia to
+zachowanie, albo z decyzją Lidera; test wymagania spoza <code>requirement_refs</code>
+zmienia się dopiero po decyzji o tym wymaganiu (decyzja Tomasza P3, także
+przy kryterium zapowiadającym zmianę); test sprzeczny z kontraktem, którego
+kontrakt nie przewiduje, i test wymagania spoza <code>requirement_refs</code> Wykonawca
+zgłasza (<code>request-lead-decision</code>) zamiast zmieniać asercję (skill
+<code>task-execution</code> E2; plan software factory 1.1). Granice: wzorzec liniowy (bez parsera)
+pomija linię argumentu w środku asercji wielolinijkowej, zmianę wartości
+oczekiwanej w zmiennej i wyłączenie testu (<code>skip</code>), a bramka nie blokuje.</li>
+<li>Kierunki: W1 (kontrola szybka przy każdym commicie w hooku Gita produktu;
+okresowy pełny przebieg).</li>
+<li>Luki: brak kontroli przy commicie; brak okresowego pełnego przebiegu; reguły
+<code>change_scopes</code> są heurystyką plikową i przy zmianie kodu aplikacji wybierają
+cały szybki zestaw (każdy test przeglądarkowy przechodzi przez główny ekran,
+analiza 2026-11-07); w repozytorium procesu zmiana kodu runtime wybiera
+wszystkie moduły testów, bo testy uruchamiają launcher ładujący całe CLI;
+odcisk przypadku wymusza ponowną ocenę testu, ale nie dowodzi, że test
+sprawdza treść przypadku, a odnowić go może też Lider produktu (hook
+blokuje tylko Wykonawcę i fork).</li>
+</ul>
+<h4 id="sprawdzenie-6">Sprawdzenie</h4>
+<ul>
+<li>Pytanie: czy w zakresie odebrane wcześniej zachowanie zostało zepsute bez
+wykrycia przez bramki tego zadania?</li>
+<li>Sygnały: regresje wykryte po odbiorze (przez Użytkownika, późniejsze zadanie
+albo pełny przebieg) i to, czy zepsute zachowanie miało test, który powinien
+był je złapać.</li>
+<li>Skala:<ul>
+<li><strong>spełnione</strong>: w zakresie nie wykryto regresji po odbiorze, a pełny przebieg testów wymagań na końcu zakresu przechodzi.</li>
+<li><strong>częściowo</strong>: regresje wykryte po odbiorze są pojedyncze, wykryło je późniejsze zadanie albo pełny przebieg przed Użytkownikiem i każda dostała test.</li>
+<li><strong>niespełnione</strong>: regresja dotarła do Użytkownika albo powtarza się w tym samym obszarze.</li>
+<li><strong>brak dowodów</strong>: w zakresie nie wykonano pełnego przebiegu testów wymagań, więc ciche regresje mogą być niewykryte.</li>
+</ul>
+</li>
+<li>Dowód werdyktu: wynik pełnego przebiegu z wersją kodu oraz zgłoszone regresje z zadaniem, które je spowodowało.</li>
+</ul>
+<h3 id="p-8-czas-na-wymagania-i-wiedzę-rutyna-automatyzowana">P-8. Czas na wymagania i wiedzę, rutyna automatyzowana</h3>
+<p>Czas idzie na wyjaśnianie wymagań i przekazywanie wiedzy, a rutynę się
+automatyzuje.</p>
+<h4 id="realizacja-7">Realizacja</h4>
+<ul>
+<li>Stan: <code>częściowo</code>.</li>
+<li>Mechanizmy: automatyczna kategoria pracy w telemetrii (bez deklarowania faz);
+raport i opis przebiegu (<code>process telemetry report</code>, <code>render</code>) z podziałem
+kategorii pracy na zadanie (Q529) i kategoriami przyczyn zwrotów w cyklach
+decyzji (Q524); audyt procesu (skill <code>task-process-audit</code>); zakres testów
+bramki Wykonawcy dopasowany do diffu zamiast pełnego zestawu przy każdej
+poprawce (<code>change_scopes</code>, Q736–Q743); w zadaniu procesu testy procesu z
+diffu (<code>process self-tests run</code>, Q744, Q746) po każdej poprawce, a pełne
+<code>process-tests</code> raz przed kandydatem (onboarding Lidera procesu, prośba
+Tomasza 2026-11-11); fork zapisuje pliki od razu w
+docelowym miejscu na zasadach forkującego, bez testów wymagań produktu, więc
+forkujący nie przepisuje jego wyniku z <code>tmp/</code> (skill <code>lead-fork</code>, Q824–Q826);
+ścieżka względna w każdej opcji komendy liczy się od produktu komendy jedną
+funkcją, a komenda bez <code>--project</code> dotyczy produktu sesji, więc Lider nie
+dopisuje <code>Projects/&lt;produkt&gt;/</code> i nie ponawia komend po odmowie położenia
+ścieżki (Q832–Q834); wiele zrzutów robi jedno <code>capture full</code> z powtórzonymi
+<code>--target</code> i <code>--state</code>, z porażką nazwaną przy parze, zamiast pętli w
+powłoce (Q845); kod interpretera wprost w poleceniu jest dozwolony, bo hooki
+odmawiają tylko na regułach bez wyjątków (Q933, Q949; dawniej Q844);
+przypadek testu ma szacowany czas i częstotliwość, test długi zgodę Tomasza,
+treść oceniana zmysłem jednorazową akceptację zamiast pomiaru przy każdym
+zadaniu, a <code>requirements run</code> czas grup testów (<code>process/docs/test-strategy.md</code>,
+Q973–Q976).</li>
+<li>Kierunki: W4 (rozkład czasu, interakcje Lider–Wykonawca) — <code>częściowo</code>; W6 (komunikacja głosowa:
+Użytkownik słyszy postęp i decyzje bez czytania rozmowy; komunikat obowiązkowy
+przy zamknięciu i gdy Użytkownik ma coś zrobić, przy innych operacjach
+opcjonalny, rewizja 2026-12-08) — <code>działa</code>.</li>
+<li>Luki: cykle decyzji sprzed Q524 mają kategorię <code>unknown</code> (Q530); wnioski o
+automatyzacji z telemetrii nie są wyciągane regularnie (ocena 2026-11-01).</li>
+</ul>
+<h4 id="sprawdzenie-7">Sprawdzenie</h4>
+<ul>
+<li>Pytanie: czy udział czasu na biurokrację procesu i powtarzalną rutynę maleje
+albo ma uzasadnienie?</li>
+<li>Sygnały: udział kategorii pracy w zakresie względem poprzedniej oceny;
+czynności powtarzane ręcznie w wielu zadaniach; zgłoszenia Użytkownika, że
+coś mu nie pasuje albo go męczy.</li>
+<li>Skala:<ul>
+<li><strong>spełnione</strong>: udział biurokracji nie rośnie względem poprzedniej oceny, a każda powtarzalna czynność ręczna ma narzędzie albo zapisany kierunek.</li>
+<li><strong>częściowo</strong>: udział biurokracji rośnie z uzasadnieniem albo powtarzalne czynności są znane, lecz bez kierunku.</li>
+<li><strong>niespełnione</strong>: udział biurokracji rośnie bez uzasadnienia albo Użytkownik zgłasza zmęczenie rutyną.</li>
+<li><strong>brak dowodów</strong>: brak raportu telemetrii dla zakresu albo poprzedniej oceny do porównania (pierwsza ocena podaje tylko stan wyjściowy).</li>
+</ul>
+</li>
+<li>Dowód werdyktu: liczby z raportu telemetrii zakresu i lista powtarzalnych czynności z zadaniami.</li>
+</ul>
+<h3 id="p-9-minimalny-szkielet-rozwijany-stopniowo">P-9. Minimalny szkielet rozwijany stopniowo</h3>
+<p>Proces rośnie od minimalnego szkieletu, stopniowo.</p>
+<h4 id="realizacja-8">Realizacja</h4>
+<ul>
+<li>Stan: <code>częściowo</code>.</li>
+<li>Mechanizmy: zakres każdej zmiany procesu ustala brief zaakceptowany przez
+Użytkownika albo, w trybie autonomicznym, przez Reprezentanta procesu; plan dalszej pracy w uwadze rodzaju <code>plan</code>; w tym dokumencie
+luki i kierunki mają stan <code>odłożone</code>, gdy czekają na kolejny przyrost;
+maszyna stanów zadania bez stanu i komendy, których nie używano (jeden stan
+pauzy z przyczyną, zmiana kontraktu bez wstrzymania; przegląd 2026-11-05,
+Q689–Q692).</li>
+<li>Mechanizmy czekające na pierwsze użycie, z powodem: adapter technologii
+Flutter — czeka na przeniesienie projektu z V3 (Q694); skill
+<code>product-showcase</code> (pokaz produktu) — czeka na pierwszą prośbę Użytkownika o
+pokaz; formalny audyt
+zadania (<code>task record-audit</code>) — czeka na pierwsze żądanie Użytkownika, a
+dane do niego są zbierane na bieżąco: <code>task close</code> i <code>task cancel</code>
+archiwizują materiał zadania na 30 dni, a <code>telemetry audit-scope-task</code>
+wyznacza zakres po fakcie (Q695, Q696); znacznik
+<code>&lt;!-- page-skip: powód --&gt;</code> w <code>docs validate</code> — czeka na pierwszy dokument
+w <code>process/docs/</code>, który świadomie nie ma strony widoku (ocena 2026-11-07).</li>
+<li>Kierunki: W8 (proces jako wtyczka Claude Code w repozytorium produktu, bez
+<code>--project</code>) — <code>odłożone</code>.</li>
+<li>Luki: nieużywany mechanizm procesu nie jest wykrywany automatycznie; wykrywa
+go dopiero ocena tego wymagania. Świeży Wykonawca z przekazem stanu po dwóch
+porażkach tej samej bramki (Q1034, 7e4110f) nie zadziałał przy obu
+eskalacjach po wprowadzeniu (BLG-83 i KIO-47, 2026-12-07): bez
+<code>handover.md</code>, kolejną próbę zrobił ten sam Wykonawca (<code>process metrics tasks</code>: <code>after_two_failures</code> same 2+2, fresh 0).</li>
+</ul>
+<h4 id="sprawdzenie-8">Sprawdzenie</h4>
+<ul>
+<li>Pytanie: czy zmiany procesu w zakresie były małe, odpowiadały na potwierdzoną
+potrzebę i nie wprowadzały mechanizmów bez użycia?</li>
+<li>Sygnały: mechanizmy dodane w zakresie, których żadne zadanie nie użyło;
+zadania procesu bez wskazanego wymagania <code>P-…</code> albo potwierdzonego problemu.</li>
+<li>Skala:<ul>
+<li><strong>spełnione</strong>: każda zmiana procesu w zakresie wskazuje wymaganie albo problem i jej mechanizm został użyty.</li>
+<li><strong>częściowo</strong>: pojedyncze mechanizmy czekają na pierwsze użycie z zapisanym powodem.</li>
+<li><strong>niespełnione</strong>: zakres wprowadził kilka nieużywanych mechanizmów albo zmianę bez potwierdzonej potrzeby.</li>
+<li><strong>brak dowodów</strong>: specyfikacje zadań procesu nie wskazują potrzeby.</li>
+</ul>
+</li>
+<li>Dowód werdyktu: zadania procesu z potrzebą i miejscem pierwszego użycia mechanizmu.</li>
+</ul>
+<h3 id="p-10-najpierw-research-potem-wybór">P-10. Najpierw research, potem wybór</h3>
+<p>Najpierw research istniejących podejść, potem wybór.</p>
+<h4 id="realizacja-9">Realizacja</h4>
+<ul>
+<li>Stan: <code>częściowo</code>.</li>
+<li>Mechanizmy: skill <code>product-architecture-design</code> (research podejść
+stosowanych w podobnych projektach przed wyborem); rundy decyzji z
+rekomendacją i uzasadnieniem (<code>requirement-elicitation</code>); research R1 i R2 przed
+minimum procesu (pliki <code>13-</code> i <code>14-</code> w <code>v4-plan/</code>); sekcja „Rozpatrzone
+gotowe narzędzia” w briefie zadania procesu, które dodaje albo zmienia
+narzędzie analizy lub pomiaru (<code>task-authoring</code>); własne narzędzia Sumlands
+<code>depends-on</code> i <code>check-web-bundle</code> zastąpione dependency-cruiser, przy
+<code>event-roles</code> zapisane porównanie (architektura Sumlands 11.3).</li>
+<li>Luki: zmiana procesu poza narzędziami analizy i pomiaru nie ma jawnego
+kroku researchu; sekcję rozpatrzonych narzędzi sprawdza Lider i recenzent,
+nie narzędzie.</li>
+</ul>
+<h4 id="sprawdzenie-9">Sprawdzenie</h4>
+<ul>
+<li>Pytanie: czy wybory technologii, narzędzi i wzorców w zakresie poprzedził
+research istniejących rozwiązań?</li>
+<li>Sygnały: własne implementacje rozwiązań, dla których istnieje uznane
+narzędzie; decyzje bez porównania wariantów.</li>
+<li>Skala:<ul>
+<li><strong>spełnione</strong>: każdy wybór w zakresie ma zapisane porównanie istniejących rozwiązań.</li>
+<li><strong>częściowo</strong>: drobne wybory bez porównania, przy którym nie powstał własny odpowiednik istniejącego narzędzia.</li>
+<li><strong>niespełnione</strong>: powstało własne rozwiązanie zamiast istniejącego bez uzasadnienia.</li>
+<li><strong>brak dowodów</strong>: decyzje nie mają zapisanego uzasadnienia.</li>
+</ul>
+</li>
+<li>Dowód werdyktu: decyzje (Q…) i specyfikacje z odwołaniem do porównania.</li>
+</ul>
+<h3 id="p-11-granica-decyzji-użytkownika">P-11. Granica decyzji Użytkownika</h3>
+<p>Użytkownik zatwierdza wymaganie, nie testy, a kluczową zmianę modelu danych
+osobno; zmianę procesu zatwierdza na poziomie rezultatu i zakresu albo przekazuje
+ją na okres Reprezentantowi procesu (tryb autonomiczny).</p>
+<h4 id="realizacja-10">Realizacja</h4>
+<ul>
+<li>Stan: <code>częściowo</code>.</li>
+<li>Mechanizmy: jawne zatwierdzenie kryteriów (<code>requirement-elicitation</code>); Lider projektuje przypadki, Użytkownik zatwierdza wymaganie, nie testy, a kod testów pisze Wykonawca (Q932, Q965); zmiana kluczowa modelu danych wymaga
+<code>task close --data-model-consent</code> względem stanu sprzed zadania, a zgodą są
+słowa Użytkownika po zobaczeniu różnicy albo Reprezentant, nie ogólne
+przekazanie pracy (<code>task-acceptance</code>, <code>requirement-elicitation</code>, Q1008); zadanie
+procesu startuje dopiero z dosłownymi słowami akceptacji briefu
+(<code>task start --brief-acceptance</code>), zapisanymi w zadaniu; w trybie
+autonomicznym procesu (<code>process/process-decisions.json</code>, <code>decided_by: process_representative</code>, włączanym słowami Tomasza na okres do <code>until</code>) brief
+zatwierdza Reprezentant procesu według procedury zmiany z
+<code>process/docs/principles.md</code>, a w <code>--brief-acceptance</code> stoją słowa
+Tomasza włączające tryb i decyzja Reprezentanta, z wpisem w dzienniku decyzji. Przy odbiorze
+Użytkownik ocenia gust, nie działanie: prośba o odbiór opisuje, co się
+zmieniło, i pyta o wygląd, odczucie i dźwięk, a działanie zgodne z
+wymaganiami i prototypem sprawdza Lider wcześniej (<code>task-acceptance</code>, Q951). Produkt może
+przekazać decyzje o produkcie Reprezentantowi produktu
+(<code>process/product-decisions.json</code>, Q800–Q813): zgoda na model danych i
+odbiór wymaga wtedy <code>--representative</code> Reprezentanta tego produktu po
+zgłoszeniu kandydata i jest oznaczona jako jego, a zadanie procesu odrzuca
+Reprezentanta produktu (Q811). Wydatki na płatne usługi zatwierdza zawsze Tomasz,
+także przy Reprezentancie (Q865): stała zgoda z dziennym limitem
+(<code>paid_services</code> w <code>process/product-decisions.json</code>) albo limit zadania
+(<code>external_cost</code> w kontrakcie), oba z jego słowami; płatna komenda odmawia
+przed wywołaniem po wyczerpaniu limitu albo przy koszcie nieznanym, który
+odblokowuje dopiero <code>cost resolve-unknown</code> z jego słowami (Q864, Q867).</li>
+<li>Luki: narzędzie zapisuje słowa podane przez Lidera, nie odczytuje ich z
+rozmowy; zgodność z wypowiedzią Użytkownika sprawdza się z historii
+rozmowy.</li>
+</ul>
+<h4 id="sprawdzenie-10">Sprawdzenie</h4>
+<ul>
+<li>Pytanie: czy Użytkownik decydował o wymaganiach, modelu danych i rezultatach
+zmian procesu, a nie o testach i szczegółach implementacji?</li>
+<li>Sygnały: pytania do Użytkownika o test, plik albo szczegół wynikający z
+wymagań; zmiana kluczowa modelu danych bez zgody; zmiana procesu bez
+akceptacji briefu, z akceptacją Reprezentanta produktu, albo w trybie
+autonomicznym bez decyzji Reprezentanta procesu i wpisu w dzienniku.</li>
+<li>Skala:<ul>
+<li><strong>spełnione</strong>: w zakresie każda decyzja Użytkownika dotyczy wymagania, modelu danych albo rezultatu, a każda zmiana kluczowa ma zgodę.</li>
+<li><strong>częściowo</strong>: pojedyncze pytania wykraczają w szczegóły, bez zmiany bez zgody.</li>
+<li><strong>niespełnione</strong>: zmiana kluczowa modelu albo zmiana procesu weszła bez zgody.</li>
+<li><strong>brak dowodów</strong>: decyzje nie są zapisane w specyfikacjach.</li>
+</ul>
+</li>
+<li>Dowód werdyktu: decyzje ze specyfikacji i zapisy zgody przy zamknięciu.</li>
+</ul>
+<h3 id="p-12-wykonujący-nie-ocenia-swojego-rezultatu">P-12. Wykonujący nie ocenia swojego rezultatu</h3>
+<p>Kto wykonuje, ten nie ocenia swojego rezultatu, także Lider w zadaniu procesu.</p>
+<h4 id="realizacja-11">Realizacja</h4>
+<ul>
+<li>Stan: <code>częściowo</code>.</li>
+<li>Mechanizmy: Wykonawca nie odbiera, nie zamyka i nie commituje; jeden świeży
+<code>acceptance-reviewer</code> na kandydata ocenia go z punktów widzenia
+<code>requirement</code> i <code>architecture</code>, a <code>data_model</code> przy kluczowej zmianie modelu
+danych (Q935); w zadaniu procesu z <code>requirement</code>; zapis
+<code>task record-review</code> jest wymagany przez <code>close</code>; <code>record-review</code> zapisuje
+identyfikator recenzenta i przyjmuje tylko subagenta <code>acceptance-reviewer</code>
+tego produktu, którego start i koniec zapisał hook, uruchomionego po
+zgłoszeniu bieżącego kandydata, z jednym werdyktem na punkt widzenia;
+przypadki testów projektuje przed kodem Lider z Użytkownikiem, a test
+napisany przez Wykonawcę ocenia recenzent względem treści przypadku, a komplet przyjęć bieżącej próby (requirement i architecture) bez zwrotu
+zapisuje odcisk (Q932, Q838).</li>
+<li>Luki: formalny audyt procesu i werdykt oceny wymagań procesu podejmuje
+Lider, który sam prowadził oceniane zadania; niezależny jest tylko materiał
+audytora; treść recenzji przepisuje do <code>record-review</code> Lider; zapis startu
+i końca recenzenta leży w lokalnym stanie procesu, który Lider technicznie
+może zmienić (sprawdzenie chroni przed pomyłką, nie przed obejściem);
+testy wymagań pisze ten sam Wykonawca co kod (Q932), więc niezależność testu
+opiera się na przypadkach zaprojektowanych przed kodem i na ocenie
+recenzenta, nie na osobnym autorze.</li>
+</ul>
+<h4 id="sprawdzenie-11">Sprawdzenie</h4>
+<ul>
+<li>Pytanie: czy każdy odebrany rezultat w zakresie ocenił ktoś inny niż jego
+wykonawca?</li>
+<li>Sygnały: zamknięcia bez przyjętej recenzji; recenzje wykonane w kontekście
+wykonawcy; testy wymagań zmienione przez wykonawcę.</li>
+<li>Skala:<ul>
+<li><strong>spełnione</strong>: każde zamknięcie w zakresie ma przyjętą recenzję świeżego subagenta z wymaganych punktów widzenia.</li>
+<li><strong>częściowo</strong>: recenzje są, lecz pojedynczy punkt widzenia pominięto z zapisanym powodem.</li>
+<li><strong>niespełnione</strong>: rezultat został odebrany bez niezależnej oceny.</li>
+<li><strong>brak dowodów</strong>: zapisów recenzji nie da się powiązać z zamknięciami.</li>
+</ul>
+</li>
+<li>Dowód werdyktu: zamknięcia z odwołaniem do zapisów recenzji.</li>
+</ul>
+<h3 id="p-13-jedno-źródło-na-regułę">P-13. Jedno źródło na regułę</h3>
+<p>Każda reguła ma jedno źródło.</p>
+<h4 id="realizacja-12">Realizacja</h4>
+<ul>
+<li>Stan: <code>częściowo</code>.</li>
+<li>Mechanizmy: skill <code>knowledge-authoring</code> (kanoniczne źródła, dokumentacja
+pochodna tylko z generatora); generatory bootstrapów, referencji komend i
+słownika z kontrolą <code>--check</code>; <code>docs validate</code>; reguła miejsca: stała zasada
+w onboardingu roli, procedura w skillu; ten dokument jako jedyne źródło celu
+procesu; kategoria przyczyny <code>conflicting_rule_copy</code> przy zwrocie, pytaniu i
+zmianie kontraktu (Q524); telemetria zapisuje powód odmowy przez hook i
+flagę porażki z kodem błędu komendy <code>process</code> (Q527, Q528); konwencja
+sekretów i płatnych usług w jednym dokumencie <code>process/docs/paid-services.md</code>,
+do którego odsyłają skille i opisy adapterów (Q866); wiedza jednego produktu
+w jego repozytorium: dodatek do skilla wspólnego albo skill produktu w
+<code>.claude/skills/</code> produktu, widoczny tylko w sesjach tego produktu, a
+<code>leaders start</code> mówi, czy sesja go wczytała (Q268).</li>
+<li>Luki: brak kontroli wykrywającej powtórzoną regułę w różnych plikach; dziś
+wykrywa ją przegląd; nieudane wywołanie narzędzia innego niż <code>process</code> ma
+tylko flagę porażki, bez przyczyny (Q528); zdarzenia sprzed Q527 nie mają
+powodu odmowy (Q530).</li>
+</ul>
+<h4 id="sprawdzenie-12">Sprawdzenie</h4>
+<ul>
+<li>Pytanie: czy w zakresie reguły procesu i produktu miały jedno źródło, bez
+kopii, które się rozjechały?</li>
+<li>Sygnały: zwroty i błędy spowodowane sprzecznymi albo nieaktualnymi kopiami
+reguły; zadania procesu usuwające powtórzenia.</li>
+<li>Skala:<ul>
+<li><strong>spełnione</strong>: w zakresie żaden błąd nie wynikał z kopii reguły i nie wykryto powtórzonej reguły.</li>
+<li><strong>częściowo</strong>: powtórzenia wykryto i usunięto, zanim spowodowały błąd.</li>
+<li><strong>niespełnione</strong>: rozjechana kopia reguły spowodowała błąd w zadaniu.</li>
+<li><strong>brak dowodów</strong>: przyczyny błędów nie są zapisane.</li>
+</ul>
+</li>
+<li>Dowód werdyktu: błędy z przyczyną i plikami obu kopii.</li>
+</ul>
+<h3 id="p-14-zapis-dla-narzędzi-widok-dla-użytkownika">P-14. Zapis dla narzędzi, widok dla Użytkownika</h3>
+<p>Zapis służy narzędziom i modelowi, a Użytkownik dostaje na żądanie generowany
+widok w czacie albo w lokalnym widoku HTML (decyzja Tomasza 2026-11-29: widok HTML
+zamiast Wiki).</p>
+<h4 id="realizacja-13">Realizacja</h4>
+<ul>
+<li>Stan: <code>działa</code>.</li>
+<li>Mechanizmy: wymagania produktu w JSON z widokiem Markdown (<code>process requirements render</code>); cały model danych (<code>process data-model render</code>, Q698)
+i architektura produktu z aneksem modelu (<code>process architecture render</code>,
+Q699) jako pliki dla Użytkownika; zmiana modelu jako różnica plików
+(<code>process data-model diff</code>); wiedza procesu i dokumenty produktów jako lokalne
+strony HTML tylko do odczytu (<code>knowledge/cli docs html</code>, skill <code>knowledge-authoring</code>), przy
+czym <code>docs validate</code> odrzuca Markdown z <code>process/docs/</code> bez strony widoku i bez
+wyłączenia z powodem (Q700); opis
+przebiegu pracy z telemetrii (<code>process telemetry render</code>); lista uwag
+(<code>process notes list</code>).</li>
+<li>Luki: widok HTML generuje się na żądanie (<code>docs html</code>), nie po każdej zmianie.</li>
+</ul>
+<h4 id="sprawdzenie-13">Sprawdzenie</h4>
+<ul>
+<li>Pytanie: czy Użytkownik może na żądanie zobaczyć zrozumiały widok każdego
+rodzaju zapisu, o którym decyduje (wymagania, architektura, model danych,
+wymagania procesu), bez ręcznego tłumaczenia przez model?</li>
+<li>Sygnały: rodzaje zapisu bez generatora widoku; prośby Użytkownika o
+wyjaśnienie zapisu, które model spełnił ręcznie.</li>
+<li>Skala:<ul>
+<li><strong>spełnione</strong>: każdy rodzaj zapisu, o którym decyduje Użytkownik, ma generowany widok.</li>
+<li><strong>częściowo</strong>: wymagania produktu i wymagania procesu mają generowany widok, a pozostałe rodzaje zapisu tylko widok przygotowany ręcznie przez model.</li>
+<li><strong>niespełnione</strong>: wymagania produktu albo wymagania procesu nie mają generowanego widoku.</li>
+<li><strong>brak dowodów</strong>: nie da się ustalić, jakie rodzaje zapisu istnieją.</li>
+</ul>
+</li>
+<li>Dowód werdyktu: lista rodzajów zapisu z komendą widoku albo jej brakiem.</li>
+</ul>
+<h3 id="p-15-jeden-właściciel-zmian-procesu">P-15. Jeden właściciel zmian procesu</h3>
+<p>Wspólny proces zmienia jedna sesja — Lider procesu — po akceptacji briefu przez
+Użytkownika albo, w trybie autonomicznym, przez Reprezentanta procesu według zasad Tomasza; Lider produktu zgłasza jej problem procesu zamiast zmieniać proces
+sam, więc dwie sesje nie zmieniają procesu równolegle.</p>
+<h4 id="realizacja-14">Realizacja</h4>
+<ul>
+<li>Stan: <code>częściowo</code>.</li>
+<li>Mechanizmy: rola Lidera procesu z onboardingiem <code>process/onboarding/lead.md</code>
+i rejestracją <code>process --project . leaders start</code> (Q814,
+Q818); zadania <code>PROC-&lt;cel&gt;</code> w backlogu repozytorium procesu (Q815); hook
+odrzuca Liderowi produktu edycję plików procesu i operacje na zadaniach
+<code>PROC-*</code> (Q816); zgłoszenie i koordynacja według skilla
+<code>leader-process-change-coordination</code>; kwartalną ocenę procesu
+przypomina hook tylko Liderowi procesu, a przegląd kodu względem ramy —
+Liderowi produktu (Q817); produkt sesji Lidera ustala pierwsze
+<code>leaders start</code> i komenda innego produktu go nie zmienia
+(Q827); rolę Lidera procesu przejmuje nowa sesja po <code>/clear</code>, także w aplikacji desktop, gdzie <code>/clear</code> widać
+tylko jako koniec sesji i start nowej kilka sekund później; nowy czat po dłuższej przerwie roli nie dziedziczy
+(PROC-clear-lider-procesu); gdy transkrypt nowej sesji wskazuje rekordem aplikacji <code>derived-from</code> (<code>via: clear</code>)
+sesję, z której powstał <code>/clear</code>, nowa sesja przejmuje jej rolę (produkt, zadanie albo rolę procesu) i wyciąg
+rozmowy bez względu na czas od końca tamtej sesji (chyba że tę rolę ma już inna aktywna sesja), a gdy transkryptu nie ma jeszcze przy <code>SessionStart</code>, robi to
+pierwsza wiadomość (PROC-clear-derived-from); sesja bez hooka <code>SessionStart</code> (np. utworzona przez aplikację z innej
+sesji) dostaje stan nowej rozmowy przy pierwszej wiadomości, a jej komendy
+<code>SF_SESSION_ID</code> i CLI procesu w <code>PATH</code>, a wrapper komend zawsze daje programowi CLI procesu w <code>PATH</code>
+(Q1014, Q1015), wobec innego produktu Lider produktu i jego subagenci tylko czytają, a
+hook odrzuca komendę zmieniającą jego stan i zapis plików w nim przez
+Edit/Write (Q828); nowy produkt zakłada Lider procesu po decyzji Tomasza o
+nazwie, a nazwę zmienia komendą <code>leaders rename-product</code>, którą hook
+przepuszcza tylko jemu (Q829–Q831). Lider produktu nie zmienia Gitem
+repozytorium procesu ani innego produktu (repozytorium wyznacza katalog
+roboczy albo <code>-C</code>, Q842), a zmianę plików bez aktywnego zadania pokazuje
+start sesji z <code>git status</code> (Q843). Zapis powłoką, którego cel wynika z
+polecenia (przekierowanie, <code>tee</code>, <code>sed -i</code>, <code>cp</code>, <code>mv</code>), hook sprawdza po
+ścieżce tak samo jak Edit i Write: pliku procesu przez Lidera produktu i
+pliku innego produktu odmawia (Q949). Sesja z katalogiem startowym w folderze produktu
+<code>Projects/&lt;produkt&gt;</code> wczytuje tylko nadrzędny <code>CLAUDE.md</code>, bez hooków i CLI
+procesu: według <code>CLAUDE.md</code> mówi to Użytkownikowi, prosi o nowy czat z
+folderem repozytorium procesu i niczego nie zmienia (evale
+<code>lead-start-in-product-folder</code> i przypadek przeciwny
+<code>lead-start-in-process-repo</code>; PROC-start-poza-procesem).</li>
+<li>Luki: nic nie wymusza, że Lider procesu jest jeden; zapis pliku procesu albo
+innego produktu, którego celu nie widać w poleceniu (<code>rm</code>, skrypt), nie jest
+blokowany, tylko wykrywany po fakcie na starcie sesji, i to jedynie jako
+niezacommitowana zmiana bez aktywnego zadania (Q842, Q843); dowody w
+<code>tmp/</code> produktu po zmianie nazwy zachowują starą ścieżkę. Szczelna granica
+wymaga ograniczenia zapisu przez system (sandbox, uwaga N-1) albo produktów
+poza repozytorium procesu. Sesję z folderu produktu zatrzymuje tylko
+instrukcja modelu, nie bramka: hooki procesu się w niej nie ładują.</li>
+</ul>
+<h4 id="sprawdzenie-14">Sprawdzenie</h4>
+<ul>
+<li>Pytanie: czy każda zmiana procesu w okresie oceny powstała w zadaniu Lidera
+procesu z briefem zaakceptowanym przez Użytkownika albo, w trybie
+autonomicznym, przez Reprezentanta procesu (wpis w dzienniku), a problemy zgłoszone przez Liderów produktów
+mają odpowiedź?</li>
+<li>Sygnały: commit plików procesu bez zadania <code>PROC-*</code> Lidera procesu; zmiana
+procesu w zadaniu produktu; zgłoszenie Lidera produktu bez odpowiedzi.</li>
+<li>Skala:<ul>
+<li><strong>spełnione</strong>: każda zmiana procesu ma zadanie Lidera procesu z briefem, a każde zgłoszenie odpowiedź.</li>
+<li><strong>częściowo</strong>: zmiany mają zadania, ale pojedyncze zgłoszenie czeka bez odpowiedzi dłużej niż ocena.</li>
+<li><strong>niespełnione</strong>: zmiana procesu powstała poza zadaniem Lidera procesu albo bez briefu.</li>
+<li><strong>brak dowodów</strong>: nie da się powiązać commitów procesu z zadaniami.</li>
+</ul>
+</li>
+<li>Dowód werdyktu: commity repozytorium procesu z okresu z ID zadań oraz wiadomości Liderów.</li>
+</ul>
+<footer>Widok tylko do odczytu, wygenerowany z <code>process/docs/process-requirements.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

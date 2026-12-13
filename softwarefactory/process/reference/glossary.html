@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pojęcia techniczne narzędzi procesu</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="process-testing.html">Testowanie procesu</a></li><li><a href="prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li class="current"><a href="glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../skills/acceptance-review.html">acceptance-review</a></li><li><a href="../skills/architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../skills/change-design.html">change-design</a></li><li><a href="../skills/designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../skills/knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../skills/lead-fork.html">lead-fork</a></li><li><a href="../skills/leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../skills/product-architecture-design.html">product-architecture-design</a></li><li><a href="../skills/product-publication.html">product-publication</a></li><li><a href="../skills/product-showcase.html">product-showcase</a></li><li><a href="../skills/product-start.html">product-start</a></li><li><a href="../skills/product-takeover.html">product-takeover</a></li><li><a href="../skills/prototype-design.html">prototype-design</a></li><li><a href="../skills/prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../skills/python-project-environment.html">python-project-environment</a></li><li><a href="../skills/requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../skills/requirement-specification.html">requirement-specification</a></li><li><a href="../skills/task-acceptance.html">task-acceptance</a></li><li><a href="../skills/task-authoring.html">task-authoring</a></li><li><a href="../skills/task-delegation.html">task-delegation</a></li><li><a href="../skills/task-execution.html">task-execution</a></li><li><a href="../skills/task-plan-review.html">task-plan-review</a></li><li><a href="../skills/task-planning.html">task-planning</a></li><li><a href="../skills/task-process-audit.html">task-process-audit</a></li><li><a href="../skills/user-communication.html">user-communication</a></li><li><a href="../skills/visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="pojęcia-techniczne-narzędzi-procesu">Pojęcia techniczne narzędzi procesu</h1>
+<p>Źródło: deklaracje terminów przy implementacji komend udostępnianych przez
+<code>process</code>. Nie edytuj ręcznie dokumentu pochodnego; zmień publiczną
+deklarację przy implementacji komendy, a następnie uruchom <code>process tools-docs generate</code>.</p>
+<p><a id="user-acceptance"></a></p>
+<h2 id="akceptacja-użytkownika">Akceptacja użytkownika</h2>
+<p>Zapisana rzeczywista decyzja użytkownika dotycząca zgłoszonego rezultatu wykonania zadania do odbioru.</p>
+<p>Id: <code>user-acceptance</code>. Właściciel: <code>task_process.task_lifecycle</code>.</p>
+<p><a id="telemetry-actor"></a></p>
+<h2 id="aktor-telemetryczny">Aktor telemetryczny</h2>
+<p>Konkretny agent LLM, którego praca jest przypisywana do zdarzeń telemetrycznych. Rola procesu nie identyfikuje konkretnego agenta.</p>
+<p>Id: <code>telemetry-actor</code>. Właściciel: <code>task_process.telemetry</code>.</p>
+<p><a id="task-context"></a></p>
+<h2 id="aktywny-kontekst-zadania">Aktywny kontekst zadania</h2>
+<p>Lokalne wskazanie jednego bieżącego zadania projektu, używane do powiązania komend i telemetrii z konkretnym rekordem. Nie zmienia kontraktu zadania.</p>
+<p>Id: <code>task-context</code>. Właściciel: <code>task_process.task_lifecycle</code>.</p>
+<p><a id="derived-documentation"></a></p>
+<h2 id="artefakt-pochodny">Artefakt pochodny</h2>
+<p>Plik odtwarzany przez generator z publicznego CLI i kanonicznych źródeł Markdown; nie jest miejscem ręcznej edycji.</p>
+<p>Id: <code>derived-documentation</code>. Właściciel: <code>task_process.documentation</code>.</p>
+<p><a id="backlog"></a></p>
+<h2 id="backlog">Backlog</h2>
+<p>Uporządkowany zbiór aktywnych zadań procesu danego projektu; terminalne rekordy mogą zostać przeniesione do osobnego archiwum.</p>
+<p>Id: <code>backlog</code>. Właściciel: <code>task_process.task_lifecycle</code>.</p>
+<p><a id="import-cycle"></a></p>
+<h2 id="cykl-importów">Cykl importów</h2>
+<p>Zamknięta ścieżka zależności między plikami produktu; nowy, gdy dotyka pliku zmienionego w bieżącej pracy.</p>
+<p>Id: <code>import-cycle</code>. Właściciel: <code>task_process.architecture</code>.</p>
+<p><a id="temporary-data"></a></p>
+<h2 id="dane-tymczasowe-produktu">Dane tymczasowe produktu</h2>
+<p>Dowody zadań, telemetria, archiwum zadań i pliki robocze w tmp/ produktu; niewersjonowane, usuwane po progu wieku z wyjątkiem folderów zadań niezakończonych; archiwum zadań ma własny, dłuższy próg (30 dni).</p>
+<p>Id: <code>temporary-data</code>. Właściciel: <code>task_process.tmp_cleanup</code>.</p>
+<p><a id="instruction-eval"></a></p>
+<h2 id="eval-instrukcji">Eval instrukcji</h2>
+<p>Przypadek z historii procesu uruchamiany jako prawdziwa sesja Claude Code na harnessie repozytorium procesu, oceniany deterministycznie po czynnościach sesji i stanie produktu testowego.</p>
+<p>Id: <code>instruction-eval</code>. Właściciel: <code>task_process.evals</code>.</p>
+<p><a id="code-quality-history"></a></p>
+<h2 id="historia-jakości-kodu">Historia jakości kodu</h2>
+<p>Punkty liczb jakości kodu produktu (długie pliki, cykle importów, nowe zależności, znaczniki shortcut:, duplikacja, martwy kod) z końcowego przebiegu bramek, dopisywane przy zamknięciu zadania produktowego.</p>
+<p>Id: <code>code-quality-history</code>. Właściciel: <code>task_process.metrics</code>.</p>
+<p><a id="leader-directory"></a></p>
+<h2 id="katalog-liderów">Katalog Liderów</h2>
+<p>Bieżąca lista aktywnych sesji Claude Code prowadzących produkty, odczytana z rejestru zapisywanego przez hooki procesu.</p>
+<p>Id: <code>leader-directory</code>. Właściciel: <code>task_process.leaders</code>.</p>
+<p><a id="telemetry-work-category"></a></p>
+<h2 id="kategoria-pracy">Kategoria pracy</h2>
+<p>Automatycznie przypisany rodzaj pracy (implementacja, testy, uruchamianie testów, obsługa procesu, analiza) wyznaczony z wywołania narzędzia; model go nie deklaruje.</p>
+<p>Id: <code>telemetry-work-category</code>. Właściciel: <code>task_process.telemetry</code>.</p>
+<p><a id="voice-message"></a></p>
+<h2 id="komunikat-głosowy">Komunikat głosowy</h2>
+<p>Niezmieniony, gotowy tekst zakolejkowany globalnie do sekwencyjnego odtworzenia; jego message_id pozwala odczytać stan tego komunikatu w projekcie źródłowym.</p>
+<p>Id: <code>voice-message</code>. Właściciel: <code>task_process.voice_communication</code>.</p>
+<p><a id="requirements-configuration"></a></p>
+<h2 id="konfiguracja-wymagań">Konfiguracja wymagań</h2>
+<p>Wersjonowany plik JSON v1 wskazujący kanoniczne wymagania produktu i powiązane dane, które mogą zostać mechanicznie sprawdzone.</p>
+<p>Id: <code>requirements-configuration</code>. Właściciel: <code>task_process.requirements</code>.</p>
+<p><a id="task-contract"></a></p>
+<h2 id="kontrakt-zadania">Kontrakt zadania</h2>
+<p>Pełny zapis rezultatu, granic, źródeł prawdy, kryteriów odbioru i protokołu wykonania jednego zadania.</p>
+<p>Id: <code>task-contract</code>. Właściciel: <code>task_process.task_lifecycle</code>.</p>
+<p><a id="task-check"></a></p>
+<h2 id="kontrola-kontraktowa">Kontrola kontraktowa</h2>
+<p>Nazwana kontrola wymagana przez kontrakt zadania. Jej aktualny wynik jest zapisywany jako potwierdzenie kontroli.</p>
+<p>Id: <code>task-check</code>. Właściciel: <code>task_process.task_lifecycle</code>.</p>
+<p><a id="capture-manifest"></a></p>
+<h2 id="manifest-zrzutu-weryfikacyjnego">Manifest zrzutu weryfikacyjnego</h2>
+<p>Plik geometrii publicznych elementów używany do wycinania i porównania obrazu.</p>
+<p>Id: <code>capture-manifest</code>. Właściciel: <code>task_process.capture</code>.</p>
+<p><a id="code-map"></a></p>
+<h2 id="mapa-kodu">Mapa kodu</h2>
+<p>Lista nazw funkcji, klas i eksportów najwyższego poziomu, jedna linia na katalog; mówi, co już istnieje, zanim powstanie nowy kod.</p>
+<p>Id: <code>code-map</code>. Właściciel: <code>task_process.codebase</code>.</p>
+<p><a id="task-acceptance"></a></p>
+<h2 id="odbiór-zadania">Odbiór zadania</h2>
+<p>Decyzja Lidera produktu, że zgłoszony rezultat wykonania całego zadania spełnia kontrakt. Nie jest nią udany test ani sama akceptacja użytkownika.</p>
+<p>Id: <code>task-acceptance</code>. Właściciel: <code>task_process.task_lifecycle</code>.</p>
+<p><a id="first-pass-rate"></a></p>
+<h2 id="odsetek-przyjętych-za-pierwszym-razem">Odsetek przyjętych za pierwszym razem</h2>
+<p>Udział zadań zamkniętych bez żadnego zwrotu kandydata wśród wszystkich zadań zamkniętych w wybranym okresie.</p>
+<p>Id: <code>first-pass-rate</code>. Właściciel: <code>task_process.metrics</code>.</p>
+<p><a id="product-operation"></a></p>
+<h2 id="operacja-produktu">Operacja produktu</h2>
+<p>Nazwana operacja zadeklarowana przez produkt w process/technology-commands-adapters.json; adapter technologii procesu buduje jej komendę.</p>
+<p>Id: <code>product-operation</code>. Właściciel: <code>task_process.product_operation</code>.</p>
+<p><a id="full-capture"></a></p>
+<h2 id="pełny-zrzut-weryfikacyjny-całego-ekranu">Pełny zrzut weryfikacyjny całego ekranu</h2>
+<p>Bieżący obraz całej powierzchni roboczej aplikacji albo prototypu.</p>
+<p>Id: <code>full-capture</code>. Właściciel: <code>task_process.capture</code>.</p>
+<p><a id="task-execution-plan"></a></p>
+<h2 id="plan-wykonania-zadania">Plan wykonania zadania</h2>
+<p>Plan Wykonawcy w tmp/tasks/<ID>/plan.md: jak zrealizuje kontrakt i czym udowodni każde kryterium. Lider ocenia go przed kodem tylko przy zmianie ramy albo trwałego modelu danych; nie jest zapisywany w rekordzie zadania.</p>
+<p>Id: <code>task-execution-plan</code>. Właściciel: <code>task_process.task_lifecycle</code>.</p>
+<p><a id="image-provenance"></a></p>
+<h2 id="plik-pochodzenia-obrazu">Plik pochodzenia obrazu</h2>
+<p>Plik <code>&lt;obraz&gt;.json</code> obok obrazu z generatora: model, prompt, wzorce z sha256, proporcja, czas i koszt; pozwala odtworzyć obraz.</p>
+<p>Id: <code>image-provenance</code>. Właściciel: <code>task_process.image</code>.</p>
+<p><a id="capture-comparison-receipt"></a></p>
+<h2 id="potwierdzenie-porównywalności-zrzutów">Potwierdzenie porównywalności zrzutów</h2>
+<p>Artefakt wskazujący obrazy i manifesty obu stron porównania.</p>
+<p>Id: <code>capture-comparison-receipt</code>. Właściciel: <code>task_process.capture</code>.</p>
+<p><a id="application-build-preparation"></a></p>
+<h2 id="przygotowanie-artefaktu-aplikacji">Przygotowanie artefaktu aplikacji</h2>
+<p>Publiczna operacja aktualizująca standardowy artefakt targetu zgodnie z tożsamością jego źródeł, bez uruchomienia aplikacji.</p>
+<p>Id: <code>application-build-preparation</code>. Właściciel: <code>task_process.flutter_application</code>.</p>
+<p><a id="process-audit-report"></a></p>
+<h2 id="raport-audytu-procesu">Raport audytu procesu</h2>
+<p>Markdown przygotowany przez Lidera produktu na podstawie historii, dowodów i, gdy dotyczy, migawki telemetrii. Skrypt nie tworzy jego wniosków.</p>
+<p>Id: <code>process-audit-report</code>. Właściciel: <code>task_process.task_lifecycle</code>.</p>
+<p><a id="coverage-report"></a></p>
+<h2 id="raport-pokrycia">Raport pokrycia</h2>
+<p>Pomiar pokrycia kodu dostarczony przez narzędzie produktu; nie jest samodzielną bramką jakości.</p>
+<p>Id: <code>coverage-report</code>. Właściciel: <code>task_process.coverage</code>.</p>
+<p><a id="self-test-scope"></a></p>
+<h2 id="reguły-testów-procesu">Reguły testów procesu</h2>
+<p>Wersjonowane reguły repozytorium procesu przypisujące wzorcom ścieżek moduły testów procesu, które uruchamia iteracja zadania procesu.</p>
+<p>Id: <code>self-test-scope</code>. Właściciel: <code>task_process.self_tests</code>.</p>
+<p><a id="cost-ledger"></a></p>
+<h2 id="rejestr-kosztu">Rejestr kosztu</h2>
+<p>Lokalny plik process/backlog/cost-ledger.jsonl produktu z wierszem na każde płatne wywołanie przez proces: koszt w USD albo koszt nieznany, zadanie, aktor, komenda i czas.</p>
+<p>Id: <code>cost-ledger</code>. Właściciel: <code>task_process.cost</code>.</p>
+<p><a id="visual-review"></a></p>
+<h2 id="ręczny-przegląd-wizualny">Ręczny przegląd wizualny</h2>
+<p>Niezależny ręczny werdykt Lidera produktu dla wymaganych par capture prototypu i aplikacji.</p>
+<p>Id: <code>visual-review</code>. Właściciel: <code>task_process.task_lifecycle</code>.</p>
+<p><a id="application-e2e-scenario"></a></p>
+<h2 id="scenariusz-e2e-aplikacji">Scenariusz E2E aplikacji</h2>
+<p>Zadeklarowany kontrolowany przebieg pełnej aplikacji na targetcie.</p>
+<p>Id: <code>application-e2e-scenario</code>. Właściciel: <code>task_process.flutter_application</code>.</p>
+<p><a id="application-background-session"></a></p>
+<h2 id="sesja-ręczna-w-tle">Sesja ręczna w tle</h2>
+<p>Jawna macOS-owa sesja capture uruchamiana bez aktywacji pierwszego planu i bez komunikatu dla użytkownika.</p>
+<p>Id: <code>application-background-session</code>. Właściciel: <code>task_process.flutter_application</code>.</p>
+<p><a id="reference-target"></a></p>
+<h2 id="target-referencyjny">Target referencyjny</h2>
+<p>Literalny identyfikator rozmiaru wspólny dla aplikacji i prototypu.</p>
+<p>Id: <code>reference-target</code>. Właściciel: <code>task_process.flutter_application</code>.</p>
+<p><a id="application-data-mode"></a></p>
+<h2 id="tryb-danych-aplikacji">Tryb danych aplikacji</h2>
+<p>Wybór danych trwałych ręcznej sesji: clean albo personal.</p>
+<p>Id: <code>application-data-mode</code>. Właściciel: <code>task_process.flutter_application</code>.</p>
+<p><a id="command-handle"></a></p>
+<h2 id="uchwyt-komendy">Uchwyt komendy</h2>
+<p>Unikalny identyfikator uruchomienia zwrócony przez command start; służy do późniejszego statusu, oczekiwania albo zatrzymania tego samego uruchomienia.</p>
+<p>Id: <code>command-handle</code>. Właściciel: <code>task_process.command_execution</code>.</p>
+<p><a id="product-note"></a></p>
+<h2 id="uwaga-produktu">Uwaga produktu</h2>
+<p>Zapisana za zgodą Użytkownika uwaga z rozmowy (pomysł, obserwacja do potwierdzenia, pytanie otwarte albo plan), która nie jest wymaganiem bieżącego kontraktu ani decyzją; kończy się zadaniem albo zamknięciem z powodem.</p>
+<p>Id: <code>product-note</code>. Właściciel: <code>task_process.notes</code>.</p>
+<p><a id="user-view"></a></p>
+<h2 id="widok-dla-użytkownika">Widok dla Użytkownika</h2>
+<p>Markdown generowany na żądanie z zapisu przeznaczonego dla narzędzi (np. modelu danych, architektury), który Użytkownik czyta zamiast surowych plików; nie jest źródłem prawdy ani miejscem edycji (P-14).</p>
+<p>Id: <code>user-view</code>. Właściciel: <code>task_process.data_model</code>.</p>
+<p><a id="task"></a></p>
+<h2 id="zadanie-procesu">Zadanie procesu</h2>
+<p>Lokalny rekord backlogu opisujący rezultat, granice, kryteria odbioru i stan realizacji jednej pracy. Nie jest plikiem wersjonowanym w Git.</p>
+<p>Id: <code>task</code>. Właściciel: <code>task_process.task_lifecycle</code>.</p>
+<p><a id="telemetry-audit-scope"></a></p>
+<h2 id="zakres-telemetrii-audytu">Zakres telemetrii audytu</h2>
+<p>Lokalny rekord początku i końca zbioru zdarzeń przeznaczonych do jednego audytu. Historyczne audit-run może być odczytywane wyłącznie dla danych legacy; bieżący runtime go nie zapisuje ani nie udostępnia w interfejsie wiersza poleceń komendy process.</p>
+<p>Id: <code>telemetry-audit-scope</code>. Właściciel: <code>task_process.telemetry</code>.</p>
+<p><a id="telemetry-event"></a></p>
+<h2 id="zdarzenie-telemetryczne">Zdarzenie telemetryczne</h2>
+<p>Jeden wpis w lokalnym dzienniku telemetrii opisujący zaobserwowany fakt, deklarację albo granicę pracy.</p>
+<p>Id: <code>telemetry-event</code>. Właściciel: <code>task_process.telemetry</code>.</p>
+<p><a id="technology-capability"></a></p>
+<h2 id="zdolność-technologii">Zdolność technologii</h2>
+<p>Poziom testu, który produkt może uruchomić w zadeklarowanej technologii, gdy spełnione są jego warunki.</p>
+<p>Id: <code>technology-capability</code>. Właściciel: <code>task_process.technology</code>.</p>
+<p><a id="paid-services-consent"></a></p>
+<h2 id="zgoda-na-koszt">Zgoda na koszt</h2>
+<p>Słowa Tomasza z limitem kosztu płatnych usług: stała zgoda produktu (paid_services w process/product-decisions.json) albo limit zadania (external_cost w kontrakcie).</p>
+<p>Id: <code>paid-services-consent</code>. Właściciel: <code>task_process.cost</code>.</p>
+<p><a id="task-candidate"></a></p>
+<h2 id="zgłoszony-rezultat-wykonania-zadania-do-odbioru">Zgłoszony rezultat wykonania zadania do odbioru</h2>
+<p>Rezultat wykonania całego bieżącego zadania, przekazany Liderowi produktu wraz z dowodem dla każdego kryterium odbioru.</p>
+<p>Id: <code>task-candidate</code>. Właściciel: <code>task_process.task_lifecycle</code>.</p>
+<p><a id="data-model-change"></a></p>
+<h2 id="zmiana-kluczowa-modelu-danych">Zmiana kluczowa modelu danych</h2>
+<p>Dodanie, usunięcie albo przemianowanie encji, pola lub wartości enuma, zmiana typu albo opcjonalności pola lub relacji w plikach folderów modelu (domyślnie source/model/); wymaga zgody Użytkownika zapisanej przy zamknięciu zadania. Komentarz, opis, formatowanie i kolejność deklaracji są zmianą kosmetyczną.</p>
+<p>Id: <code>data-model-change</code>. Właściciel: <code>task_process.data_model</code>.</p>
+<p><a id="shortcut-marker"></a></p>
+<h2 id="znacznik-shortcut">Znacznik shortcut</h2>
+<p>Komentarz <code>shortcut: &lt;limit&gt;, &lt;kiedy poprawić&gt;</code> przy świadomym uproszczeniu; bez warunku poprawy łatwo staje się trwały.</p>
+<p>Id: <code>shortcut-marker</code>. Właściciel: <code>task_process.codebase</code>.</p>
+<p><a id="component-capture"></a></p>
+<h2 id="zrzut-komponentu">Zrzut komponentu</h2>
+<p>Obraz jednego dokładnie wskazanego publicznego elementu wycięty ze świeżego pełnego zrzutu.</p>
+<p>Id: <code>component-capture</code>. Właściciel: <code>task_process.capture</code>.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>generated/process/cli/glossary.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

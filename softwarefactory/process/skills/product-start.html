@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill: product-start</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="acceptance-review.html">acceptance-review</a></li><li><a href="architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="change-design.html">change-design</a></li><li><a href="designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="knowledge-authoring.html">knowledge-authoring</a></li><li><a href="lead-fork.html">lead-fork</a></li><li><a href="leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="product-architecture-design.html">product-architecture-design</a></li><li><a href="product-publication.html">product-publication</a></li><li><a href="product-showcase.html">product-showcase</a></li><li class="current"><a href="product-start.html">product-start</a></li><li><a href="product-takeover.html">product-takeover</a></li><li><a href="prototype-design.html">prototype-design</a></li><li><a href="prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="python-project-environment.html">python-project-environment</a></li><li><a href="requirement-elicitation.html">requirement-elicitation</a></li><li><a href="requirement-specification.html">requirement-specification</a></li><li><a href="task-acceptance.html">task-acceptance</a></li><li><a href="task-authoring.html">task-authoring</a></li><li><a href="task-delegation.html">task-delegation</a></li><li><a href="task-execution.html">task-execution</a></li><li><a href="task-plan-review.html">task-plan-review</a></li><li><a href="task-planning.html">task-planning</a></li><li><a href="task-process-audit.html">task-process-audit</a></li><li><a href="user-communication.html">user-communication</a></li><li><a href="visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="start-nowego-produktu">Start nowego produktu</h1>
+<p>Budujesz minimalny szkielet i rozwijasz go stopniowo. Przed każdym wyborem technicznym
+badasz podejścia z podobnych projektów (wady, zalety, źródła), potem wybierasz z Tomaszem.</p>
+<p>Gdy decyzje podejmuje Reprezentant produktu albo prototyp robisz sam (<code>designer: internal</code>),
+zapisz <code>process/product-decisions.json</code> w kroku 1, przed pierwszą rundą; wtedy każdy wybór
+Tomasza robisz z Reprezentantem (skill <code>requirement-elicitation</code>, „Decydujący o produkcie”),
+a prototyp skillem <code>prototype-design</code>.</p>
+<p>Wymagania zatwierdzasz dopiero razem z architekturą, bo modelowanie domeny ujawnia ich luki;
+technologię wybierasz po koncepcjach.</p>
+<p><strong>Warunek wejścia.</strong> Katalog <code>Projects/&lt;produkt&gt;</code> z Git i onboardingiem zakłada Lider procesu
+(on też zmienia nazwę produktu po decyzji Tomasza). Produkt z kodem, testami albo danymi w
+innym repozytorium prowadzi skill <code>product-takeover</code>.</p>
+<h2 id="kroki">Kroki</h2>
+<p>Prototyp (krok 5) może biec równolegle od kroku 2. Produkt bez interfejsu pomija krok 5 i
+wymaganie zgodności z prototypem i ma <code>&quot;designer&quot;: &quot;none&quot;</code>.</p>
+<ol>
+<li><p><strong>Szkic MVP.</strong> Rundy według <code>requirement-elicitation</code>: minimalne wymagania użytkownika i
+wymagania stałe (architektura, zgodność z prototypem, lint i metryki). Zapis w
+<code>requirements/requirements.json</code> jako szkic, bez zatwierdzenia.</p>
+</li>
+<li><p><strong>Architektura koncepcyjna.</strong> <code>product-architecture-design</code>, etapy 0–6, niezależnie od
+technologii. Luka albo sprzeczność wymagań wraca do kroku 1 jako pytanie z ID i rekomendacją.</p>
+</li>
+<li><p><strong>Technologia.</strong> Kryteria: jedna baza kodu na wszystkie platformy; popularny język z
+typami i stabilnym API; dojrzałe narzędzia (analiza statyczna, testy jednostkowe i całej
+aplikacji, reguły zależności); jedno narzędzie na podejście, nie lista zamienników.</p>
+<p>Produkt na telefony: przed wyborem krótka próba na fizycznych urządzeniach (budowanie i
+mechanizmy platformy, np. lokalna baza, zapis, dźwięk). Zapisz
+<code>process/technology-commands-adapters.json</code> (<code>technology.adapter</code>, <code>app_dir</code>, <code>platform</code>,
+<code>operations</code> — port adaptera to operacja o nazwie portu); <code>process technology status</code>
+pokazuje poziomy testów z kryteriów MVP i pusty <code>ports.missing</code>. Brak zdolności zgłaszasz
+Liderowi procesu (<code>leader-process-change-coordination</code>), nie zmieniasz poziomu testu.</p>
+</li>
+<li><p><strong>Architektura techniczna i model danych.</strong> <code>product-architecture-design</code>, etapy 7–12.
+Pierwszy model danych to realne pliki technologii w <code>source/model/</code>, których używa kod.
+Tomaszowi pokazujesz <strong>treść tych
+plików</strong> z przykładowymi danymi i objaśnieniem pojęć, po jednym obiekcie. Przed akceptacją
+dokument sprawdzają świeże agenty (sekcja skilla architektury). Rama to szkielet bez list
+plików i funkcji MVP; nazwy z ramy bez kodu trafiają po kroku 8 do
+<code>process/planned-gaps.json</code> z ID zadania, które je doda.</p>
+</li>
+<li><p><strong>Prototyp.</strong> Skill <code>designer-prototype-collaboration</code> dla ekranów MVP; po odbiorze
+uzupełniasz komponenty widoku w sekcji 8 dokumentu architektury.</p>
+</li>
+<li><p><strong>Zatwierdzenie wymagań i architektury.</strong> Tomasz zatwierdza razem kryteria i architekturę.
+Potem commit modelu w <code>source/model/</code> (commit utrwala zgodę) i projekt testów wymagań
+(skill <code>requirement-specification</code>).</p>
+</li>
+<li><p><strong>Onboarding i testy.</strong> <code>process/onboarding/common.md</code>, <code>lead.md</code>, <code>executor.md</code>; w
+<code>README.md</code> produkt i układ folderów; <code>requirements/test-catalog.json</code>.</p>
+</li>
+<li><p><strong>Backlog.</strong> Wymaga <code>process/onboarding/executor.md</code>. Zadania według <code>task-authoring</code>
+(zapis i rozmiar), każde z <code>requirement_refs</code> i projektem zmiany ze skilla <code>change-design</code>;
+Tomasz akceptuje projekt zmiany każdego zadania w jego briefie. Każdą lukę zamykaną przez
+zadanie wpisujesz z jego ID do <code>process/planned-gaps.json</code>: <code>architecture</code> — nazwa lub
+ścieżka z ramy bez kodu; <code>tests</code> — przypadek, którego test zależy od kodu tego zadania.</p>
+</li>
+</ol>
+<h2 id="kiedy-krok-jest-skończony">Kiedy krok jest skończony</h2>
+<table>
+<thead>
+<tr>
+<th>Krok</th>
+<th>Dowód</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Szkic MVP</td>
+<td>każde kryterium ma ID i rodzaj</td>
+</tr>
+<tr>
+<td>Architektura koncepcyjna</td>
+<td>rundy etapów 1–6 zamknięte, luki wymagań rozstrzygnięte</td>
+</tr>
+<tr>
+<td>Technologia</td>
+<td>cztery kryteria; próba na urządzeniach przy telefonach; <code>technology status</code> bez braków</td>
+</tr>
+<tr>
+<td>Architektura techniczna</td>
+<td>wszystkie sekcje ramy, bez list plików MVP; świeże agenty bez otwartych ustaleń</td>
+</tr>
+<tr>
+<td>Prototyp</td>
+<td>odebrana rewizja ekranów MVP albo <code>&quot;designer&quot;: &quot;none&quot;</code></td>
+</tr>
+<tr>
+<td>Zatwierdzenie</td>
+<td>jawna zgoda Tomasza; <code>data-model diff</code> bez niezatwierdzonych zmian; <code>requirements design-check</code> kompletny</td>
+</tr>
+<tr>
+<td>Backlog</td>
+<td>każde zadanie ma <code>requirement_refs</code> i projekt zmiany; zielone <code>architecture check</code> i <code>requirements trace</code>, każda luka zaplanowana na otwarte zadanie</td>
+</tr>
+</tbody></table>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-start/SKILL.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

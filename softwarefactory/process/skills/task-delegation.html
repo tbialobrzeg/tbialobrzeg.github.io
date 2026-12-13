@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill: task-delegation</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="acceptance-review.html">acceptance-review</a></li><li><a href="architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="change-design.html">change-design</a></li><li><a href="designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="knowledge-authoring.html">knowledge-authoring</a></li><li><a href="lead-fork.html">lead-fork</a></li><li><a href="leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="product-architecture-design.html">product-architecture-design</a></li><li><a href="product-publication.html">product-publication</a></li><li><a href="product-showcase.html">product-showcase</a></li><li><a href="product-start.html">product-start</a></li><li><a href="product-takeover.html">product-takeover</a></li><li><a href="prototype-design.html">prototype-design</a></li><li><a href="prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="python-project-environment.html">python-project-environment</a></li><li><a href="requirement-elicitation.html">requirement-elicitation</a></li><li><a href="requirement-specification.html">requirement-specification</a></li><li><a href="task-acceptance.html">task-acceptance</a></li><li><a href="task-authoring.html">task-authoring</a></li><li class="current"><a href="task-delegation.html">task-delegation</a></li><li><a href="task-execution.html">task-execution</a></li><li><a href="task-plan-review.html">task-plan-review</a></li><li><a href="task-planning.html">task-planning</a></li><li><a href="task-process-audit.html">task-process-audit</a></li><li><a href="user-communication.html">user-communication</a></li><li><a href="visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="delegowanie-zadania">Delegowanie zadania</h1>
+<p>Delegacja przekazuje gotowy kontrakt jednemu Wykonawcy; nie zastępuje
+autorowania wymagań, review ani decyzji. Zadanie <code>PROC-*</code> prowadzi Lider
+procesu sam, bez Wykonawcy (problem procesu zgłaszasz skillem
+<code>leader-process-change-coordination</code>).</p>
+<h2 id="d1--deleguj-tylko-zadanie-gotowe">D1 — deleguj tylko zadanie gotowe</h2>
+<p>Wymaganie ma ID i wersję, decyzje produktu są zamknięte, kryteria mają dowody,
+nie ma otwartej decyzji potrzebnej do implementacji. Git repo zadania jest
+czysty („Czysty Git między zadaniami”, <code>process/docs/roles/common-reference.md</code>).
+Sam research to osobne zadanie badawcze z celem, źródłami i zakazem zmian
+produktu. Złe: „Dodaj przycisk; resztę ustali Wykonawca” — otwarta decyzja
+produktu trafia do niewłaściwej roli.</p>
+<h2 id="d2--pełny-pakiet-nie-streszczenie">D2 — pełny pakiet, nie streszczenie</h2>
+<p>Zlecenie zawiera: <code>project_root</code> dosłownie z <code>task show</code> (nigdy wpisany z
+pamięci; inna ścieżka — nie delegujesz), ścieżkę repo procesu, ID zadania, ID i
+wersję wymagania, pełny kontrakt, źródła, granice, ryzyka i
+<code>plan_review_required</code> z wyniku <code>task start</code>. Wykonawca ma bootstrap w swoim prompcie systemowym, a onboarding produktu znajduje po <code>project_root</code>. Dołącz
+fakty ustalone przed delegacją (moduły, wzorce, granice adapterów, wejścia
+testowe, ograniczenia środowiska), ale nie rozpisuj drobnych kroków — technikę
+wybiera Wykonawca. Plan Wykonawca zapisuje w <code>tmp/tasks/&lt;ID&gt;/plan.md</code> i mapuje
+w nim każde kryterium na test albo dowód. Przykład: realny E2E sukcesu usługi
+osobno od fake&#39;a sterującego tylko błędem dostawcy — fake nie udaje dowodu
+integracji.</p>
+<h2 id="d3--komunikat-delegacji-razem-ze-startem">D3 — komunikat delegacji razem ze startem</h2>
+<p>Głos Lider → Wykonawca podajesz w <code>task start --voice-text</code> (zalecany, nie
+wymagany), bez osobnego <code>voice publish</code>; treść według <code>user-communication</code>.
+Wykonawcę uruchamiasz narzędziem Agent dopiero po udanym <code>task start</code>
+(preflighty kontroli biegną w nim).</p>
+<h2 id="d4--plan-oceniasz-tylko-przy-zmianie-ramy-albo-modelu-danych">D4 — plan oceniasz tylko przy zmianie ramy albo modelu danych</h2>
+<p><code>task start</code> zwraca <code>plan_review_required</code>: <code>true</code> przy klasie projektu innej
+niż „w ramie” albo przy <code>execution_protocol.plan_review_required: true</code>
+(zmiana trwałego modelu danych). Wtedy Wykonawca przed pierwszą zmianą poza
+<code>tmp/</code> pyta <code>request-lead-decision --cause plan_review</code> i czeka na odpowiedź;
+oceniasz skillem <code>task-plan-review</code> i odpowiadasz <code>answer-lead-decision --plan-verdict accept</code> albo <code>remarks</code>, a wiadomość wysyłasz po udanym zapisie.
+Przy <code>false</code> Wykonawca koduje od razu, a plan czytasz przy odbiorze. W zadaniu
+„w ramie” nie każesz czekać na ocenę planu.</p>
+<h2 id="d5--jeden-wykonawca-przez-całe-zadanie">D5 — jeden Wykonawca przez całe zadanie</h2>
+<p>Uruchamiasz go narzędziem Agent (<code>subagent_type: executor</code>) i zapisujesz jego
+identyfikator. Odpowiedzi, zwroty i uwagi wysyłasz temu samemu Wykonawcy przez
+SendMessage; nowego zadania nie dajesz Wykonawcy poprzedniego.</p>
+<p>Wyjątek: ta sama bramka nie przeszła dwa razy z rzędu (<code>gate_escalation</code>), a
+Wykonawca zgłosił przeszkodę z przekazem <code>tmp/tasks/&lt;ID&gt;/handover.md</code>. Gdy
+przyczyną jest decyzja o wymaganiu, architekturze albo teście — podejmujesz
+ją. Inaczej zamykasz przeszkodę (<code>task answer-lead-decision --text &quot;Świeży Wykonawca z przekazem stanu.&quot;</code>) i uruchamiasz nowego Wykonawcę z kontraktem i
+ścieżką przekazu; poprzedniego już nie wznawiasz. Druga eskalacja u świeżego
+Wykonawcy to decyzja Lidera, nie kolejny Wykonawca.</p>
+<p>Pytanie albo przeszkoda Wykonawcy czeka na Ciebie (hooki pokazują je przy
+każdej wiadomości Użytkownika i na końcu tury). Odpowiedź zapisujesz <code>task answer-lead-decision</code> (albo odpowiada sama decyzja <code>return-candidate</code>,
+<code>update-contract</code>, <code>suspend</code>, <code>cancel</code>) i wysyłasz bieżącemu Wykonawcy.</p>
+<h2 id="d6--kanał-wykonawcy-jest-cichy-dla-użytkownika">D6 — kanał Wykonawcy jest cichy dla Użytkownika</h2>
+<p>W pakiecie zakaż raportów etapowych i komunikatów do rozmowy głównej:
+Wykonawca oddaje Liderowi tylko kandydata, pytanie albo przeszkodę. Nie
+relacjonujesz Użytkownikowi „agent skończył” ani kolejnych wyników testów; na
+czacie tylko wynik odbioru albo problem wymagający decyzji.</p>
+<h2 id="sekwencja">Sekwencja</h2>
+<ol>
+<li>D1, pełny projekt testów wymagań (<code>requirements design-check</code>), <code>task select</code>.</li>
+<li><code>task start</code> z komunikatem D3, potem pakiet D2. Gdy wynik ma <code>warnings</code> z
+parami stan × profil bez pary w kontrakcie, przed uruchomieniem Wykonawcy
+dopisz je przez <code>task update-contract</code> albo zapisz, dlaczego zostają poza
+zadaniem (brakująca para wykryta przy odbiorze unieważnia kandydata).</li>
+<li>W trakcie pracy Wykonawcy przygotowujesz następne zadanie tylko w
+<code>tmp/tasks/&lt;następne ID&gt;/</code> i backlogu; zapis do śledzonych plików produktu
+(<code>requirements/</code>, <code>architecture/</code>) dopiero po zamknięciu bieżącego, bo
+zmienia jego diff i unieważnia zapamiętane wyniki testów.</li>
+<li>Gdy wymaganie ma <code>test_design</code>, Wykonawca pisze testy wszystkich przypadków
+kryteriów razem z kodem, według punktów testowalności projektu zmiany.
+Treść przypadku zmienia tylko decyzja o wymaganiu (pytanie kierujesz do
+decydującego, <code>requirement-elicitation</code>). Wykonawca przechodzi <code>task gates --final</code> i zgłasza kandydata.</li>
+<li>Handoff bez kandydata, pytania ani blokady: wysyłasz temu samemu
+Wykonawcy polecenie kontynuacji; nie przejmujesz pracy.</li>
+<li>Wstrzymanie: najpierw <code>task suspend --cause …</code>, potem SendMessage z
+poleceniem zakończenia tury i <code>process command stop</code> dla jego komend (hook
+<code>SubagentStop</code> wypuszcza Wykonawcę dopiero przy <code>suspended</code>); anulowanie tak
+samo z <code>task cancel</code>.</li>
+<li>Zmiana kontraktu w trakcie pracy: <code>task update-contract</code> bez wstrzymania;
+Wykonawca czyta nowy kontrakt (<code>task resume-context</code>), poprawia plan i przy
+<code>plan_review_required</code> pyta o niego ponownie.</li>
+</ol>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/task-delegation/SKILL.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

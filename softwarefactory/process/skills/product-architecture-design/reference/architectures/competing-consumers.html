@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: reference/architectures/competing-consumers</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../../acceptance-review.html">acceptance-review</a></li><li><a href="../../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../../change-design.html">change-design</a></li><li><a href="../../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../../lead-fork.html">lead-fork</a></li><li><a href="../../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../../product-publication.html">product-publication</a></li><li><a href="../../../product-showcase.html">product-showcase</a></li><li><a href="../../../product-start.html">product-start</a></li><li><a href="../../../product-takeover.html">product-takeover</a></li><li><a href="../../../prototype-design.html">prototype-design</a></li><li><a href="../../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../../python-project-environment.html">python-project-environment</a></li><li><a href="../../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../../requirement-specification.html">requirement-specification</a></li><li><a href="../../../task-acceptance.html">task-acceptance</a></li><li><a href="../../../task-authoring.html">task-authoring</a></li><li><a href="../../../task-delegation.html">task-delegation</a></li><li><a href="../../../task-execution.html">task-execution</a></li><li><a href="../../../task-plan-review.html">task-plan-review</a></li><li><a href="../../../task-planning.html">task-planning</a></li><li><a href="../../../task-process-audit.html">task-process-audit</a></li><li><a href="../../../user-communication.html">user-communication</a></li><li><a href="../../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="competing-consumers-konkurujący-konsumenci">Competing consumers (konkurujący konsumenci)</h1>
+<p><strong>Poziom:</strong> system i komunikacja (wzorzec przekazywania komunikatów).</p>
+<p><strong>Czym jest z zewnątrz:</strong> nadawca wkłada zadania jako komunikaty do kolejki
+(message queue), a pula jednakowych konsumentów (consumers) pobiera je z tej
+samej kolejki. <strong>Każdy komunikat jest przeznaczony dla jednego konsumenta,
+nie dla wszystkich</strong>; konsumenci konkurują o kolejne komunikaty. Przy
+dostarczeniu „co najmniej raz” ten sam komunikat może trafić ponownie (po
+awarii konsumenta), dlatego przetwarzanie powinno być idempotentne. Cel: rozłożyć obciążenie, skalować
+liczbę konsumentów i przetrwać awarię jednego z nich.</p>
+<p><strong>Warunki konieczne:</strong></p>
+<ul>
+<li>Jedna kolejka, wielu jednakowych konsumentów; komunikat trafia do jednego z
+nich, nie do wszystkich.</li>
+<li>Nadawca nie wybiera konsumenta; wybiera kolejka (kto pierwszy pobierze).</li>
+<li>Zadania są niezależne — da się je przetwarzać równolegle i w dowolnej
+kolejności.</li>
+</ul>
+<p><strong>Co jest dowolne:</strong> liczba konsumentów i jej automatyczne skalowanie;
+gwarancja dostarczenia (zwykle co najmniej raz, więc przetwarzanie powinno
+być idempotentne); obsługa komunikatów, które ciągle zawodzą (przykład:
+kolejka komunikatów martwych, dead-letter queue); grupowanie komunikatów w
+sesje, gdy część z nich musi trafić do tego samego konsumenta.</p>
+<p><strong>Podobne podejścia i co je odróżnia:</strong></p>
+<ul>
+<li><a href="publish-subscribe.html">Publish–subscribe</a>: <strong>każdy</strong> subskrybent dostaje
+<strong>każdy</strong> komunikat; tu każdy komunikat dostaje <strong>jeden</strong> konsument. Zasada:
+pub/sub rozgłasza informację do różnych odbiorców, konkurujący konsumenci
+dzielą pracę między kopie tego samego odbiorcy. Przykład: zdarzenie
+„zamówienie złożone” trafia do magazynu i do powiadomień (pub/sub); sto
+zleceń „wygeneruj fakturę” dzieli się między pięć instancji generatora
+(konkurujący konsumenci).</li>
+<li><a href="event-streaming.html">Event streaming</a>: zdarzenia zostają w trwałym
+dzienniku po odczycie; z kolejki komunikat znika po przetworzeniu.</li>
+<li>Jeśli zadania muszą biec po kolei albo nadawca czeka na wynik każdego —
+wzorzec nie pasuje; wynik do nadawcy wraca osobnym kanałem
+(<a href="request-reply.html">request–reply</a>).</li>
+</ul>
+<p><strong>Typowe realizacje:</strong> kolejka komunikatów u brokera albo usługa kolejek w
+chmurze z pulą procesów roboczych (kategorie w mapie technologii, kolejne
+partie).</p>
+<p><strong>Źródła:</strong> Microsoft Azure Architecture Center, <em>Competing Consumers
+pattern</em>,
+<a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers">https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers</a>
+— wielu konsumentów jednej kolejki, „one consumer receives each message”,
+różnica wobec publisher-subscriber („all consumers receive every message”),
+dostarczenie co najmniej raz i idempotencja, brak gwarancji kolejności,
+komunikaty zatrute i dead-letter queue, wynik przez kolejkę odpowiedzi,
+kiedy wzorzec nie pasuje.</p>
+<p><strong>Punkty niezweryfikowane:</strong> brak (źródło odczytane online 2026-10-27).</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/reference/architectures/competing-consumers.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Najszybszy test dający ten sam dowód</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="process-testing.html">Testowanie procesu</a></li><li><a href="prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li class="current"><a href="test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../skills/acceptance-review.html">acceptance-review</a></li><li><a href="../skills/architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../skills/change-design.html">change-design</a></li><li><a href="../skills/designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../skills/knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../skills/lead-fork.html">lead-fork</a></li><li><a href="../skills/leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../skills/product-architecture-design.html">product-architecture-design</a></li><li><a href="../skills/product-publication.html">product-publication</a></li><li><a href="../skills/product-showcase.html">product-showcase</a></li><li><a href="../skills/product-start.html">product-start</a></li><li><a href="../skills/product-takeover.html">product-takeover</a></li><li><a href="../skills/prototype-design.html">prototype-design</a></li><li><a href="../skills/prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../skills/python-project-environment.html">python-project-environment</a></li><li><a href="../skills/requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../skills/requirement-specification.html">requirement-specification</a></li><li><a href="../skills/task-acceptance.html">task-acceptance</a></li><li><a href="../skills/task-authoring.html">task-authoring</a></li><li><a href="../skills/task-delegation.html">task-delegation</a></li><li><a href="../skills/task-execution.html">task-execution</a></li><li><a href="../skills/task-plan-review.html">task-plan-review</a></li><li><a href="../skills/task-planning.html">task-planning</a></li><li><a href="../skills/task-process-audit.html">task-process-audit</a></li><li><a href="../skills/user-communication.html">user-communication</a></li><li><a href="../skills/visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><!-- knowledge-read: whole-document -->
+<h1 id="najszybszy-test-dający-ten-sam-dowód">Najszybszy test dający ten sam dowód</h1>
+<p>Zasada Tomasza (Q919, 2026-11-15) dla każdej roli, która projektuje,
+pisze, planuje albo uruchamia testy produktu: Wykonawca, Lider
+produktu i jego Reprezentant. Skrót jest w zasadach roli Wykonawcy (bootstrap
+Wykonawcy) i w zasadach Lidera (bootstrap Lidera, Q921); zmieniasz obie kopie
+razem. Lider stosuje zasadę też przez skille <code>requirement-specification</code>, <code>task-authoring</code> i <code>task-acceptance</code>, a Wykonawca także przez <code>task-planning</code>. Tu
+są uzasadnienie, przykłady i granice.</p>
+<h2 id="zasada">Zasada</h2>
+<p>Szybkość testu jest częścią jego jakości: test, który trwa długo, z czasem
+przestaje być uruchamiany, a produkt przestaje być chroniony. Projektując,
+pisząc albo planując test, pytasz: czy sprawdza to, co ma być sprawdzone, i
+czy jest najszybszym sposobem, który daje ten sam dowód. Z dwóch sposobów
+dających ten sam dowód wybierasz szybszy. Test planujesz z wiedzą o
+architekturze produktu (strategia testów w sekcji 12 jego ramy), nie z
+ogólnego założenia, że testuje się w przeglądarce.</p>
+<ol>
+<li><strong>Przeglądarka tylko dla wyglądu i całości aplikacji.</strong> Typowa podróż
+użytkownika (E2E), gest, wejście i wygląd biegną w przeglądarce. Skutek,
+który da się sprawdzić bez niej (obliczenie, reguła, formatowanie, stan,
+zapis danych), sprawdzasz testem jednostkowym albo kontraktu, także gdy
+użytkownik widzi jego wynik w UI; to, że wynik pojawia się na ekranie,
+sprawdza e2e przepływu.</li>
+<li><strong>Przeglądarki tylko przy zależności od silnika</strong> (Q917). Przypadek
+wymienia silniki (np. Chromium i WebKit) tylko wtedy, gdy skutek od nich
+zależy: rysowanie, wejście, ruch. Iteracja biegnie w jednej przeglądarce i
+jednym profilu ekranu; pełna macierz raz, w przebiegu końcowym.</li>
+<li><strong>Czas na wirtualnym zegarze.</strong> Animacje, opóźnienia i limity czasu
+testujesz na zegarze sterowanym przez test, bez asercji na rzeczywisty
+czas: na komputerze biegną też sesje spoza procesu, więc rzeczywisty czas
+pod obciążeniem nie jest powtarzalny.</li>
+<li><strong>Kod szybko testowalny</strong> (zasada architektury). Logika domeny i stanu
+poza widokiem, wejścia przez parametry, czas i losowość wstrzykiwane, bez
+globalnego stanu; dzięki temu najwięcej zachowań sprawdza najszybszy test.</li>
+<li><strong>Przegląd całej treści w teście danych</strong> (Q929). Sprawdzenie każdego
+elementu treści (każdy poziom, kraina, pytanie, tłumaczenie) biegnie testem
+jednostkowym na danych treści. E2E sprawdza jedną próbkę i to, że ekran
+pokazuje stan z logiki; nie przechodzi przez wszystkie elementy.</li>
+<li><strong>Pomiar czasu poza zwykłym testem</strong> (Q929). Zwykły test nie ma progu czasu
+ściany. Wymaganie o czasie (wydajność, „pakiet testów poniżej 60 s”) ma
+osobny wpis katalogu <code>cost: &quot;slow&quot;</code>, który mierzy czas procesora albo czas z
+raportu runnera; biegnie w pełnej regresji, nie w każdej iteracji.</li>
+</ol>
+<h2 id="czas-i-częstotliwość-testów-q973q976">Czas i częstotliwość testów (Q973–Q976)</h2>
+<p>Plan testów opiera się o szacowany czas. Każdy przypadek projektu testów
+(<code>test_design</code> wymagania) ma dwa pola:</p>
+<ul>
+<li><code>estimated_seconds</code> — szacowany czas jednego uruchomienia przypadku we
+wszystkich jego profilach (przeglądarka × ekran), z pomiaru podobnego testu
+produktu albo z oszacowania;</li>
+<li><code>frequency</code> — kiedy przypadek biegnie:<ul>
+<li><code>change</code>: gdy zmiana go dotyka (reguły zmian katalogu) i w pełnej regresji;</li>
+<li><code>regression</code>: tylko w pełnej regresji (wpis katalogu <code>cost: &quot;slow&quot;</code>);</li>
+<li><code>once</code>: raz, bez testu powtarzanego (z <code>review: manual</code>), np. odsłuch albo
+obejrzenie treści przez Użytkownika.</li>
+</ul>
+</li>
+</ul>
+<p><code>requirements design-check</code> i <code>task start</code> odmawiają dla wymagań zadania,
+gdy przypadek nie ma tych pól. Stare przypadki bez nich uzupełniasz przy
+zadaniu, które wskazuje ich wymaganie.</p>
+<ol>
+<li><strong>Zgoda Użytkownika na test długi.</strong> Przypadek o szacowanym czasie powyżej
+60 s albo wymaganie, którego przypadki (bez <code>once</code>) trwają łącznie ponad
+300 s, pokazujesz Użytkownikowi: co test sprawdza, ile trwa, jak często
+biegnie i czy szybszy test da ten sam dowód. Jego słowa z datą zapisujesz w
+polu przypadku <code>long_test_agreement</code> albo w polu wymagania
+<code>test_time_agreement</code>. Bez zgody <code>design-check</code> zgłasza lukę. Zgoda dotyczy
+czasu testów, nie treści wymagania, więc nie unieważnia kontraktu.</li>
+<li><strong>Treść akceptowana raz.</strong> Nowy utwór, dźwięk, grafikę albo inną treść, którą
+ocenia się zmysłem, Użytkownik odsłuchuje albo ogląda raz i zatwierdza. Ta
+ocena to przypadek <code>once</code>. Testy powtarzane sprawdzają potem tylko jej
+użycie: że muzyka tła startuje na właściwym ekranie, a efekt gra przy
+właściwym zdarzeniu. Nie nagrywasz dźwięku do pliku ani nie mierzysz
+głośności i brzmienia w testach. Miarę podobieństwa nowego albo
+zmienianego dźwięku do pozostałych uruchamia Lider raz, przy projekcie dźwięku, a jej raport
+dołącza do prośby o odsłuch; to narzędzie projektu, nie test powtarzany.</li>
+<li><strong>Wygląd elementu sprawdzany raz.</strong> Wygląd elementu porównujesz z
+prototypem raz, na profilach wymaganych do porównania. Nie sprawdzasz tego
+samego elementu na kilku poziomach testów ani dla wielu wartości (np.
+etykiety przy kolejnych numerach poziomu). Mieszczenie się tekstu sprawdzasz
+na najwęższym ekranie.</li>
+<li><strong>Czas grup testów.</strong> <code>requirements run</code> podaje czas osobno uruchomionego
+testu, razem z powtórką po porażce, i czas wspólnego wywołania runnera
+(<code>duration_seconds</code>) oraz sumę na grupę (<code>timings</code>); wspólne wywołanie
+testów z różnych grup jest osobną pozycją. Grupą jest pole
+<code>group</code> wpisu katalogu, np. „reguły gry” albo „gesty”, a bez niego poziom
+testu. Pełną tabelę czasów daje przebieg z <code>--fresh</code>, bo wynik z pamięci nie
+ma czasu. Tabelę pokazujesz Użytkownikowi przy zgodzie na test długi i
+przy przeglądzie testów produktu.</li>
+<li><strong>Test własności nie wydłuża iteracji (Q1027, Q1044).</strong> Niezmiennik domeny
+sprawdza jeden przypadek <code>property</code> w bibliotece testów własności
+technologii (fast-check, Hypothesis) z dwoma wpisami katalogu: szybkim
+(<code>cost: fast</code>, mało przykładów, sekundy) w iteracji i pełnym (<code>cost: slow</code>,
+dużo przykładów): w iteracji nie biegnie, w przebiegu końcowym biegnie, gdy
+wybiera go reguła zmian, a w pełnej regresji zawsze. Czas przypadku to czas pełnego
+wpisu; próg testu długiego obowiązuje bez zmian.</li>
+</ol>
+<p>Przykład: gra z muzyką.</p>
+<ul>
+<li>Dobrze: przypadek <code>once</code> „Tomasz odsłuchuje nowy utwór tła poziomu 3 i go
+zatwierdza” (<code>estimated_seconds: 180</code>) i przypadek <code>unit</code> „po wejściu na
+poziom 3 odtwarzacz dostaje utwór poziomu 3” (<code>estimated_seconds: 1</code>,
+<code>frequency: change</code>).</li>
+<li>Źle: test w przeglądarce, który przy każdym zadaniu nagrywa wszystkie
+utwory i mierzy ich głośność (40 minut), choć brzmienia nikt nie zmienił.</li>
+</ul>
+<h2 id="pełna-regresja">Pełna regresja</h2>
+<p><code>process requirements run --cost all</code> uruchamia wszystkie testy wymagań
+produktu: funkcjonalnych i stałych (zgodność z architekturą i z prototypem,
+lint, metryki), także wpisy <code>slow</code>. Lider produktu uruchamia ją na końcu grupy
+zadań, przed odbiorem przyrostu i na żądanie Użytkownika; jej czerwony wynik
+jest pracą przed kolejnym zadaniem. W iteracji zadania biegną tylko testy
+dotknięte zmianą, a <code>task gates --final</code> uruchamia wybór reguł zmian zadania,
+więc pełna regresja jest jedynym przebiegiem, który sprawdza cały produkt.
+Przebieg na całym katalogu zapisuje swój czas w <code>tmp/requirement-full-run.json</code>,
+a hook startu rozmowy przypomina Liderowi produktu o pełnej regresji, gdy
+ostatnia była ponad 7 dni temu albo jej nie było (Q1006).</p>
+<h2 id="kto-co-zmienia-q916">Kto co zmienia (Q916)</h2>
+<ul>
+<li>Treść przypadku testowego (wejście, akcja, oczekiwany skutek) zmienia tylko
+decyzja o wymaganiu (decydujący o produkcie), tak jak treść kryterium;
+przypadki projektuje Lider, a Użytkownik zatwierdza wymaganie, nie testy (Q932, Q960).</li>
+<li>Poziom testu, przeglądarki i częstotliwość uruchamiania ustala Lider
+produktu, o ile oczekiwany skutek jest nadal sprawdzany tam, gdzie da się go
+zaobserwować: logikę z przeglądarki przenosi do testu jednostkowego, gdy
+skutek nie jest wyglądem; usuwa duplikat tej samej asercji na tym samym
+poziomie (i odnotowuje to).</li>
+<li>Usunięcie jedynego testu kryterium wymaga decyzji Użytkownika.</li>
+<li>Niestabilny test (zielony dopiero w powtórce, rejestr <code>requirements flaky</code>)
+naprawiasz albo zmieniasz w najbliższym zadaniu, bo niestabilność może
+znaczyć, że test jest błędny; nie wyłączasz go z bramki.</li>
+<li>Ekonomia testów jest zasadą procesu, nie decyzją o produkcie: Reprezentant
+produktu stosuje ją i nie decyduje wbrew niej.</li>
+</ul>
+<h2 id="przykłady">Przykłady</h2>
+<p>Przykład: gra z punktacją.</p>
+<ul>
+<li>Dobrze: „wynik ruchu to 181 punktów (1 + 80 + 100)” sprawdza test
+jednostkowy funkcji punktacji w milisekundach.</li>
+<li>Źle: ten sam wynik sprawdzany w przeglądarce w czterech kombinacjach
+silnik × ekran, co kosztuje minuty przy każdym przebiegu.</li>
+<li>Granica: „po ruchu licznik punktów na ekranie pokazuje nowy wynik z
+animacją” zostaje w przeglądarce, bo skutkiem jest wygląd i przepływ; jeden
+profil Chromium w iteracji, WebKit w przebiegu końcowym tylko wtedy, gdy
+animacja zależy od silnika.</li>
+</ul>
+<p>Przykład: plan iteracji Wykonawcy.</p>
+<ul>
+<li>Dobrze: „po zmianie funkcji punktacji uruchamiam jej test jednostkowy, a
+pełne e2e raz w przebiegu końcowym”.</li>
+<li>Źle: „po każdej zmianie uruchamiam pełne e2e dla pewności”.</li>
+</ul>
+<footer>Widok tylko do odczytu, wygenerowany z <code>process/docs/test-strategy.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

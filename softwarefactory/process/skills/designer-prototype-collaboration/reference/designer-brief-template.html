@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>designer-prototype-collaboration: reference/designer-brief-template</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="brief-dla-designera--prototyp-i-rewizja">Brief dla Designera — prototyp i rewizja</h1>
+<p><strong>Spis treści</strong></p>
+<ul>
+<li><a href="#1-identyfikacja">1. Identyfikacja</a></li>
+<li><a href="#2-cel-i-przep%C5%82ywy-u%C5%BCytkownika">2. Cel i przepływy użytkownika</a></li>
+<li><a href="#3-zakres-i-granice">3. Zakres i granice</a></li>
+<li><a href="#4-doradztwo-i-pytania--bramka">4. Doradztwo i pytania — bramka</a></li>
+<li><a href="#5-katalog-komponent%C3%B3w">5. Katalog komponentów</a></li>
+<li><a href="#6-ekrany-stany-i-instancje">6. Ekrany, stany i instancje</a></li>
+<li><a href="#7-szablony-stan%C3%B3w">7. Szablony stanów</a></li>
+<li><a href="#8-responsywno%C5%9B%C4%87">8. Responsywność</a></li>
+<li><a href="#9-rewizja-zip">9. Rewizja ZIP</a></li>
+<li><a href="#10-kryteria-odbioru">10. Kryteria odbioru</a></li>
+</ul>
+<p>Wypełnia Lider. Brief opisuje rezultat produktu i kontrakt designu; nie opisuje
+architektury HTML/CSS ani architektury aplikacji.</p>
+<h2 id="1-identyfikacja">1. Identyfikacja</h2>
+<ul>
+<li>Produkt:</li>
+<li>Lokalizacja briefu: <code>tmp/designer-briefs/PRODUCT-DESIGNER-BRIEF-NNN.md</code></li>
+<li>Cel funkcji:</li>
+<li>Tryb: <code>greenfield</code> / <code>revision</code></li>
+<li>Rewizja bazowa (dla <code>revision</code>):</li>
+<li>Docelowa nazwa rewizji:</li>
+</ul>
+<p><code>PRODUCT</code> jest skrótem produktu, a <code>NNN</code> to numer wymiany Lider–Designer,
+nie numer rewizji prototypu. Brief, skopiowane pytania i odpowiedzi, robocze
+recenzje oraz pobrane paczki Designera pozostają wyłącznie pod
+<code>tmp/designer-briefs/</code>, ignorowanym przez Git. Lider zapisuje brief i podaje
+użytkownikowi pełną ścieżkę oraz polecenie odczytu. Designer ma wyłącznie odczyt
+i odpowiada w <strong>swoim czacie</strong>; użytkownik ręcznie kopiuje jego pełną odpowiedź
+do czatu Lidera. Designer nie zapisuje pytań ani innych plików w repozytorium.
+Lider zapisuje później wyłącznie trwałe decyzje, w ich właściwych dokumentach
+produktu. Nie zakładaj automatycznej wysyłki ani bezpośredniego zapisu Designera
+w repo użytkownika. Nie zmieniaj nazw historycznych briefów tylko dla tej
+konwencji.</p>
+<h2 id="2-cel-i-przepływy-użytkownika">2. Cel i przepływy użytkownika</h2>
+<ul>
+<li>Dla kogo jest funkcja:</li>
+<li>Co użytkownik może osiągnąć:</li>
+<li>Główne wejścia, akcje i wyniki:</li>
+<li>Dane, ograniczenia platformy i ryzyka:</li>
+</ul>
+<h2 id="3-zakres-i-granice">3. Zakres i granice</h2>
+<ul>
+<li>Ekrany oraz funkcje objęte zakresem:</li>
+<li>Poza zakresem:</li>
+<li>Chronione ekrany, komponenty, copy lub ID:</li>
+<li>Różnice aplikacja ↔ prototyp do uwzględnienia (dla <code>revision</code>):</li>
+</ul>
+<h2 id="4-doradztwo-i-pytania--bramka">4. Doradztwo i pytania — bramka</h2>
+<p>Designer, przed fizyczną pracą:</p>
+<ol>
+<li>ocenia założenia UX i w swoim czacie przekazuje propozycje zmian wraz z
+uzasadnieniem;</li>
+<li>w swoim czacie zadaje kompletny zestaw pytań oraz wskazuje konflikty;</li>
+<li>albo w swoim czacie jawnie potwierdza <code>Brak pytań</code>.</li>
+</ol>
+<p>Użytkownik ręcznie kopiuje odpowiedź do czatu Lidera. Lider może zapisać jej
+roboczą kopię wyłącznie pod <code>tmp/designer-briefs/</code>; Designer nie zapisuje pytań
+ani odpowiedzi do repozytorium.</p>
+<h3 id="jednoznaczna-komunikacja">Jednoznaczna komunikacja</h3>
+<p>Każda prośba Lidera podaje konkretny rezultat, zakres i powód. Nie przedstawiaj
+decyzji jako alternatywy. Jeżeli decyzja nie jest znana, Lider najpierw ustala
+kryteria wyboru z wymagań, istniejącego kontraktu lub z Użytkownikiem, a potem
+przekazuje Designerowi jedną decyzję.</p>
+<p>Każde pytanie Designera zawiera: sprawdzony fakt lub konflikt, dokładne pytanie
+oraz powód wpływu odpowiedzi na design/zachowanie/kontrakt. Designer nie
+przedstawia listy alternatyw ani propozycji domyślnej; Lider wraca z jedną
+decyzją po ustaleniu kryteriów.</p>
+<p>Przykład: „Root overview ma <code>data-state-id=\&quot;gold-overview.ready\&quot;</code>, a panel ma
+osobny selector stanu. Czy zachowujemy oba? Pytam, bo usunięcie pierwszego
+zmieni publiczną semantykę i sposób deterministycznego otwierania stanów.”</p>
+<p>Designer odpowiada tylko w dwóch trybach:</p>
+<ol>
+<li><strong>Pytania:</strong> nie rozpoczyna projektowania, nie eksportuje i nie przekazuje
+paczki.</li>
+<li><strong>Finalna paczka:</strong> gdy nie ma pytań — od razu albo po odpowiedzi Lidera —
+przygotowuje rewizję, kończy kontrolę i przekazuje jeden finalny ZIP gotowy
+do odbioru.</li>
+</ol>
+<p>Odpowiedź Lidera brzmi jednoznacznie: „tu są odpowiedzi; jeśli wszystko jest
+jasne, przekaż finalną paczkę, a jeśli nie — zadaj nowe pytania”. Nie wysyłaj
+raportów postępu, częściowych wyników, kandydatów ani ZIP-a przed ukończeniem
+kontroli. <strong>Automatyczny przegląd strony jest obowiązkową częścią kontroli, nie
+oddzielną pracą w tle:</strong> gdy trwa albo nie ma wyniku, nie przekazuj paczki.</p>
+<h3 id="rejestr-decyzji-i-zmian-po-bramce">Rejestr decyzji i zmian po bramce</h3>
+<p>Lider prowadzi tę tabelę roboczo pod <code>tmp/designer-briefs/</code>. Tylko Lider
+zapisuje status <code>accepted</code>; Designer odpowiada w swoim czacie, a użytkownik
+kopiuje pytania, propozycje i wyniki własnej kontroli do czatu Lidera. Trwałą
+decyzję Lider zapisuje również w jej właściwym dokumencie produktu; tabela
+robocza nie trafia do Git.</p>
+<table>
+<thead>
+<tr>
+<th>decision_id</th>
+<th>Treść</th>
+<th>Właściciel</th>
+<th>Status: <code>pending</code> / <code>accepted</code> / <code>rejected</code></th>
+<th>Dowód</th>
+</tr>
+</thead>
+<tbody><tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p>Nowa decyzja po akceptacji katalogu wymaga klasyfikacji: <code>tylko wygląd</code>,
+<code>wygląd i geometria</code>, <code>zachowanie</code> albo <code>znaczenie/dostępność</code>. Dwie ostatnie
+kategorie ponownie otwierają właściwy fragment katalogu przed ekranami.</p>
+<h2 id="5-katalog-komponentów">5. Katalog komponentów</h2>
+<p>Przed ekranami produktu zaprojektuj katalog komponentów. Dla każdego wpisu:</p>
+<table>
+<thead>
+<tr>
+<th>component_id / rodzina wizualna</th>
+<th>Semantyka</th>
+<th>Warianty</th>
+<th>Konfiguracja</th>
+<th>Stany</th>
+<th>Różnice responsywne</th>
+</tr>
+</thead>
+<tbody><tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p>Katalog pokazuje wszystkie istotne warianty. Użytkownik akceptuje katalog przed
+projektowaniem ekranów produktu.</p>
+<p>Wspólny wygląd nie oznacza wspólnego zachowania. Gdy jedna rodzina wizualna
+występuje w różnych podróżach użytkownika, opisz je oddzielnie:</p>
+<table>
+<thead>
+<tr>
+<th>Rodzina wizualna</th>
+<th>Kontekst użycia</th>
+<th>action</th>
+<th>expected_effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<h2 id="6-ekrany-stany-i-instancje">6. Ekrany, stany i instancje</h2>
+<table>
+<thead>
+<tr>
+<th>screen_id</th>
+<th>state_id</th>
+<th>Cel stanu</th>
+<th>Widoczne komponenty/instancje</th>
+<th>Fixture/warunek</th>
+</tr>
+</thead>
+<tbody><tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p>Każda instancja komponentu katalogowego na ekranie ma <code>element_id</code>.</p>
+<p>| element_id | component_id + wariant | Konfiguracja | action | expected_effect | Rola i nazwa dostępna | Trwały przełącznik? |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | | |</p>
+<p><code>expected_effect</code> opisuje efekt widoczny dla użytkownika: stan docelowy,
+dialog, zaznaczenie, loading/error albo akcję zewnętrzną z warunkiem powrotu.
+Jednorazowa akcja jest przyciskiem; stan <code>pressed</code> jest zarezerwowany dla
+rzeczywistego, trwałego przełącznika. Dla wariantów interaktywnych opisz też
+warunki <code>disabled</code> i <code>busy</code>, gdy je obsługują.</p>
+<h2 id="7-szablony-stanów">7. Szablony stanów</h2>
+<h3 id="błędy">Błędy</h3>
+<p>| Szablon | title | body | severity | actions | retryPolicy | Powrót |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | | |</p>
+<h3 id="widoczność-warunkowa">Widoczność warunkowa</h3>
+<table>
+<thead>
+<tr>
+<th>screen_id / state_id</th>
+<th>Element</th>
+<th>visible / hidden / disabled / zastąpione / przeniesione</th>
+<th>Uzasadnienie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<h2 id="8-responsywność">8. Responsywność</h2>
+<p>Wymagane profile początkowe: <code>mac-wide</code> 1440×900, <code>iphone-standard</code> 393×852,
+<code>android-standard</code> 412×915, <code>mobile-compact</code> 360×800 i <code>mobile-large</code> 440×956.
+Projekt obejmuje macOS oraz telefony w pionie; telefon poziomo tylko, gdy
+produkt świadomie go wspiera.</p>
+<p>W <code>mode=user_preview</code> dodaj pasek narzędzi podglądu dokładnie według sekcji
+„Pasek narzędzi podglądu” standardu paczki. Nie jest on częścią UI produktu.</p>
+<p>Dla każdego targetu określ rozmiar logiczny powierzchni roboczej
+(<code>targets[].width</code> i <code>height</code> w manifeście) oraz renderuj w DOM dokładnie jeden
+stabilny, nieinteraktywny <code>data-element-id=&quot;element.product-work-surface&quot;</code>.
+Jest to anchor visual capture, a nie
+komponent UI: nie ma akcji, nie obejmuje paska narzędzi podglądu ani chrome
+hosta. W czasie porównania aplikacja zostanie uruchomiona tak, aby jej
+odpowiadający anchor miał ten sam rozmiar; wielkość całego okna może być inna.</p>
+<table>
+<thead>
+<tr>
+<th>screen_id / component_id</th>
+<th>Profil lub zakres</th>
+<th>Kolumny/szerokość</th>
+<th>Kolejność/pozycja</th>
+<th>Widoczność/wariant</th>
+<th>Scroll/minimum</th>
+</tr>
+</thead>
+<tbody><tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p>Designer może zaproponować inny breakpoint lub profil wyłącznie z uzasadnieniem
+i do akceptacji użytkownika.</p>
+<table>
+<thead>
+<tr>
+<th>Pokrycie odbioru</th>
+<th>Minimalny zakres</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kontrola mechaniczna</td>
+<td>Każdy deklarowany stan otwiera się deterministycznie.</td>
+</tr>
+<tr>
+<td>Przegląd ręczny</td>
+<td>Każdy ekran bazowy na pięciu profilach.</td>
+</tr>
+<tr>
+<td>Różnica układu</td>
+<td>Każdy stan zmieniający układ na każdym profilu, na którym ta różnica występuje.</td>
+</tr>
+</tbody></table>
+<p>Nie zamawiaj zrzutów dla każdego automatycznego otwarcia. Jeżeli potrzebujesz
+zrzutów z prototypu, wpisz poniżej ich <strong>mały, konkretny zakres</strong> oraz obowiązek
+ręcznego przeglądu tych samych obrazów przez Designera. Bez obu tych elementów
+Designer raportuje mechaniczny wynik bez tworzenia archiwum PNG. Późniejsze
+porównanie aplikacja ↔ prototyp tworzy Lider lub Wykonawca po finalnym diffie;
+nie zlecaj Designerowi przygotowania materiału na zapas.</p>
+<table>
+<thead>
+<tr>
+<th>Zrzuty do ręcznej kontroli Designera (opcjonalne)</th>
+<th>Stan/profil/element i cecha do obejrzenia; puste, gdy brak takiej kontroli.</th>
+</tr>
+</thead>
+<tbody><tr>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<h2 id="9-rewizja-zip">9. Rewizja ZIP</h2>
+<p>Układ ZIP-a, manifest v3 (<code>prototype-manifest.json</code>), tryby renderu i atrybuty
+DOM opisuje standard paczki: <code>&lt;pełna ścieżka do process/docs/prototype-package-standard.md&gt;</code>.
+Przeczytaj go w całości i stosuj dokładnie; nie dodawaj do manifestu
+pól, których standard nie wymienia.</p>
+<p>Changelog zawiera rewizję bazową, rewizję docelową, dodane, zmienione i
+usunięte ID oraz potwierdzenie zachowania niezmienionych ID.</p>
+<p>Przed przekazaniem finalnej paczki kandydat ma ukończoną kontrolę: struktura archiwum i
+checksumy, parsowanie manifestu, lokalne zasoby, deterministyczne otwarcie
+wszystkich stanów, kompletność kontraktów interakcji oraz zakończony automatyczny
+przegląd strony. Krótki <strong>Raport kontroli</strong>
+zapisuje w <code>README.md</code>; nie dołącza osobnego pliku poza kanonicznym układem.
+Nie wysyła raportu pośredniego, kandydata ani ZIP-a przed ukończeniem kontroli.
+Wersja rewizji jest własnym stabilnym identyfikatorem, nie numerem nadanym
+pobranemu plikowi przez system.</p>
+<p>Nie używaj <code>renderer_id</code> jako pola nowego kontraktu. Designer nie tworzy
+automatycznego walidatora ZIP. Gdy brief wymaga pełnej zmiany struktury,
+Designer dostarcza nową rewizję; Lider nie konwertuje starej paczki za niego.</p>
+<h2 id="10-kryteria-odbioru">10. Kryteria odbioru</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Wszystkie pytania zostały rozstrzygnięte albo Designer jawnie potwierdził
+brak pytań.</li>
+<li><input disabled="" type="checkbox"> Katalog komponentów został zaakceptowany przed ekranami produktu.</li>
+<li><input disabled="" type="checkbox"> Ekrany używają komponentów z katalogu.</li>
+<li><input disabled="" type="checkbox"> Każda instancja komponentu ma <code>element_id</code>; każda interaktywna instancja
+ma <code>action</code> i <code>expected_effect</code>.</li>
+<li><input disabled="" type="checkbox"> Responsywność jest opisana deklaratywnie dla objętych ekranów i komponentów.</li>
+<li><input disabled="" type="checkbox"> ZIP oraz changelog są kompletne, a chronione ID zachowane.</li>
+<li><input disabled="" type="checkbox"> <code>prototype-manifest.json</code> jest manifestem v3 zgodnym ze standardem paczki.</li>
+<li><input disabled="" type="checkbox"> Rejestr decyzji ma właściciela, status i dowód dla każdej decyzji wymaganej
+przed przejściem do kolejnego etapu.</li>
+<li><input disabled="" type="checkbox"> Interakcje mają prawidłową rolę i nazwę dostępną; jednorazowe akcje nie są
+opisane jako przełączniki.</li>
+<li><input disabled="" type="checkbox"> Raport własnej kontroli paczki jest zakończony i zielony przed przekazaniem
+ZIP-a do odbioru.</li>
+<li><input disabled="" type="checkbox"> Każdy stan produktu renderuje dokładnie jeden nieinteraktywny
+<code>element.product-work-surface</code> o rozmiarze swojego targetu z manifestu.</li>
+</ul>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/designer-prototype-collaboration/reference/designer-brief-template.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

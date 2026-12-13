@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill: leader-process-change-coordination</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="acceptance-review.html">acceptance-review</a></li><li><a href="architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="change-design.html">change-design</a></li><li><a href="designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="knowledge-authoring.html">knowledge-authoring</a></li><li><a href="lead-fork.html">lead-fork</a></li><li class="current"><a href="leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="product-architecture-design.html">product-architecture-design</a></li><li><a href="product-publication.html">product-publication</a></li><li><a href="product-showcase.html">product-showcase</a></li><li><a href="product-start.html">product-start</a></li><li><a href="product-takeover.html">product-takeover</a></li><li><a href="prototype-design.html">prototype-design</a></li><li><a href="prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="python-project-environment.html">python-project-environment</a></li><li><a href="requirement-elicitation.html">requirement-elicitation</a></li><li><a href="requirement-specification.html">requirement-specification</a></li><li><a href="task-acceptance.html">task-acceptance</a></li><li><a href="task-authoring.html">task-authoring</a></li><li><a href="task-delegation.html">task-delegation</a></li><li><a href="task-execution.html">task-execution</a></li><li><a href="task-plan-review.html">task-plan-review</a></li><li><a href="task-planning.html">task-planning</a></li><li><a href="task-process-audit.html">task-process-audit</a></li><li><a href="user-communication.html">user-communication</a></li><li><a href="visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="zmiana-wspólnego-procesu-zgłoszenie-i-koordynacja">Zmiana wspólnego procesu: zgłoszenie i koordynacja</h1>
+<p>Proces zmienia wyłącznie Lider procesu: skille, agentów, hooki, narzędzia <code>process</code>, generator, onboarding,
+<code>process/docs/</code> i <code>CLAUDE.md</code>. Lider produktu tych plików nie edytuje i nie prowadzi zadań <code>PROC-*</code> (hook to
+odrzuca). Zmianę jednego produktu (jego onboarding, dodatek skilla w <code>process/skills/</code>, konfiguracja) Lider produktu
+robi sam w zadaniu produktu.</p>
+<h2 id="lider-produktu-zgłoszenie">Lider produktu: zgłoszenie</h2>
+<p>Gdy praca ujawnia problem procesu (skill albo narzędzie pozwala na błąd, instrukcje są sprzeczne, narzędzie blokuje
+poprawną pracę):</p>
+<ol>
+<li>W aktualnych źródłach oddziel obserwację i jej warunki, naruszoną normę, hipotezę i dowód.</li>
+<li>Wyślij jedną wiadomość do Lidera procesu (<code>product: proces</code> ze świeżego <code>process leaders list</code>):
+<code>process leaders send --to &lt;session_id&gt; --text &#39;...&#39;</code> (pojedynczy cudzysłów) albo <code>--text-file tmp/&lt;plik&gt;.md</code>.</li>
+<li>Pracuj dalej; gdy problem blokuje zadanie, wstrzymaj je (<code>task suspend --cause external</code>) do odpowiedzi.</li>
+</ol>
+<p>Bez aktywnego Lidera procesu mówisz o zgłoszeniu Użytkownikowi; procesu nie zmieniasz sam.</p>
+<blockquote>
+<p><strong>Zgłoszenie problemu procesu.</strong> Produkt: [nazwa]. Obserwacja: [co, gdzie, w jakich warunkach]. Dowód:
+[plik:linia, receipt, zdarzenie]. Naruszona norma: [P-… albo reguła skilla]. Propozycja: [zmiana i zakres].
+Wpływ na moje zadanie: [blokuje / nie blokuje].</p>
+</blockquote>
+<h2 id="lider-procesu-koordynacja">Lider procesu: koordynacja</h2>
+<ol>
+<li><strong>Kwalifikacja.</strong> Sprawdź w źródłach obserwację, dowód, właściciela mechanizmu i konsumentów. Niepotwierdzone
+zgłoszenie wraca z pytaniem, potrzeba jednego produktu wraca do jego Lidera. Pojedynczy incydent poprawia produkt;
+proces zmieniasz według „Kiedy zmieniamy proces” w <code>process/docs/principles.md</code>.</li>
+<li><strong>Brief.</strong> Akceptuje go (<code>task start --brief-acceptance</code>) w trybie <code>user</code>
+(<code>process/process-decisions.json</code>) Tomasz, w trybie autonomicznym Reprezentant procesu według procedury z zasad,
+z wpisem w dzienniku; nigdy Reprezentant produktu.</li>
+<li><strong>Konsultacja wpływu.</strong> Przed edycją jedna wiadomość do Liderów produktów, których zmiana może dotyczyć, z prośbą o
+sprawdzenie w plikach, nie z pamięci. Implementacji im nie zlecasz.</li>
+<li><strong>Zmiana i wynik.</strong> Zadanie <code>PROC-&lt;cel&gt;</code> w backlogu repozytorium procesu do zamknięcia, potem pozycja w pliku
+wydania. Osobną wiadomość od razu dostaje tylko zgłaszający z „blokuje” albo z zadaniem wstrzymanym
+<code>--cause external</code>.</li>
+</ol>
+<p>Przy wielu Liderach zasada jest ta sama: jedno zadanie, jedna konsultacja, jedna paczka; bez głosowań i równoległych
+gałęzi.</p>
+<h2 id="wydanie-paczką">Wydanie paczką</h2>
+<p>Zmiana we wspólnym <code>.claude/</code> działa we wszystkich produktach od commitu; paczka zbiera tylko to, co Liderzy
+produktów mają zrobić u siebie.</p>
+<ol>
+<li><strong>Plik wydania</strong> <code>tmp/process-release/next.md</code> repozytorium procesu: zadanie <code>PROC-…</code>, zakres, commit, data i
+„U siebie” dla każdego produktu (albo „nic”).</li>
+<li><strong>Wysyłka</strong> po grupie zadań planu albo gdy najstarsza pozycja czeka 7 dni; numer <code>R-&lt;RRRR-MM-DD&gt;</code>, plik
+przenosisz do <code>tmp/process-release/R-&lt;RRRR-MM-DD&gt;.md</code>.</li>
+<li><strong>Próba.</strong> Najpierw Lider produktu, którego paczka dotyczy najbardziej (aktywny w <code>leaders list</code>); pozostali po
+jego następnym zamkniętym zadaniu, najpóźniej po 3 dniach. Zgłoszenie problemu po wydaniu dotyczące pozycji
+paczki (z dowolnego produktu) to regresja: dopisujesz ją przy pozycji i poprawiasz albo wycofujesz pozycję przed
+wysyłką pozostałym, albo wysyłasz bez niej z jednym zdaniem, że wróci.</li>
+<li><strong>Jedna wiadomość na produkt.</strong> Nieaktywny Lider dostaje paczkę, gdy wróci; zostaje w pliku wydania.</li>
+<li><strong>Pomiar.</strong> <code>process --project . leaders stats --since &lt;data&gt;</code> — wiadomości na tydzień, do kwartalnej oceny.</li>
+</ol>
+<h2 id="kanał-między-liderami">Kanał między Liderami</h2>
+<p>Wiadomość wysyłasz przez <code>process leaders send</code>; adresat dostaje ją przy swojej następnej turze albo przed końcem
+bieżącej. Bezczynna sesja nie ma tury, więc po wysłaniu (także odpowiedzi) robisz krok z pola <code>wake</code> wyniku:
+<code>SendMessage</code> do sesji <code>local_…</code> z tego pola, bez niego do sesji o tytule produktu odbiorcy; gdy jej nie ma albo
+jest ich kilka, mówisz Użytkownikowi, którą wybudzić. Na wiadomość innego Lidera odpowiadasz bez czekania na zgodę
+Użytkownika: najpierw aktualne źródła, potem co potwierdzone, jaka poprawka, co otwarte.</p>
+<h2 id="wzory-wiadomości-lidera-procesu">Wzory wiadomości Lidera procesu</h2>
+<blockquote>
+<p><strong>Konsultacja.</strong> Propozycja zmiany procesu. Zakres: [mechanizm i pliki]. Powód: [potwierdzony problem,
+zgłaszający]. Sprawdź wpływ na swój produkt w aktualnych plikach i odeślij pytania, warunki zgodności albo
+„brak wpływu”.</p>
+</blockquote>
+<blockquote>
+<p><strong>Wynik</strong> (tylko blokujący zgłaszający). Zmiana procesu jest gotowa: [zakres], commit [hash]. U siebie: [co zrobić
+albo „nic”].</p>
+</blockquote>
+<blockquote>
+<p><strong>Paczka wydania</strong> R-[RRRR-MM-DD]. Zmiany: 1. [zakres] (commit [hash]); 2. … U siebie: [czynności albo „nic”].
+Problem po wydaniu zgłoś jak zwykle (Zgłoszenie problemu procesu).</p>
+</blockquote>
+<p>Konsultacja nie jest ukrytym poleceniem implementacji. Nie piszesz, że Liderzy zaakceptowali zmianę, gdy przekazali
+tylko wpływ albo nie odpowiedzieli.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/leader-process-change-coordination/SKILL.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

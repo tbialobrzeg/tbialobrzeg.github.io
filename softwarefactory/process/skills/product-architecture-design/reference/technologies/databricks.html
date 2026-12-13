@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: reference/technologies/databricks</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../../acceptance-review.html">acceptance-review</a></li><li><a href="../../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../../change-design.html">change-design</a></li><li><a href="../../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../../lead-fork.html">lead-fork</a></li><li><a href="../../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../../product-publication.html">product-publication</a></li><li><a href="../../../product-showcase.html">product-showcase</a></li><li><a href="../../../product-start.html">product-start</a></li><li><a href="../../../product-takeover.html">product-takeover</a></li><li><a href="../../../prototype-design.html">prototype-design</a></li><li><a href="../../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../../python-project-environment.html">python-project-environment</a></li><li><a href="../../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../../requirement-specification.html">requirement-specification</a></li><li><a href="../../../task-acceptance.html">task-acceptance</a></li><li><a href="../../../task-authoring.html">task-authoring</a></li><li><a href="../../../task-delegation.html">task-delegation</a></li><li><a href="../../../task-execution.html">task-execution</a></li><li><a href="../../../task-plan-review.html">task-plan-review</a></li><li><a href="../../../task-planning.html">task-planning</a></li><li><a href="../../../task-process-audit.html">task-process-audit</a></li><li><a href="../../../user-communication.html">user-communication</a></li><li><a href="../../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="databricks-databricks-data-intelligence-platform">Databricks (Databricks Data Intelligence Platform)</h1>
+<p><strong>Rodzaj:</strong> platforma SaaS do danych, analityki i AI.</p>
+<p><strong>Kategoria:</strong> <a href="data-platform.html">data platform</a>.</p>
+<p><strong>Kontrakt na zewnątrz:</strong> przestrzeń robocza (workspace) w przeglądarce i
+API, w których pracuje się przez:</p>
+<ul>
+<li>notatniki (notebooks) i zadania w Pythonie, SQL albo Scali wykonywane na
+Sparku;</li>
+<li><strong>Databricks SQL</strong> — edytor zapytań i SQL warehouses, skalowalna moc
+obliczeniowa do analiz i raportów;</li>
+<li>potoki <strong>Lakeflow</strong> do ładowania i przekształcania danych;</li>
+<li>narzędzia ML i AI (Databricks Runtime for Machine Learning, MLflow, funkcje
+AI wywołujące modele językowe z SQL).</li>
+</ul>
+<p>Dane i zabezpieczenia zostają w koncie chmurowym klienta, a Databricks
+wdraża i obsługuje infrastrukturę obliczeniową.</p>
+<p><strong>Do czego służy:</strong> zbudowanie lakehouse i praca na nim: potoki ETL i ELT,
+hurtownia danych i BI na SQL, uczenie maszynowe i aplikacje AI — na jednej
+kopii danych.</p>
+<p><strong>Jak to rozwiązuje:</strong> składa otwarte projekty w jedną platformę z jednym
+zarządzaniem:</p>
+<ul>
+<li><strong>Delta Lake</strong> — otwartoźródłowa warstwa przechowywania na istniejącym
+magazynie obiektów; daje transakcje ACID (czytelnik nie widzi
+niespójnych danych), wymuszanie schematu przy ładowaniu i wersjonowanie
+danych z cofaniem do wcześniejszej wersji (time travel); to warstwa
+metadanych opisana we wpisie <a href="../architectures/lakehouse.html">lakehouse</a>;</li>
+<li><strong>Apache Spark</strong> — silnik przetwarzania (<a href="spark.html">Spark</a>);</li>
+<li><strong>Unity Catalog</strong> — wspólne zarządzanie danymi i zasobami AI: uprawnienia
+(łącznie z filtrami wierszy i kolumn), pochodzenie danych od źródła do
+modelu i raportu, dziennik audytu; obiekty w przestrzeni nazw
+<code>catalog.schema.object</code>; dostępny też jako otwartoźródłowa implementacja;</li>
+<li><strong>MLflow</strong> — cykl życia modeli ML.</li>
+</ul>
+<p><strong>Forma realizacji:</strong> usługa zarządzana (SaaS) działająca w koncie klienta u
+dostawcy chmury; dokumentacja ma wersje dla AWS, Azure i GCP.</p>
+<p><strong>Źródła:</strong> Databricks, <em>What is Databricks?</em>,
+<a href="https://docs.databricks.com/aws/en/introduction/">https://docs.databricks.com/aws/en/introduction/</a> — „unified, open analytics
+platform”, lakehouse, Delta Lake, MLflow, Spark, Unity Catalog, integracja z
+magazynem i bezpieczeństwem w koncie klienta, zarządzanie infrastrukturą,
+ETL z Lakeflow, Databricks SQL i SQL warehouses, ML i funkcje AI; Delta Lake,
+<em>Introduction</em>, <a href="https://docs.delta.io/latest/delta-intro.html">https://docs.delta.io/latest/delta-intro.html</a> — „an open
+source project that enables building a Lakehouse architecture on top of data
+lakes”, transakcje ACID, wymuszanie schematu, wersjonowanie danych, działanie
+na S3, ADLS, GCS i HDFS, łączniki do innych silników; Databricks, <em>Unity
+Catalog</em>, <a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/">https://docs.databricks.com/aws/en/data-governance/unity-catalog/</a>
+— kontrola dostępu, pochodzenie danych, audyt, przestrzeń nazw
+<code>catalog.schema.object</code>, implementacja otwartoźródłowa.</p>
+<p><strong>Punkty niezweryfikowane:</strong> listę chmur (AWS, Azure, GCP) odczytałem z
+nawigacji dokumentacji, nie z treści strony; strona Delta Lake nie opisuje
+dziennika transakcji ani określenia „format tabel”, więc ich nie używam.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/reference/technologies/databricks.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

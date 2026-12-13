@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konwencja nazw plików</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li class="current"><a href="file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="process-testing.html">Testowanie procesu</a></li><li><a href="prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../skills/acceptance-review.html">acceptance-review</a></li><li><a href="../skills/architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../skills/change-design.html">change-design</a></li><li><a href="../skills/designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../skills/knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../skills/lead-fork.html">lead-fork</a></li><li><a href="../skills/leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../skills/product-architecture-design.html">product-architecture-design</a></li><li><a href="../skills/product-publication.html">product-publication</a></li><li><a href="../skills/product-showcase.html">product-showcase</a></li><li><a href="../skills/product-start.html">product-start</a></li><li><a href="../skills/product-takeover.html">product-takeover</a></li><li><a href="../skills/prototype-design.html">prototype-design</a></li><li><a href="../skills/prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../skills/python-project-environment.html">python-project-environment</a></li><li><a href="../skills/requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../skills/requirement-specification.html">requirement-specification</a></li><li><a href="../skills/task-acceptance.html">task-acceptance</a></li><li><a href="../skills/task-authoring.html">task-authoring</a></li><li><a href="../skills/task-delegation.html">task-delegation</a></li><li><a href="../skills/task-execution.html">task-execution</a></li><li><a href="../skills/task-plan-review.html">task-plan-review</a></li><li><a href="../skills/task-planning.html">task-planning</a></li><li><a href="../skills/task-process-audit.html">task-process-audit</a></li><li><a href="../skills/user-communication.html">user-communication</a></li><li><a href="../skills/visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="konwencja-nazw-plików">Konwencja nazw plików</h1>
+<h2 id="zakres">Zakres</h2>
+<p>Reguła dotyczy nowych, autorskich dokumentów źródłowych procesu: modeli,
+specyfikacji, planów i dokumentacji infrastruktury wiedzy. Nie dotyczy kodu,
+nazw wymaganych przez narzędzia, plików wygenerowanych ani danych runtime.</p>
+<p>Robocze dokumenty migracji pod <code>tmp/migration-workbench/</code> nie są źródłami
+bieżącej wiedzy. Stosują tę samą formę nazwy dla czytelności, lecz nie stają się
+trwałymi artefaktami tylko przez umieszczenie ich w tym katalogu.</p>
+<h2 id="reguła">Reguła</h2>
+<p>Nazwa ma postać <code>temat-rodzaj.md</code>, używa wyłącznie małych liter ASCII oraz
+<code>kebab-case</code>.</p>
+<ul>
+<li><code>temat</code> mówi, czego dotyczy dokument;</li>
+<li><code>rodzaj</code> mówi, czym jest, np. <code>model</code>, <code>migration</code>, <code>plan</code>, <code>scope</code> albo <code>context</code>;</li>
+<li>identyfikator kolejności, np. <code>M-003</code>, należy do tytułu i treści dokumentu, nie do nazwy pliku;</li>
+<li>historyczny snapshot ma na końcu datę <code>YYYY-MM-DD</code>.</li>
+</ul>
+<h2 id="katalogi">Katalogi</h2>
+<ul>
+<li><code>process/docs/</code> — ręcznie utrzymywana dokumentacja procesu i systemu wiedzy;</li>
+<li><code>knowledge/</code> — kod generatora wiedzy i lokalnego widoku HTML (planowany MCP też tu) oraz jego własna dokumentacja techniczna; nie zawiera ręcznie utrzymywanej wiedzy procesu;</li>
+<li><code>generated/</code> — wyłącznie wyniki generatorów;</li>
+<li><code>tmp/migration-workbench/</code> — stare materiały i robocze dokumenty migracji, nie źródła bieżącej wiedzy;</li>
+</ul>
+<h2 id="nazwy-wymagane-przez-obecny-generator">Nazwy wymagane przez obecny generator</h2>
+<p>Poniższe nazwy są odczytywane literalnie przez kod i nie podlegają regule
+<code>temat-rodzaj.md</code>:</p>
+<ul>
+<li><code>process/docs/roles/common.md</code>, <code>lead.md</code> i <code>executor.md</code> — wejścia generatora bootstrapów;</li>
+<li><code>process/docs/cli/common.md</code>, <code>product-lead.md</code>, <code>executor.md</code> i
+<code>glossary.md</code> — wejścia generatora referencji komendy <code>process</code>;</li>
+<li><code>README.md</code>, <code>CLAUDE.md</code>, <code>SKILL.md</code>, <code>LEAD_BOOTSTRAP.md</code>,
+<code>EXECUTOR_BOOTSTRAP.md</code> oraz pliki subagentów w <code>.claude/agents/</code> — nazwy wymagane przez
+narzędzia albo wyniki generatorów.</li>
+</ul>
+<p>Nową nazwę wymagającą wyjątku wolno dodać wyłącznie razem ze zmianą kodu, który
+ją odczytuje lub tworzy.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>process/docs/file-naming-convention.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: reference/quality-scenarios</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="scenariusze-jakości">Scenariusze jakości</h1>
+<p><strong>Spis treści</strong></p>
+<ul>
+<li><a href="#zestaw-scenariuszy-produktu">Zestaw scenariuszy produktu</a></li>
+<li><a href="#forma">Forma</a></li>
+<li><a href="#rodzaje">Rodzaje</a></li>
+<li><a href="#od-scenariusza-do-elementu">Od scenariusza do elementu</a></li>
+<li><a href="#przyk%C5%82ady">Przykłady</a></li>
+<li><a href="#czego-nie-robimy">Czego nie robimy</a></li>
+</ul>
+<p>Plik pomocniczy etapu 2 skilla <code>product-architecture-design</code>.</p>
+<h2 id="zestaw-scenariuszy-produktu">Zestaw scenariuszy produktu</h2>
+<p>Sekcja 1 dokumentu architektury ma 3–10 mierzalnych scenariuszy (forma i
+priorytet: „Forma”). Zestaw obejmuje scenariusz zmiany, scenariusz wymiany
+(komponenty, których realizacja może się zmienić, to np. interfejs
+użytkownika, magazyn, usługa zewnętrzna) i dwa scenariusze obowiązkowe —
+reguły każdego z nich są w „Rodzaje”. Identyfikator scenariusza to <code>QA1</code>,
+<code>QA2</code>, … — odróżnia go od decyzji Tomasza (<code>Q…</code>).</p>
+<h2 id="forma">Forma</h2>
+<p>Scenariusz ma cztery obowiązkowe części i dwie opcjonalne:</p>
+<table>
+<thead>
+<tr>
+<th>Część</th>
+<th>Znaczenie</th>
+<th>Obowiązkowa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>kontekst</td>
+<td>w jakich warunkach (np. szczyt ruchu, brak sieci, w trakcie poziomu)</td>
+<td>tak</td>
+</tr>
+<tr>
+<td>bodziec</td>
+<td>co się dzieje</td>
+<td>tak</td>
+</tr>
+<tr>
+<td>reakcja</td>
+<td>co produkt robi</td>
+<td>tak</td>
+</tr>
+<tr>
+<td>metryka</td>
+<td>jak mierzymy reakcję, z progiem</td>
+<td>tak</td>
+</tr>
+<tr>
+<td>źródło bodźca</td>
+<td>kto albo co wywołuje bodziec</td>
+<td>gdy zmienia reakcję (np. użytkownik a webhook dostawcy)</td>
+</tr>
+<tr>
+<td>artefakt</td>
+<td>który komponent przyjmuje bodziec</td>
+<td>wypełniasz w etapie 8, gdy komponenty są znane; łączy scenariusz z testem</td>
+</tr>
+</tbody></table>
+<p>Każdy scenariusz ma <strong>priorytet</strong>: wysoki, średni albo niski. Wysokie (zwykle
+3–5) napędzają koncepcje w etapie 3.</p>
+<p>Źródło formy: sześć części scenariusza (source, stimulus, environment,
+artifact, response, response measure) w raporcie SEI <em>Quality Attribute
+Workshops</em>, CMU/SEI-2003-TR-016, s. 3–4 i 19–21
+(<a href="https://www.sei.cmu.edu/documents/716/2003_005_001_14249.pdf">https://www.sei.cmu.edu/documents/716/2003_005_001_14249.pdf</a>), za Bass,
+Clements, Kazman, „Software Architecture in Practice”. Krótka forma i podział
+na scenariusze działania i zmiany: arc42, sekcja 10.2
+(<a href="https://docs.arc42.org/section-10/">https://docs.arc42.org/section-10/</a>). Priorytet to uproszczone <em>utility tree</em>
+(SAiP, rozdz. 19.4).</p>
+<h2 id="rodzaje">Rodzaje</h2>
+<ul>
+<li><strong>Scenariusz działania:</strong> jak produkt reaguje w trakcie pracy (np. czas
+odpowiedzi, zachowanie przy błędzie, restart).</li>
+<li><strong>Scenariusz zmiany:</strong> jakie rozszerzenie ma być tanie i co wolno przy nim
+zmienić; metryka to zakres zmiany (np. „0 zmian w rdzeniu, 1 nowy
+adapter”) albo pracochłonność.</li>
+</ul>
+<p>Co najmniej jeden scenariusz zmiany jest obowiązkowy: to on uzasadnia porty,
+dane zamiast kodu i reguły miejsca.</p>
+<h3 id="scenariusz-wymiany-komponentu">Scenariusz wymiany komponentu</h3>
+<p>Szczególny scenariusz zmiany, obowiązkowy dla każdego komponentu, którego
+realizacja może się zmienić. Mierzy, czy zależności w systemie są tylko te
+niezbędne: dobra architektura pozwala wymienić komponent przy zmianie
+ograniczonej do niego i jego adaptera.</p>
+<ul>
+<li><strong>Bodziec:</strong> realizacja komponentu zostaje wymieniona na inną technologię
+albo inny rodzaj.</li>
+<li><strong>Reakcja:</strong> zmienia się tylko ten komponent (i jego adapter); kontrakty, z
+których korzysta reszta systemu, zostają bez zmian.</li>
+<li><strong>Metryka:</strong> liczba zmienionych plików i kontraktów <strong>poza</strong> wymienianym
+komponentem (cel: 0).</li>
+<li><strong>Sprawdzenie:</strong> reguła zależności z sekcji 11 zakazuje importów z
+komponentu do reszty poza kontraktem; gdy reguła przechodzi, wymiana nie
+wymaga zmian gdzie indziej.</li>
+</ul>
+<p>Przykład: „wymiana warstwy prezentacji z biblioteki UI na renderer 3D w innej
+technologii — 0 zmian w rdzeniu i w obserwatorach, kontrakt rdzenia bez
+zmian”. Gdy metryka wychodzi powyżej 0, scenariusz pokazuje, której
+zależności brakuje w kontrakcie albo która przecieka.</p>
+<h3 id="scenariusze-obowiązkowe-mierzalność-i-analizowalność">Scenariusze obowiązkowe: mierzalność i analizowalność</h3>
+<p>Produkt pisze i zmienia model, więc każdy produkt ma dwa scenariusze
+utrzymywalności z normy ISO/IEC 25010 (testowalność, analizowalność), zwykle
+z priorytetem wysokim:</p>
+<ul>
+<li><strong>Mierzalność.</strong> Kontekst: model zmienia kod. Bodziec: powstaje kandydat
+zmiany. Reakcja: istotne cechy kodu mierzą deterministyczne narzędzia, jako
+uzupełnienie oceny jakościowej modelu. Metryka: każdy scenariusz jakości i
+każda reguła z sekcji 11 ma pomiar uruchamiany jedną komendą; ten sam kod
+daje ten sam wynik; reguła bez narzędzia tylko z zapisanym powodem.</li>
+<li><strong>Analizowalność.</strong> Kontekst: model zmienia dowolny element. Bodziec: musi
+ustalić, co zmiana dotyka. Reakcja: zależności są jawne w zwykłym kodzie, a
+narzędzie wylicza je z tego kodu na żądanie. Metryka: po jednej komendzie na
+każdą listę zależności (np. importy pliku w obie strony, wytwórcy i odbiorcy
+zdarzeń); 0 naruszeń zasady poniżej; 0 elementów kodu dodanych tylko dla
+narzędzia.</li>
+</ul>
+<p>Oba realizuje zasada w sekcji 2 dokumentu produktu, w tej kolejności:</p>
+<ol>
+<li><strong>Najpierw narzędzia.</strong> Co da się wyliczyć z kodu, wylicza narzędzie na
+żądanie; kod nie dostaje rejestrów, adnotacji ani kopii informacji tylko
+dla narzędzia. Sposób pisania kodu zmieniasz dopiero, gdy narzędzie nie
+wystarcza, z zapisem w rejestrze decyzji.</li>
+<li><strong>Zależności widać bez narzędzi.</strong> Człowiek i model widzą je w zwykłym
+kodzie: statyczny import, bezpośrednie wywołanie, nazwa z typu. Zakazane:
+nazwa składana w trakcie działania, globalny zmienny stan, import z wnętrza
+cudzego pakietu. Narzędzie, które wykryłoby ukrytą zależność, nie
+usprawiedliwia jej ukrycia.</li>
+</ol>
+<p>Przykład: w produkcie ze zdarzeniami domeny odbiorców zdarzenia widać w
+wierszu tablicy obsługi (zdarzenie → metoda bytu) i w
+<code>onEvent(&#39;OrderPlaced&#39;, …)</code>; tablica nie jest elementem „dla narzędzia”, bo
+to ona przekazuje zdarzenia. Naruszenie:
+<code>onEvent(`${kind}Placed`, …)</code> — nazwy nie da się wyszukać.</p>
+<h2 id="od-scenariusza-do-elementu">Od scenariusza do elementu</h2>
+<p>Ścieżka: scenariusz → <strong>taktyka</strong> (decyzja, która wpływa na reakcję, np.
+„ponowienie z limitem czasu”, „kontrola wersji przy zapisie”, „stały krok
+symulacji”) → element architektury → test albo pomiar w sekcji 12. Źródło:
+Bachmann, Bass, Klein, <em>Deriving Architectural Tactics</em>, CMU/SEI-2003-TR-004.</p>
+<h2 id="przykłady">Przykłady</h2>
+<table>
+<thead>
+<tr>
+<th>Kontekst</th>
+<th>Bodziec</th>
+<th>Reakcja</th>
+<th>Metryka</th>
+<th>Priorytet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>użytkownik w trakcie sesji</td>
+<td>zatwierdza ruch</td>
+<td>wynik widoczny; stan zmienia się tylko po zdarzeniu wejściowym</td>
+<td>&lt; 100 ms; 0 zmian stanu bez zdarzenia</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>telefon bez sieci</td>
+<td>użytkownik edytuje zadanie</td>
+<td>zmiana zapisana lokalnie, wysłana po powrocie sieci</td>
+<td>0 utraconych zmian po 10 cyklach offline/online</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>dostawca modelu zwraca 5xx</td>
+<td>uczeń wysyła wiadomość</td>
+<td>ponowienie albo model zapasowy, potem komunikat</td>
+<td>≤ 15 s do komunikatu; 0 utraconych wiadomości</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>autor treści (zmiana)</td>
+<td>dodaje nowy zestaw treści (np. kurs)</td>
+<td>nowe dane i ponowne zbudowanie</td>
+<td>0 zmian w kodzie aplikacji</td>
+<td>średni</td>
+</tr>
+<tr>
+<td>produkt z interfejsem w bibliotece UI (wymiana)</td>
+<td>interfejs przechodzi na renderer 3D w innej technologii</td>
+<td>nowa warstwa prezentacji obserwuje ten sam rdzeń</td>
+<td>0 zmian w rdzeniu i jego kontrakcie</td>
+<td>średni</td>
+</tr>
+</tbody></table>
+<h2 id="czego-nie-robimy">Czego nie robimy</h2>
+<p>Pełnego Attribute-Driven Design, warsztatu QAW, ATAM ani kwestionariuszy
+taktyk dla każdego atrybutu: przy jednym decydencie i małym produkcie są za
+ciężkie. Nie wymagamy sześciu pól w każdym scenariuszu.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/reference/quality-scenarios.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

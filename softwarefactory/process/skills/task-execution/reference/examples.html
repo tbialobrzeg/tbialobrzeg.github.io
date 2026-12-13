@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>task-execution: reference/examples</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="przykłady-dobrego-działania">Przykłady dobrego działania</h1>
+<p>Plik pomocniczy skilla <code>task-execution</code>. Przykłady są ułożone według sekcji
+SKILL.md; każdy kończy się powodem, dla którego to działanie jest dobre.</p>
+<h2 id="spis-treści">Spis treści</h2>
+<ul>
+<li><a href="#e0-checklista-wykonawcza">E0. Checklista wykonawcza</a></li>
+<li><a href="#e1-wej%C5%9Bcie-i-zakres">E1. Wejście i zakres</a></li>
+<li><a href="#e2-implementacja">E2. Implementacja</a></li>
+<li><a href="#e3-droga-u%C5%BCytkownika">E3. Droga użytkownika</a></li>
+<li><a href="#e4-integralno%C5%9B%C4%87-dowod%C3%B3w">E4. Integralność dowodów</a></li>
+<li><a href="#e5-status-kryteri%C3%B3w">E5. Status kryteriów</a></li>
+<li><a href="#e6-przekazanie-wyniku">E6. Przekazanie wyniku</a></li>
+<li><a href="#e7-granica-przekazania">E7. Granica przekazania</a></li>
+</ul>
+<h2 id="e0-checklista-wykonawcza">E0. Checklista wykonawcza</h2>
+<p><strong>Przerwany przebieg.</strong> E2E zostało przerwane przed receiptem. Wykonawca
+zostawia punkt E2E nieodhaczony, odczytuje <code>execution-goal.md</code>, sprawdza stan
+pipeline i wznawia test albo diagnozę. Powód: widoczny stan checklisty odróżnia
+przerwany przebieg od zweryfikowanego rezultatu i prowadzi kontynuację do
+konkretnej pracy.</p>
+<p><strong>Odhaczenie po receipcie.</strong> Wykonawca uruchamia E2E, czeka na jego wynik i
+odhacza punkt dopiero po zapisaniu ścieżki receiptu przy tym punkcie. Powód:
+checklista pokazuje tylko ukończenie potwierdzone dowodem, więc bramka
+zakończenia i Lider widzą każdą brakującą pracę.</p>
+<p><strong>Test dłuższy niż tura.</strong> Test nie zdążył się skończyć, a zewnętrznej blokady
+nie ma. Wykonawca prowadzi go do wyniku w tej samej pracy i dopiero z wynikiem
+przechodzi do następnego punktu. Powód: granicą pracy jest wynik zadania, nie
+granica odpowiedzi modelu, więc obowiązkowy dowód nie zostaje bez właściciela.</p>
+<p><strong>Pełny handoff.</strong> Przed kandydatem wszystkie punkty checklisty odwołują się do
+końcowych receiptów, a <code>verification.md</code> ma <code>passed</code> dla każdego kryterium.
+Powód: Lider może porównać kompletną pracę z kontraktem bez wnioskowania z
+ogólnego podsumowania.</p>
+<h2 id="e1-wejście-i-zakres">E1. Wejście i zakres</h2>
+<p><strong>Aktualny plan.</strong> Kontrakt wymaga, by po kliknięciu istniejącej akcji
+aplikacja pokazała zatwierdzony komunikat. Wykonawca odczytuje aktualną rewizję
+kontraktu i planu, widzi zgodność, zapisuje baseline, a potem zmienia wyłącznie
+wskazany komponent i test. Powód: dowód wejścia wiąże zmianę z obowiązującą
+decyzją oraz rozdziela ją od pracy już obecnej w worktree.</p>
+<p><strong>Rozbieżność.</strong> Plan mówi o przycisku „Zapisz”, lecz późniejsza rewizja
+wymagania usuwa ten przycisk i wprowadza automatyczny zapis. Wykonawca wskazuje
+konflikt Liderowi i czeka na nowy plan, zamiast przerabiać plan samodzielnie.
+Powód: nieaktualny plan nie odtworzy zachowania, którego produkt już nie chce.</p>
+<p><strong>Pomysł spoza kontraktu.</strong> Wykonawca widzi niezatwierdzony komentarz o
+dodatkowej karcie pomocy, zostawia ją poza zmianą i realizuje tylko kontrakt.
+Powód: karta byłaby nową decyzją produktu bez kontraktu, testu i możliwości
+świadomego odbioru.</p>
+<h2 id="e2-implementacja">E2. Implementacja</h2>
+<p><strong>Nieznana decyzja.</strong> Podczas poprawki walidacji Wykonawca odkrywa, że
+wymaganie nie mówi, czy błąd ma być kartą nad formularzem czy tekstem pod polem.
+Zatrzymuje tę zmianę, podaje dwa możliwe zachowania i prosi Lidera o decyzję.
+Powód: wybór wpływa na doświadczenie użytkownika i nie może być ukrytym domysłem
+implementacji.</p>
+<p><strong>Błąd zewnętrzny.</strong> Realne E2E dostawcy kończy się brakiem dostępu. Wykonawca
+zachowuje receipt wywołania, oznacza odpowiednie kryterium
+<code>unverified_external</code> i przekazuje wpływ Liderowi; funkcji nie nazywa
+zweryfikowaną, a stan zadania zostawia bez zmian. Powód: odbiorca odróżnia brak
+dowodu od wady kodu i podejmuje świadomą decyzję o dalszej pracy.</p>
+<p><strong>Test sprzeczny z kontraktem.</strong> Kryterium mówi, że termin bez godziny pokazuje
+się jako „cały dzień”, a istniejący <code>tests/deadline.spec.ts:41</code>, którego
+zadanie nie zmienia, oczekuje pustej etykiety. Wykonawca nie poprawia asercji.
+Gdy niezależna część zadania jest gotowa, wywołuje <code>task request-lead-decision</code>
+z plikiem, linią, asercją i kryterium oraz dwiema poprawkami — zmienić test
+albo kryterium — i z tym, kto korzysta z obecnego zachowania; pytanie kończy
+turę. Powód: zielony test po cichej zmianie asercji ukrywa, że kontrakt i
+dotychczasowe zachowanie się rozjechały, a rozstrzyga to Lider.</p>
+<p><strong>Test starego zachowania zmienianego przez kontrakt.</strong> Kryterium mówi, że
+punkty za rząd rosną z 10 do 20, a istniejący test jednostkowy punktacji
+(test wymagania z <code>requirement_refs</code> zadania albo test bez wymagania) oczekuje
+10. Wykonawca poprawia asercję na 20 i w kandydacie przy tym pliku
+wskazuje kryterium o nowej punktacji. Powód: kontrakt rozstrzygnął już tę
+zmianę, więc pytanie Lidera byłoby przestojem, a wpis bramki <code>test_assertions</code>
+ma przy odbiorze jawne uzasadnienie.</p>
+<p><strong>Obcy błąd szerokiego testu.</strong> Kontrakt wymaga pliku testów, lecz jego
+pierwszy przebieg zawodzi w niezmienianym teście powitania, podczas gdy
+kandydat dotyczy ustawień głosu. Wykonawca zachowuje wynik i porównanie z
+diffem, przekazuje je Liderowi oraz proponuje test ustawień głosu; powitanie
+zostawia bez zmian i szerokiej komendy nie powtarza. Powód: Lider może jawnie
+zawęzić kontrakt zamiast mnożyć bezproduktywne przebiegi.</p>
+<h2 id="e3-droga-użytkownika">E3. Droga użytkownika</h2>
+<p><strong>Naprawa UI.</strong> Błąd polegał na tym, że kliknięcie całej karty nie odtwarzało
+próbki. E2E uruchamia prawdziwą aplikację, klika środek karty, potwierdza wybór
+i rozpoczęcie próbki, a po zakończeniu zapisuje capture końcowego widoku.
+Powód: odtwarza czynność użytkownika i sprawdza rezultat, a nie tylko wywołanie
+metody w izolacji.</p>
+<p><strong>Funkcja LLM.</strong> Kontrakt wymaga tłumaczenia odpowiedzi. E2E przez prawdziwy
+gateway i dostawcę klika „Przetłumacz”, widzi polską kartę pod oryginałem,
+wraca do tej samej wiadomości i potwierdza trwałe użycie zapisu. Osobny fake
+test wymusza trzy nieudane próby i sprawdza stan błędu. Powód: realna ścieżka
+dowodzi sukcesu integracji, a fake sprawdza powtarzalną awarię bez fałszywego
+nazywania jej sukcesem.</p>
+<h2 id="e4-integralność-dowodów">E4. Integralność dowodów</h2>
+<p><strong>Dowód po zmianie.</strong> Po poprawce E2E Wykonawca zmienia selektor testu, ponawia
+ten E2E, zachowuje nowy receipt i łączy go z odciskiem finalnego worktree.
+Powód: dowód dotyczy dokładnie wersji, którą Lider ma odebrać, a nie
+wcześniejszego kandydata.</p>
+<p><strong>Moc asercji.</strong> Wymaganie mówi o trwałym zapisie. Test po akcji uruchamia
+aplikację ponownie i odczytuje zapisany stan, zamiast tylko sprawdzać, że
+metoda <code>save()</code> została wywołana. Powód: asercja obserwuje efekt wymagany przez
+produkt, więc wykryje pozornie poprawne, ale nieskuteczne wywołanie.</p>
+<h2 id="e5-status-kryteriów">E5. Status kryteriów</h2>
+<p><strong>Częściowy brak dowodu.</strong> Trzy kryteria mają status <code>passed</code>, a czwarte,
+wymagające realnego API, jest <code>unverified_external</code> z receiptem odmowy.
+Wykonawca opisuje Liderowi, które kryterium nie ma dowodu, zostawia ten punkt
+checklisty nieodhaczony i kandydata nie zgłasza. Powód: odbiór dostaje
+prawdziwy stan zamiast wniosku o sukcesie z większości zielonych testów.</p>
+<p><strong>Pełny kandydat.</strong> Wszystkie wiersze verification mają status <code>passed</code>, każdy
+wskazuje finalny receipt, a <code>candidate.json</code> wymienia <code>verification.md</code> oraz
+zmienione pliki. Powód: Lider prześledzi każde kryterium bez odgadywania, który
+test co potwierdza.</p>
+<h2 id="e6-przekazanie-wyniku">E6. Przekazanie wyniku</h2>
+<p><strong>Handoff.</strong> Wykonawca przekazuje candidate z pełnym <code>verification.md</code>,
+baseline i listą własnych plików, po czym prosi Lidera o odbiór. Powód:
+zachowuje rozdział ról i daje odbiorowi materiał do niezależnego sprawdzenia.</p>
+<p><strong>Zwrot po uwadze.</strong> Lider zwraca kandydata z jednym brakującym dowodem.
+Wykonawca poprawia wyłącznie ten brak, ponawia dotknięty test i składa nowy
+candidate, a poprzedniego w czasie odbioru nie edytuje. Powód: historia
+pokazuje, która wersja była oceniana i co zmieniło się po uwadze.</p>
+<h2 id="e7-granica-przekazania">E7. Granica przekazania</h2>
+<p><strong>Alternatywa po błędzie narzędzia.</strong> Wymagany odczyt receiptu zwraca błąd
+składni. Wykonawca odczytuje stderr, poprawia kolejność argumentów, odczytuje
+receipt krótkim kodem interpretera wprost w poleceniu albo skryptem z pliku w
+<code>tmp/</code> i przekazuje Liderowi wynik diagnozy. Powód: błąd pierwszej komendy nie
+zostaje nazwany blokadą, skoro istnieje bezpieczna droga do wymaganego dowodu.</p>
+<p><strong>Porównanie doprowadzone do wyniku.</strong> Lider zlecił porównanie ścieżek.
+Wykonawca sprawdza wskazane pliki i test w tej samej turze, a turę kończy
+dopiero kandydatem, pytaniem albo przeszkodą z wynikiem porównania. Powód: Lider
+nie musi ponownie zlecać tej samej pracy, a zadanie zachowuje ciągłość.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/task-execution/reference/examples.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

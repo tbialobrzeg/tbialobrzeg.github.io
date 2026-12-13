@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model telemetrii Software Factory</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../process.html">Model procesu Software Factory</a></li><li><a href="guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="process-requirements.html">Wymagania procesu</a></li><li><a href="reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="reference/process-testing.html">Testowanie procesu</a></li><li><a href="reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="roles/principles.html">Zasady Tomasza</a></li><li><a href="software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li class="current"><a href="telemetry.html">Model telemetrii Software Factory</a></li><li><a href="terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="skills/acceptance-review.html">acceptance-review</a></li><li><a href="skills/architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="skills/change-design.html">change-design</a></li><li><a href="skills/designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="skills/knowledge-authoring.html">knowledge-authoring</a></li><li><a href="skills/lead-fork.html">lead-fork</a></li><li><a href="skills/leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="skills/product-architecture-design.html">product-architecture-design</a></li><li><a href="skills/product-publication.html">product-publication</a></li><li><a href="skills/product-showcase.html">product-showcase</a></li><li><a href="skills/product-start.html">product-start</a></li><li><a href="skills/product-takeover.html">product-takeover</a></li><li><a href="skills/prototype-design.html">prototype-design</a></li><li><a href="skills/prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="skills/python-project-environment.html">python-project-environment</a></li><li><a href="skills/requirement-elicitation.html">requirement-elicitation</a></li><li><a href="skills/requirement-specification.html">requirement-specification</a></li><li><a href="skills/task-acceptance.html">task-acceptance</a></li><li><a href="skills/task-authoring.html">task-authoring</a></li><li><a href="skills/task-delegation.html">task-delegation</a></li><li><a href="skills/task-execution.html">task-execution</a></li><li><a href="skills/task-plan-review.html">task-plan-review</a></li><li><a href="skills/task-planning.html">task-planning</a></li><li><a href="skills/task-process-audit.html">task-process-audit</a></li><li><a href="skills/user-communication.html">user-communication</a></li><li><a href="skills/visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><!-- knowledge-read: whole-document -->
+
+
+<h1 id="model-telemetrii-software-factory">Model telemetrii Software Factory</h1>
+<p>Dokument definiuje model pomiaru pracy procesu. Publikowany <a href="terminology.html">słownik procesu</a> scala kanoniczne ID i pełne definicje pojęć z wkładów ich właścicieli; ten dokument określa, jak telemetria je zapisuje i interpretuje. Historia wdrożenia, prób integracyjnych i dawnych schematów pozostaje w dokumentacji historycznej; nie jest kopiowana do bieżącego procesu.</p>
+<h2 id="1-cel-i-granice">1. Cel i granice</h2>
+<p>Mierzymy czas realizacji zadania i jakościowo różne czynności, nie myśli, tokeny ani czas obliczeń modelu. Chcemy zobaczyć dominujące obszary pracy, wykonanie testów, odbiór, audyt, obsługę procesu, powtórzenia oraz niewyjaśnione przerwy. Około 10% administracji jest kierunkiem usprawnienia, nie bramką ani przyjętym wynikiem. Nie ustalono dopuszczalnego procentu czasu niesklasyfikowanego.</p>
+<p>Rejestracja nie zmienia maszyny stanów, uprawnień, bramek jakości ani równoległości. Brak telemetrii jest ograniczeniem dowodu, nie powodem blokowania produktu. Nie wymagamy dodatkowej instrumentacji każdego skryptu, skilla i wiadomości, OTel ani pełnego tracingu. Dodatkowy pomiar musi odpowiadać na konkretne pytanie.</p>
+<h2 id="2-zależności-pojęć-w-modelu">2. Zależności pojęć w modelu</h2>
+<p>Definicje pojęć są deklarowane wyłącznie przez ich właścicieli i publikowane w <a href="terminology.html">słowniku procesu</a>.
+Ten model określa ich relacje podczas pomiaru:</p>
+<ul>
+<li><a href="reference/glossary.html#telemetry-actor">Aktor telemetryczny</a> ma <a href="../process.html#process-role">rolę procesu</a> oraz
+<a href="telemetry.html#telemetry-actor-id">identyfikator aktora telemetrycznego</a>.</li>
+<li><a href="reference/glossary.html#telemetry-event">Zdarzenie telemetryczne</a> zapisuje obserwowany fakt albo granicę pracy.</li>
+<li><a href="reference/glossary.html#telemetry-work-category">Kategoria pracy</a> jest przypisywana
+automatycznie każdemu wywołaniu narzędzia (§5).</li>
+<li><a href="telemetry.html#tool-invocation">Wywołanie narzędzia</a> może otrzymać
+<a href="telemetry.html#telemetry-tool-observation">obserwację wywołania narzędzia</a>, ale
+telemetria go nie uruchamia.</li>
+</ul>
+<p><a href="../process.html#task-state">Stan zadania</a> opisuje etap całego zadania, a <a href="reference/glossary.html#telemetry-work-category">kategoria pracy</a> rodzaj pojedynczej czynności konkretnego agenta LLM. To dwa różne rodzaje informacji.</p>
+<h2 id="3-źródła-i-sposób-użycia-hooków">3. Źródła i sposób użycia hooków</h2>
+<p>Podstawowym źródłem czasu obsługi narzędzi są hooki Claude Code <code>PreToolUse</code>, <code>PostToolUse</code> i <code>PostToolUseFailure</code> skonfigurowane w <code>.claude/settings.json</code>. Hook zapisuje odebrany fakt przed/po obsługiwanym wywołaniu, bez ręcznego start/end modelu; <code>PostToolUseFailure</code> zamyka wywołanie tak samo jak <code>PostToolUse</code>, z oznaczeniem niepowodzenia. Sam launcher jest również takim wywołaniem. Sam zapis telemetryczny nie zmienia argumentów, nie blokuje narzędzia ani nie zastępuje jego wyniku; robią to wyłącznie straże opisane niżej.</p>
+<p>Ten sam <code>telemetry_hook.py</code> przy <code>PreToolUse</code> uruchamia dwie wąskie straże niezależne od telemetrii: straż edycji odmawia <code>Edit</code>, <code>Write</code> i <code>NotebookEdit</code> z celem poza <code>cwd</code>, a straż roli odmawia operacji niedozwolonych dla roli wywołującego. Odmowa nie zapisuje treści ani ścieżek edycji; zdarzenie <code>PreToolUse</code> odrzuconego wywołania ma znacznik <code>denied</code> i <code>denial_reason</code>, czyli tekst powodu napisany przez straż, z każdą przytoczoną ścieżką zastąpioną znacznikiem <code>[ścieżka]</code> (Q527). Hook może też dać ostrzeżenie bez odmowy: wywołanie przechodzi, model dostaje tekst ostrzeżenia, a zdarzenie <code>PreToolUse</code> ma <code>warning_reason</code> w tej samej postaci bez ścieżek (od rewizji procesu, krok 4, żadna straż nie ostrzega). Komendzie Wykonawcy bez <code>--actor</code> straż dopisuje jego identyfikator (zmienione wejście narzędzia), a wywołanie jest mierzone jak zwykłe. To straż dla pokrytych narzędzi, nie kompletna granica bezpieczeństwa hosta; uzupełnia uprawnienia Claude Code.</p>
+<p>Hooki <code>SessionStart</code>, <code>SubagentStart</code> i <code>SubagentStop</code> obsługuje <code>claude_hook.py</code>: wiążą tożsamość sesji Lidera i subagenta Wykonawcy z zadaniem oraz pilnują, by Wykonawca nie kończył pracy przed przekazaniem jej Liderowi. Zakres obsługi hooków oraz format wejścia są własnością platformy Claude Code i muszą
+być sprawdzane w jej dokumentacji hooków oraz w próbie integracyjnej zgodnej z
+używaną wersją. Nie zakładamy kompletnego pokrycia wszystkich narzędzi ani
+specjalnych ścieżek.</p>
+<p>Krótki synchroniczny zapis lokalny jest projektem adaptera pomiarowego, nie
+nadzorcą zadań. Adapter oddziela awarię pomiaru od awarii narzędzia: brak
+zapisu jest ograniczeniem dowodu, nie sygnałem do pętli kontynuacji Stop.
+Logger nie wywołuje narzędzi modelu w celu zapisania własnej telemetrii. Nie
+zapisujemy pełnych promptów, sekretów ani domyślnie całych plików/patchy; wynik
+i argumenty przechowujemy wyłącznie po jawnej polityce redakcji albo przez
+odnośnik. Redakcja musi być oznaczona.</p>
+<p>Brak zdarzenia końca nie dowodzi, że narzędzie nadal działa. Rejestrator
+oznacza wtedy obserwację jako niekompletną i nie wylicza jej czasu; nie wolno
+dopisywać końca na podstawie kolejnego wywołania.</p>
+<h2 id="4-dane-i-korelacja">4. Dane i korelacja</h2>
+<p>Poniżej kontrakt docelowy naszego rejestratora, nie dodatkowe pola natywnego narzędzia Claude Code:</p>
+<table>
+<thead>
+<tr>
+<th>Grupa</th>
+<th>Dane</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pochodzenie</td>
+<td>schema_version, source, event_id, nazwa zdarzenia, wersja adaptera/platformy</td>
+</tr>
+<tr>
+<td>Czas</td>
+<td>observed_at_utc, monotonic_ns, clock_epoch/host; zachowany czas źródła, jeśli dostarczony</td>
+</tr>
+<tr>
+<td>Tożsamość</td>
+<td>identyfikator sesji/tury/wywołania ze źródła; actor_id i rola, gdy ustalone</td>
+</tr>
+<tr>
+<td>Kontekst</td>
+<td>projekt, task_id lub jawne null dla pracy projektowej, identyfikator czynności i cyklu zgłoszonego rezultatu wykonania zadania do odbioru</td>
+</tr>
+<tr>
+<td>Narzędzie</td>
+<td>tool_name i tożsamość wywołania; hook nie zapisuje argumentów ani wyniku. Nieudane wywołanie (<code>PostToolUseFailure</code>) ma <code>tool_failed</code>, a komenda <code>process</code> także <code>process_error_code</code>, kod błędu z jej odpowiedzi JSON; tekstu błędu nie zapisujemy (Q528). Wynik programu i kod wyjścia są osobnym faktem launchera</td>
+</tr>
+<tr>
+<td>Semantyka</td>
+<td>kategoria pracy, ścieżka względna, sposób przypisania i ograniczenia</td>
+</tr>
+</tbody></table>
+<p>ID tworzy/przenosi kod, nie model przepisujący je przy każdej komendzie. Para hooków jest łączona przez tożsamość wywołania wraz z jego zakresem sesji, nie przez podobieństwo tekstu i bliskość czasową. Subagent dzieli session_id z sesją rodzica, dlatego aktor pochodzi z payloadu hooka: <code>agent_id</code> dla subagenta, a przy jego braku <code>session_id</code> dla głównej sesji. Gdy żadnego z nich nie da się ustalić, actor_id jest nieustalony.</p>
+<p>Kontekst wywołania (aktor, rola, zadanie, kategoria) jest przechwycony przy jego początku. Koniec zachowuje ten kontekst nawet po wyborze innego zadania. Nie używamy jednego zmiennego globalnego kontekstu dla prac równoległych. Samo zawieranie czasowe nie dowodzi relacji rodzic–dziecko.</p>
+<p>Projekt i zadanie aktora wynikają z rejestru Liderów (sesja Lidera i uruchomieni przez nią subagenci inni niż Wykonawca) albo z powiązania Wykonawcy z hooka <code>SubagentStart</code>. Przy PreToolUse hook utrwala katalog docelowy pod tożsamością wywołania w <code>tmp/telemetry/routes/</code>; PostToolUse i duplikaty korzystają z tego samego katalogu, niezależnie od późniejszych zmian. Indeks jest techniczny; dowodem pozostają dzienniki projektów. Nieznany aktor lub koniec bez zapisanego routingu trafia do dziennika instalacji z jawnym ograniczeniem, bez pożyczania aktualnego projektu innego aktora. Zapis do nieistniejącego celu zgłasza błąd pomiaru, nie tworzy zastępczego projektu.</p>
+<p>Dziennik pozostaje append-only pod tmp/; nowy test nie czyści historii. Duplikaty dostarczenia nie zwiększają liczby operacji, ale surowy dowód i informacja o duplikacie pozostają dostępne. Niezgodne pary, brak końca, późne zdarzenia i nieznane schematy są jawne. Nie dopisujemy domniemanych historycznych pomiarów.</p>
+<h2 id="5-automatyczna-kategoria-pracy">5. Automatyczna kategoria pracy</h2>
+<p>Model nie deklaruje faz. Hook każdego wywołania narzędzia przypisuje mu
+aktora, rolę i zadanie (Lider z rejestru Liderów, Wykonawca z powiązania
+<code>SubagentStart</code>, pozostali subagenci — recenzent, audytor — z
+bieżącego zadania Lidera ich sesji, z rolą równą typowi agenta) oraz
+kategorię wyznaczoną z nazwy narzędzia i ścieżki albo
+komendy; zapisuje ścieżkę względną, bez treści.</p>
+<table>
+<thead>
+<tr>
+<th>Kategoria</th>
+<th>Kiedy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>implementation</code></td>
+<td>edycja pliku produktu</td>
+</tr>
+<tr>
+<td><code>tests</code></td>
+<td>edycja pliku testu (do czasu powiązań wymagań z testami: heurystyka ścieżki)</td>
+</tr>
+<tr>
+<td><code>test_run</code></td>
+<td>uruchomienie testów albo kontroli i testów wymagań (<code>task check</code>, <code>task ensure-checks</code>, <code>task gates</code>, <code>requirements run</code>): program testowy (<code>pytest</code>, <code>vitest</code>, <code>jest</code>…), <code>playwright test</code> jako program wywołania (bezpośrednio albo przez <code>npx</code>, <code>pnpm exec</code>, <code>pnpm dlx</code>, <code>yarn</code>) oraz skrypt <code>test</code>, <code>test:&lt;nazwa&gt;</code> albo <code>e2e</code> uruchamiany przez <code>npm</code>/<code>pnpm</code>/<code>yarn</code> (liczy się nazwa skryptu, nie wartości opcji ani ścieżki)</td>
+</tr>
+<tr>
+<td><code>process</code></td>
+<td>komenda <code>process</code>, odczyt lub edycja instrukcji i stanu procesu, delegacja subagenta</td>
+</tr>
+<tr>
+<td><code>analysis</code></td>
+<td>odczyt, wyszukiwanie i pozostałe działania bez edycji</td>
+</tr>
+</tbody></table>
+<p>W zadaniu <code>PROC-*</code> produktem jest repozytorium procesu, więc jego pliki są
+implementacją albo testami. Złożoną komendę powłoki (<code>cd X; process …</code>)
+ocenia się po każdym członie: uruchomienie testów ma pierwszeństwo przed
+komendą <code>process</code>, a ta przed analizą. Edycja pliku skryptem w powłoce liczy się
+jako analiza, nie implementacja. Hook przepuszcza taki zapis, gdy rola może
+zmieniać dany plik, i odrzuca go według tych samych granic co <code>Edit</code> i <code>Write</code>
+(Q933, Q949).</p>
+<p>Czas od końca poprzedniej czynności aktora do końca bieżącej należy do
+kategorii bieżącej, jeśli obie są w tej samej turze Użytkownika: myślenie
+zakończone edycją kodu jest implementacją. Czas między turami nie jest pracą i
+nie dostaje kategorii. Znana słabość: myślenie zakończone ślepą uliczką trafia
+do kategorii czynności, która je zakończyła.</p>
+<p>Raport pokazuje „Podział pracy” (suma czasu na kategorię) i „Oś pracy”:
+odcinki, w których jeden aktor pracował w jednej kategorii w tej samej turze,
+z początkiem względem pierwszego wywołania. Suma odcinków osi równa się sumie
+podziału. „Praca według zadań” dzieli ten sam czas na zadania z <code>task_id</code>
+wywołania, a wywołania bez zadania pokazuje jako „bez zadania” (Q529).</p>
+<p>Proces nie pyta Użytkownika o ocenę zadania (Q511–Q513): Użytkownik sam
+zgłasza, gdy coś mu nie pasuje albo go męczy. Dawne oceny w zamkniętych
+zadaniach i dzienniku zostają w historii; raport ich nie czyta.</p>
+<h2 id="6-metryki-wyliczane">6. Metryki wyliczane</h2>
+<table>
+<thead>
+<tr>
+<th>Metryka</th>
+<th>Obliczenie i znaczenie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Czas zadania</td>
+<td>Zapisana decyzja odbioru i zamknięcie minus pierwsza praca nad zadaniem, także przygotowanie kontraktu; brak dowodu granicy ujawniony</td>
+</tr>
+<tr>
+<td>Czas zakresu audytu</td>
+<td>Różnica między granicami <code>telemetry-audit-scope</code>; przygotowanie projektu, przejścia i sporządzenie raportu są raportowane osobno</td>
+</tr>
+<tr>
+<td>Czas obsługi narzędzia</td>
+<td>PostToolUse minus PreToolUse według zegara obserwacji; obejmuje narzut i ewentualne oczekiwanie na dostarczenie wyniku</td>
+</tr>
+<tr>
+<td>Czas czynności</td>
+<td>Koniec minus początek zadeklarowanego przedziału aktora; nie suma jego narzędzi</td>
+</tr>
+<tr>
+<td>Czas kategorii i udział</td>
+<td>Unia przedziałów w wybranym zakresie / jawny mianownik; osobno widok zegarowy i suma pracy aktorów</td>
+</tr>
+<tr>
+<td>Czas do decyzji</td>
+<td>Dostarczenie decyzji minus zgłoszenie danego rezultatu wykonania zadania do odbioru albo wersji planu wykonania zadania; zapis decyzji i dostarczenie rozróżnione</td>
+</tr>
+<tr>
+<td>Czas zadeklarowanego review</td>
+<td>Przedziały czynności Lidera review, odrębne od czasu do decyzji; nie dowód ciągłej aktywności</td>
+</tr>
+<tr>
+<td>Powtórzenia</td>
+<td>Liczba cykli, zwrotów i ponowień oraz ich czasy; kategoria przyczyny <code>cause_category</code> ze zdarzenia zwrotu (lista w <code>task return-candidate --help</code>, Q524) albo <code>unknown</code> dla zdarzeń bez niej</td>
+</tr>
+<tr>
+<td>Braki</td>
+<td>Niesklasyfikowany czas, niekompletne pary, konflikty, nieobjęte ścieżki; nie zero ani domniemane oczekiwanie</td>
+</tr>
+</tbody></table>
+<p>Czas oczekiwania zgłoszonego rezultatu wykonania zadania do odbioru na decyzję nie jest parametrem czynności modelu ani dodatkową parą start/end: jest wyliczanym czasem od jego zgłoszenia do decyzji. Nie dowodzi bezczynności Wykonawcy, który może pracować nad czymś innym. Brak decyzji daje otwarty przedział do chwili migawki, wyraźnie odróżniony od zakończonego pomiaru. Anulowanie kończy oczekiwanie wynikiem anulowania, nie fikcyjnym review. Kolejne zgłoszenia rezultatu wykonania zadania do odbioru nie są łączone po samym task_id.</p>
+<p>Gdy zapisano tylko decyzję, ale nie jej dostarczenie, można podać osobno czas do zapisu decyzji, z tą nazwą. Nie zastępuje on po cichu czasu do dostarczenia. Pozostałe oczekiwania również wyliczamy tylko z rozpoznanych granic i przyczyn; zwykła luka pozostaje niesklasyfikowana.</p>
+<p>Wywołanie narzędzia i czynność mogą się nakładać; test w tle nie kończy automatycznie pracy aktora. Łączny czas zegarowy nie jest sumą czasów wszystkich aktorów. Nie odejmujemy sumy nakładających się narzędzi od całości w celu uzyskania „czasu myślenia”. Zegary różnych hostów/epok nie są odejmowane bez potwierdzonej synchronizacji. Lokalnie używamy wspólnego CLOCK_MONOTONIC; zachowujemy ograniczenie dawnych pomiarów międzyprocesowych macOS/Python 3.9.</p>
+<h2 id="7-opcjonalny-pomiar-wnętrza-uruchomionego-programu">7. Opcjonalny pomiar wnętrza uruchomionego programu</h2>
+<p>Domyślnie niepotrzebny. Gdy istnieje konkretne pytanie, program uruchomiony przez
+narzędzie procesu może zmierzyć własny odcinek wspólnym zegarem monotonicznym i
+przed zakończeniem zapisać zdarzenie <code>execution_measurement</code> z długością,
+identyfikatorem wywołania nadrzędnego, wynikiem i definicją granic (np.
+uruchomienie procesu → wykrycie jego zakończenia). Opcjonalny początek
+rzeczywistego wykonania pozwala umieścić odcinek na osi; sama długość daje tylko
+czas trwania, nie położenie.</p>
+<p>Kolejność: hook przed → wykonanie programu i jego pomiar → hook po. Własny
+pomiar długości jest szczegółem, nie dodatkowym czasem. Różnica zewnętrzny–
+wewnętrzny ma sens tylko przy zgodnych granicach i korelacji; nie jest
+automatycznie narzutem platformy. Awaria przed zapisem pomiaru wewnętrznego
+pozostawia brak tego szczegółu. Dla procesów odłączonych szybki powrót programu
+uruchamiającego nie obejmuje całego procesu: oddzielny pomiar wykonania ma
+własną tożsamość i związek z uruchomieniem.</p>
+<p>Bieżące wewnętrzne API to <code>task_process.telemetry.execution.record_execution(project, parent_operation_id=..., duration_ns=..., boundaries=..., outcome=..., start_ns=None)</code>. Wymaga już zapisanego, jednoznacznego początku wywołania nadrzędnego na tym samym zegarze. Identyfikator musi dostarczyć zweryfikowana integracja, nie wyszukiwanie „ostatniego narzędzia”. Samo API nie zapewnia transportu tego identyfikatora do dowolnego uruchomionego programu. Widok prezentuje powiązanie i długość szczegółu osobno, bez doliczania jej do sum lub udawania położenia odcinka bez <code>start_ns</code>.</p>
+<h2 id="8-zakres-i-migawka-audytu-procesu">8. Zakres i migawka audytu procesu</h2>
+<p>Definicje <code>telemetry-audit-scope</code>, <code>telemetry-audit-snapshot</code> i
+<a href="reference/glossary.html#process-audit-report">Raport audytu procesu</a> jest publikowany w <a href="terminology.html">słowniku procesu</a>; model telemetrii nie utrzymuje jego definicji.
+Dokładny kontrakt publicznych komend <code>audit-scope-start</code>, <code>audit-scope-end</code>,
+<code>audit-scope-task</code> i <code>record-audit</code> jest publikowany w
+<a href="reference/tools.html">referencji narzędzi procesu</a>.
+Model telemetrii pozostaje właścicielem ich interpretacji pomiarowej.</p>
+<p>Zakres powstaje na dwa sposoby, z tą samą postacią migawki. Zakres z góry
+otwiera <code>audit-scope-start</code> przed obserwowaną pracą, a zamyka
+<code>audit-scope-end</code>. Zakres po fakcie (Q695) tworzy <code>audit-scope-task</code> dla
+zamkniętego albo anulowanego zadania: granicami są pierwsze i ostatnie
+zdarzenie zadania w dzienniku, a gdy dziennik ich już nie ma, zdarzenia z
+archiwum zadania. <code>identity.retroactive</code> migawki podaje źródło, granice i hash
+zdarzeń źródłowych. W obu sposobach <code>source_events</code> obejmuje wszystkie
+zdarzenia przedziału, także innej pracy.</p>
+<p>Dziennik nie zawiera historii rozmów. Tę zapisuje archiwum zadania
+<code>tmp/archive/&lt;ID&gt;/</code> produktu, tworzone przez <code>task close</code> i <code>task cancel</code>:
+folder zadania, zdarzenia przedziału zadania, wiersze transkryptów głównych
+sesji z czasem w tym przedziale, całe transkrypty subagentów wskazanych w
+zdarzeniach zadania oraz manifest z hashami i brakującymi źródłami. Źródła
+transkryptów pochodzą z pól <code>native_transcript_path</code> i <code>native_agent_id</code>
+zapisanych przez hook. Archiwum żyje 30 dni (<code>tmp clean</code>, Q696). Brak
+transkryptu w archiwum jest ograniczeniem pomiaru audytu, nie dowodem braku
+pracy.
+Ten model określa wyłącznie, jak zamknięta migawka jest interpretowana i
+prezentowana.</p>
+<h2 id="9-prezentacja-migawki-telemetrycznej">9. Prezentacja migawki telemetrycznej</h2>
+<p>Jedna migawka JSON jest podstawą obliczeń i renderowania Markdown. Widok domyślny pokazuje wybrany zakres, nie cały dziennik. Zakres, granice i chwila migawki są jawne. <code>source_events</code> zawiera dokładnie domknięty zakres zdefiniowany w specyfikacji. Widok pochodny może wskazać zdarzenie graniczne operacji leżące poza zakresem wyłącznie jako referencję kontekstową; nie dodaje go przez to do <code>source_events</code> ani nie dolicza czasu spoza zakresu.</p>
+<p>Tabela jest chronologiczna i pokazuje rolę oraz <code>actor_id</code>, czynność, początek, czas, wynik lub powód powtórzenia. Sama rola nie wystarcza do rozróżnienia równoległych Wykonawców. Zgłoszenie, decyzja, zwrot i przerwanie pozostają widoczne nawet poniżej progu czasu. Nie skleja dwóch implementacji przez ukrytą decyzję. Szczegóły narzędzi mogą być zagnieżdżone tylko bez zaburzenia czytelnej kolejności; nie dowodzą autorstwa przez samą bliskość.</p>
+<p>Prezentujemy sekundy/minuty. Krótkie szczegóły można grupować lub filtrować, ale zawsze podajemy próg, pominięty czas i procent w tej samej podstawie. Filtr nie zmienia obliczeń. Nie przyjmujemy sztywnego limitu 30 s/5%; przykład 5 s ukrywających 8% lub 80% ilustruje użyteczność, nie ustala progu odbioru. Niesklasyfikowany czas jest osobny od ukrytych szczegółów. Nie normalizujemy rozpoznanych kategorii do 100% kosztem braków. Raport ma odnośniki do dowodu i krótkie ograniczenia, nie trzy kopie tej samej operacji.</p>
+<h2 id="definicje-pojęć-telemetrii">Definicje pojęć telemetrii</h2>
+<h3 id="uczestnicy-procesu">Uczestnicy procesu</h3>
+<p><a id="telemetry-actor-id"></a></p>
+<h4 id="identyfikator-aktora-telemetrycznego">Identyfikator aktora telemetrycznego</h4>
+<p>Wartość pola actor_id, rozróżniająca aktorów telemetrycznych. Jawne --actor jest deklaracją tożsamości, nie uwierzytelnieniem.</p>
+<h3 id="telemetria-i-obserwowalność">Telemetria i obserwowalność</h3>
+<p><a id="tool-invocation"></a></p>
+<h4 id="wywołanie-narzędzia">Wywołanie narzędzia</h4>
+<p>Faktyczne wywołanie narzędzia, niezależne od telemetrii.</p>
+<p><a id="telemetry-tool-observation"></a></p>
+<h4 id="obserwacja-wywołania-narzędzia">Obserwacja wywołania narzędzia</h4>
+<p>Zapis hooka telemetrycznego o początku albo końcu wywołania narzędzia. Telemetria je obserwuje; nie uruchamia.</p>
+<p><a id="telemetry-audit-snapshot"></a></p>
+<h4 id="migawka-telemetrii-audytu">Migawka telemetrii audytu</h4>
+<p>Niezmienny JSON danych wybranych przez zakończony scope: zdarzenia między obiema granicami, widok pochodny oraz ograniczenia pomiaru.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>process/docs/telemetry-model.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

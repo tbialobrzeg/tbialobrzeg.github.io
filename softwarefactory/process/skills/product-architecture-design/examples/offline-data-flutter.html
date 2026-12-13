@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: examples/offline-data-flutter</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="przykład-osobista-lista-zadań-offline-z-synchronizacją--podejście-b-flutter">Przykład: osobista lista zadań offline z synchronizacją — podejście B (Flutter)</h1>
+<p><strong>Spis treści</strong></p>
+<ul>
+<li><a href="#1-natura-produktu-i-scenariusze-jako%C5%9Bci-w">1. Natura produktu i scenariusze jakości [W]</a></li>
+<li><a href="#2-koncepcje-architektury-w">2. Koncepcje architektury [W]</a></li>
+<li><a href="#3-wsp%C3%B3lny-j%C4%99zyk-w">3. Wspólny język [W]</a></li>
+<li><a href="#4-model-domeny-w-notacja-neutralna">4. Model domeny [W; notacja neutralna]</a></li>
+<li><a href="#5-model-stanu-w">5. Model stanu [W]</a></li>
+<li><a href="#6-zmiana-stanu-w">6. Zmiana stanu [W]</a></li>
+<li><a href="#technologia-product-start-krok-3">Technologia (product-start, krok 3)</a></li>
+<li><a href="#7-komponenty-logiki-f-w-nazwach-i-warstwach-w-w-rolach">7. Komponenty logiki [F w nazwach i warstwach, W w rolach]</a></li>
+<li><a href="#9-uk%C5%82ad-kodu-i-jednostki-wdro%C5%BCenia-f">9. Układ kodu i jednostki wdrożenia [F]</a></li>
+<li><a href="#11-regu%C5%82y-zale%C5%BCno%C5%9Bci-i-zakazy-f">11. Reguły zależności i zakazy [F]</a></li>
+<li><a href="#13-projekt-zmiany-termin-zadania-dueon">13. Projekt zmiany: termin zadania (<code>dueOn</code>)</a></li>
+<li><a href="#co-wsp%C3%B3lne-co-z-frameworka">Co wspólne, co z frameworka</a></li>
+<li><a href="#%C5%BAr%C3%B3d%C5%82a-sprawdzone-27102026-przyk%C5%82ad-nie-przeszed%C5%82-implementacji">Źródła (sprawdzone 27.10.2026; przykład nie przeszedł implementacji)</a></li>
+<li><a href="#punkty-niezweryfikowane">Punkty niezweryfikowane</a></li>
+</ul>
+<p>Przykład syntetyczny. Pokazuje <strong>metodę</strong> skilla <code>product-architecture-design</code>, nie gotową architekturę do skopiowania.
+Ten sam produkt co w podejściu A (<code>offline-data-ts-tauri.md</code>). Oznaczenia: <strong>[W]</strong> — wynika z natury produktu (identyczne
+w A); <strong>[F]</strong> — wynika z architektury i narzędzi Fluttera. <code>[S…]</code>, <code>[F…]</code> — źródła na końcu. Numery sekcji jak w
+kanonicznym spisie treści; pominięte w przykładzie: 8, 10, 12, 14, 15.</p>
+<h2 id="1-natura-produktu-i-scenariusze-jakości-w">1. Natura produktu i scenariusze jakości [W]</h2>
+<p>Jedna osoba prowadzi listę zadań na kilku urządzeniach. Każda zmiana działa bez sieci; urządzenia uzgadniają stan, gdy
+sieć wraca. Poza zakresem: współdzielenie list, załączniki, wyszukiwanie pełnotekstowe. Cechy:</p>
+<ul>
+<li><strong>Praca bez sieci jest normą</strong> (najważniejsza). Kopia na urządzeniu jest główna, serwer trzyma kopię wtórną [S1].</li>
+<li><strong>Współbieżność bez współpracy</strong> (najważniejsza). Dwa urządzenia mogą zmienić to samo zadanie offline; konflikt tylko
+przy tej samej właściwości tego samego obiektu [S2].</li>
+<li><strong>Cztery platformy z wymagań: web, macOS, iOS, Android</strong> (najważniejsza).</li>
+<li><strong>Mało danych, pola skalarne.</strong></li>
+<li>Rozważone i nieistotne: uprawnienia (jedna osoba), duże wolumeny, koszt wywołań.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kontekst</th>
+<th>Bodziec</th>
+<th>Reakcja</th>
+<th>Metryka</th>
+<th>Priorytet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>QA1</td>
+<td>urządzenie bez sieci</td>
+<td>dodanie albo zmiana zadania, potem zabicie aplikacji</td>
+<td>zmiana widoczna od razu i przetrwa restart</td>
+<td>&lt; 100 ms do widoku; 0 utraconych zmian</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>QA2</td>
+<td>dwa urządzenia offline zmieniły to samo zadanie</td>
+<td>oba wracają do sieci</td>
+<td>identyczny stan na obu; różne pola — obie zmiany zostają</td>
+<td>zbieżność po ≤ 2 cyklach synchronizacji każdego urządzenia</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>QA3</td>
+<td>oba urządzenia online</td>
+<td>zmiana na A</td>
+<td>widoczna na B bez odświeżania</td>
+<td>p95 &lt; 5 s</td>
+<td>średni</td>
+</tr>
+<tr>
+<td>QA4 (zmiana)</td>
+<td>autor</td>
+<td>nowe pole zadania (np. termin)</td>
+<td>silnik synchronizacji bez zmian</td>
+<td>0 zmian w silniku synchronizacji; po 1 migracji lokalnej i serwerowej</td>
+<td>wysoki</td>
+</tr>
+</tbody></table>
+<h2 id="2-koncepcje-architektury-w">2. Koncepcje architektury [W]</h2>
+<p><strong>Całość jednym zdaniem:</strong> lokalna baza jako źródło prawdy z dziennikiem zmian (outbox), synchronizowana z jednym
+koordynatorem na użytkownika na serwerze — jak w A.</p>
+<p>Wybrane koncepcje (uzasadnienia w tabeli sekcji 2 w A): <strong>local-first</strong> (QA1; [S1], [S3]); <strong>outbox w transakcji z
+zapisem</strong> (QA1; [S4]); <strong>synchronizacja hybrydowa</strong> — pull od kursora + powiadomienie przez stałe połączenie (QA2, QA3;
+[S5]); <strong>LWW per pole w porządku serwera</strong> (QA2; [S6]); <strong>Repository</strong> nad lokalną bazą — domena nie zna magazynu ([S7]);
+<strong>jeden koordynator na użytkownika</strong> jako osobna jednostka wdrożenia (QA2, QA3; [S9]); <strong>Ports and Adapters</strong> dla zapisu
+lokalnego, gdy platformy zapisują różnie (cecha „cztery platformy”). Odrzucone — te same powody co w A:</p>
+<table>
+<thead>
+<tr>
+<th>Wariant odrzucony</th>
+<th>Dlaczego nie</th>
+<th>Wrócić, gdy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CRDT</td>
+<td>scalanie współbieżnych edycji struktur [S2]; tu pola skalarne — LWW per pole wystarcza</td>
+<td>pole wymagające scalania tekstu (np. wspólne notatki)</td>
+</tr>
+<tr>
+<td>zapis tylko online</td>
+<td>łamie QA1 [S4]</td>
+<td>nigdy przy QA1</td>
+</tr>
+<tr>
+<td>LWW zegarem urządzenia</td>
+<td>zegary urządzeń się rozjeżdżają; porządek serwera pewniejszy [S6]</td>
+<td>zabraknie serwera jako punktu porządkowania</td>
+</tr>
+<tr>
+<td>jeden globalny koordynator</td>
+<td>antywzorzec „global singleton” [S9]</td>
+<td>nigdy; współdzielenie list zmieniłoby jednostkę koordynacji na listę</td>
+</tr>
+</tbody></table>
+<h2 id="3-wspólny-język-w">3. Wspólny język [W]</h2>
+<table>
+<thead>
+<tr>
+<th>Pojęcie</th>
+<th>Nazwa w kodzie</th>
+<th>Znaczenie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>zadanie</td>
+<td><code>Task</code></td>
+<td>jedna pozycja listy z tytułem i stanem „zrobione”</td>
+</tr>
+<tr>
+<td>zmiana zadania</td>
+<td><code>TaskChange</code></td>
+<td>niezmienny fakt: jedno pole jednego zadania ustawione na urządzeniu</td>
+</tr>
+<tr>
+<td>zmiana przyjęta</td>
+<td><code>AcceptedChange</code></td>
+<td>zmiana z rewizją nadaną przez serwer</td>
+</tr>
+<tr>
+<td>rewizja</td>
+<td><code>Revision</code></td>
+<td>numer porządkowy zmian jednej osoby; decyduje w LWW</td>
+</tr>
+<tr>
+<td>nagrobek (tombstone)</td>
+<td><code>deleted</code> / <code>Deleted</code></td>
+<td>trwały znak usunięcia; wygrywa z późniejszymi zmianami</td>
+</tr>
+<tr>
+<td>dziennik zmian (outbox)</td>
+<td><code>pending_changes</code></td>
+<td>zmiany zapisane lokalnie, jeszcze nieprzyjęte przez serwer</td>
+</tr>
+<tr>
+<td>kursor; wypchnięcie / pobranie</td>
+<td><code>sync_cursor</code>; <code>push</code> / <code>pull</code></td>
+<td>ostatnia pobrana rewizja; wysłanie outboxu / pobranie zmian od kursora</td>
+</tr>
+<tr>
+<td>koordynator użytkownika</td>
+<td>— (nazwa klasy w sekcji 7)</td>
+<td>serwerowy punkt porządkujący zmiany jednej osoby (realizacja w sekcji 7)</td>
+</tr>
+</tbody></table>
+<h2 id="4-model-domeny-w-notacja-neutralna">4. Model domeny [W; notacja neutralna]</h2>
+<p>Typy są te same co w A (sekcja 4 <code>offline-data-ts-tauri.md</code>), zapisane w notacji TypeScript jako <strong>zapisie neutralnym</strong> —
+to nie wybór technologii; klasy Dart są dopiero w sekcji 7. <code>Task</code> — encja (tożsamość trwa przez zmiany); <code>TaskChange</code> —
+Value Object (niezmienny fakt); identyfikatory powstają na urządzeniu, bo zadanie musi istnieć offline (QA1).</p>
+<pre><code class="language-ts">type TaskField = { field: &#39;title&#39;; value: string } | { field: &#39;done&#39;; value: boolean } | { field: &#39;deleted&#39;; value: true };
+interface TaskChange { changeId: ChangeId; taskId: TaskId; deviceId: DeviceId; set: TaskField }  // AcceptedChange: + revision
+interface Task { id: TaskId; title: string; done: boolean; deleted: boolean }                   // pola readonly jak w A
+const example: TaskChange = { changeId: &#39;c-7f3a&#39;, taskId: &#39;t-91b2&#39;, deviceId: &#39;pixel-1&#39;, set: { field: &#39;done&#39;, value: true } };
+</code></pre>
+<p>Reguła domeny: zadanie powstaje z pierwszej zmiany tytułu (1–500 znaków); usunięcie jest ostateczne. Przypadek brzegowy
+(ten sam co w A): zmiana tytułu po usunięciu na innym urządzeniu → nagrobek wygrywa (decyzja produktu przyjęta w przykładzie).</p>
+<h2 id="5-model-stanu-w">5. Model stanu [W]</h2>
+<table>
+<thead>
+<tr>
+<th>Stan</th>
+<th>Właściciel</th>
+<th>Magazyn</th>
+<th>Źródło prawdy</th>
+<th>Po restarcie / uszkodzenie</th>
+<th>Współbieżność</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tasks</code>, <code>pending_changes</code></td>
+<td><code>TaskRepository</code></td>
+<td>lokalna baza</td>
+<td>lokalna baza dla interfejsu [S3]</td>
+<td>wczytane / reset + pełny pull od rewizji 0; giną tylko niewysłane zmiany (komunikat)</td>
+<td>jedna transakcja na akcję</td>
+</tr>
+<tr>
+<td><code>rejected_changes</code> (kwarantanna)</td>
+<td><code>TaskRepository</code></td>
+<td>ta sama baza</td>
+<td>zmiany trwale odrzucone przez serwer (<code>ProtocolInvalid</code>), tylko do diagnozy; nie są wysyłane</td>
+<td>wczytane / reset bazy je usuwa</td>
+<td>zapis w transakcji z usunięciem z outboxu</td>
+</tr>
+<tr>
+<td><code>sync_cursor</code></td>
+<td>silnik synchronizacji; zapis przez <code>TaskRepository</code></td>
+<td>ta sama baza</td>
+<td>ostatnia pobrana rewizja i wersja protokołu, przy której ją pobrano</td>
+<td>wczytany; brak → 0; wyższa wersja protokołu klienta niż zapisana → 0 (pełne pobranie) / → 0</td>
+<td>zapis w transakcji z zastosowaniem zmian</td>
+</tr>
+<tr>
+<td>dziennik zmian serwera</td>
+<td>koordynator użytkownika</td>
+<td>baza serwera</td>
+<td>porządek zmian</td>
+<td>trwa / odtworzenie z kopii zapasowej serwera</td>
+<td>jeden koordynator przetwarza zmiany po kolei</td>
+</tr>
+<tr>
+<td>stan widoku</td>
+<td>widok listy</td>
+<td>pamięć</td>
+<td>—</td>
+<td>domyślny</td>
+<td>nie dotyczy</td>
+</tr>
+</tbody></table>
+<p>Kategorie stanu wynikają z produktu, nie z frameworka. Wersja formatu: numer wersji schematu lokalnie i <code>schema_version</code>
+na serwerze, migracja przy starcie.</p>
+<h2 id="6-zmiana-stanu-w">6. Zmiana stanu [W]</h2>
+<table>
+<thead>
+<tr>
+<th>Zdarzenie / akcja</th>
+<th>Kto wytwarza</th>
+<th>Kto reaguje i co zmienia</th>
+<th>Błąd → punkt powrotu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>addTask</code>, <code>renameTask</code>, <code>toggleDone</code>, <code>deleteTask</code></td>
+<td>użytkownik (widok listy)</td>
+<td><code>TaskRepository</code>: jedna transakcja lokalna (zadanie + outbox, nowy <code>changeId</code>); potem widok (obserwowane dane) i silnik synchronizacji (sygnał zapisu lokalnego, sync 1 s po zapisie)</td>
+<td><code>TitleInvalid</code> → formularz z wpisanym tekstem i komunikatem, nic nie zapisane</td>
+</tr>
+<tr>
+<td><code>sync</code></td>
+<td>silnik synchronizacji (start, sieć, powiadomienie, zapis)</td>
+<td><code>TaskRepository</code> i dostęp do serwera synchronizacji: push outboxu; pull od kursora z pominięciem pól z oczekującą zmianą i zmian nieznanego pola</td>
+<td>sieć → zmiana zostaje w outboxie, lista pokazuje stan lokalny, ponowienie z wykładniczym opóźnieniem</td>
+</tr>
+<tr>
+<td><code>push</code></td>
+<td>silnik synchronizacji</td>
+<td>koordynator użytkownika: jedna transakcja, idempotencja po <code>changeId</code>; każda zmiana walidowana osobno — błędna → <code>ProtocolInvalid</code> dla jej <code>changeId</code>, pozostałe przyjęte</td>
+<td><code>ProtocolInvalid</code> (trwały, ponowienie nic nie zmieni) → <code>TaskRepository</code> w jednej transakcji przenosi zmianę z outboxu do <code>rejected_changes</code>, wpis w dzienniku; push pozostałych zmian trwa, potem pełne pobranie od kursora 0</td>
+</tr>
+<tr>
+<td><code>headRevision</code></td>
+<td>koordynator użytkownika</td>
+<td>silnik synchronizacji pozostałych urządzeń: tylko sygnał „pobierz”</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p>Uszkodzona baza lokalna → punkt powrotu: lista po pełnym pobraniu z komunikatem o utraconych niewysłanych zmianach.
+Zmiana w kwarantannie → punkt powrotu: lista po pełnym pobraniu, w której pole ma znowu wartość z serwera (zmiana nie
+jest już oczekująca, więc pull jej nie pomija), i komunikat „Nie udało się zapisać zmiany zadania «…»; przywrócono
+poprzednią wartość”; pozostałe zmiany zostały wysłane.</p>
+<p><strong>Zgodność protokołu (od wersji 1)</strong> — jak w A: każde żądanie push i pull niesie wersję protokołu klienta. Odpowiedź
+pull klient od pierwszej wersji przyjmuje tolerancyjnie: zmiana z nieznanym <code>field</code> jest pomijana, a kursor przesuwa się
+za nią. Po aktualizacji klienta do wyższej wersji protokołu silnik synchronizacji widzi wersję wyższą niż zapisana przy
+kursorze i pobiera od kursora 0 (sekcja 5), więc pominięte zmiany wracają. Wybrane zamiast wstrzymywania kursora przez
+serwer, bo kursor jest jedną liczbą: serwer nie przesunie go za późniejsze znane zmiany bez przeskoczenia nieznanej, więc
+starszy klient utknąłby na pierwszej zmianie nowego pola. Przed aktualizacją starszy klient nie nadpisze nowego pola, bo
+LWW działa per pole. Żądanie push Worker waliduje ściśle: nieznany albo błędny wariant → <code>ProtocolInvalid</code>. Realizacja w
+schemacie kontraktu i <code>SyncRepositoryRemote</code> — sekcja 7.</p>
+<h2 id="technologia-product-start-krok-3">Technologia (product-start, krok 3)</h2>
+<p>Kryteria: jedna baza kodu, generowanie przez AI, dojrzałe narzędzia, jedno rozwiązanie na podejście. Podejście B: Flutter
+na urządzeniach; serwer jak w A (Cloudflare Workers, jeden Durable Object na użytkownika [S8], [S9], [S14]; odrzucone D1 i
+globalny Durable Object z powodami z A [S10], [S9]). Mechanizmy technologii dopiero od sekcji 7.</p>
+<ul>
+<li><strong>Jedna baza kodu:</strong> platformy oficjalnie wspierane we Flutter 3.47: Android 24–37, iOS 15–27, macOS 12–27, web
+(Chrome, Firefox, Edge — 2 ostatnie; Safari ≥ 15.6) [F8]. Serwer w innym języku (TypeScript), więc kontrakt protokołu
+potrzebuje jednego źródła niezależnego od języka (sekcja 7).</li>
+<li><strong>Dojrzałe narzędzia:</strong> drift: web „now stable” przez <code>WasmDatabase</code> (OPFS, w razie braku IndexedDB) [F7]. Sonda na
+Dart 3.12.2 (katalog tymczasowy, 27.10.2026): <code>dart analyze</code> — w SDK [F9]; <strong>import_lint 2.0.0</strong> (plugin analizatora,
+Dart ≥ 3.10, <del>6 mies.) zgłasza naruszenie jako <code>info</code>, więc bramka wymaga <code>dart analyze --fatal-infos</code> (kod wyjścia 1;
+bez flagi 0); <strong>lakos 2.0.7</strong> (</del>6 mies., ostatni push repozytorium 4.04.2026) — <code>--no-cycles-allowed</code> zwrócił kod 5
+przy cyklu <code>domain ↔ data</code>, z zastrzeżeniem z punktów niezweryfikowanych.</li>
+<li><strong>Generowanie przez AI:</strong> niesprawdzone w tym przykładzie (punkty niezweryfikowane).</li>
+<li><strong>Jedno rozwiązanie na potrzebę:</strong> zapis — drift (SQLite natywny i WASM) [F7]; architektura aplikacji — przewodnik
+Fluttera [F1]; reguły zależności — import_lint, cykle — lakos.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Wariant odrzucony</th>
+<th>Dlaczego nie</th>
+<th>Wrócić, gdy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sqflite</code> z przepisu Fluttera „Persistent storage: SQL”</td>
+<td>przepis nie obsługuje web: wsparcie web jest w „experimental plugin” [F6]</td>
+<td>wsparcie web wyjdzie z fazy eksperymentalnej, a drift trzeba będzie zastąpić</td>
+</tr>
+</tbody></table>
+<h2 id="7-komponenty-logiki-f-w-nazwach-i-warstwach-w-w-rolach">7. Komponenty logiki [F w nazwach i warstwach, W w rolach]</h2>
+<p>Mechanizmy Fluttera: MVVM, repozytoria, serwisy, opcjonalna warstwa domeny [F1], [F2]; abstrakcyjne repozytorium [F4].</p>
+<table>
+<thead>
+<tr>
+<th>Komponent (warstwa Fluttera)</th>
+<th>Odpowiedzialność</th>
+<th>Test usunięcia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>domain/models/task.dart</code></td>
+<td>reguły zadania (tworzenie, LWW pola, nagrobek)</td>
+<td>bez niego reguły powtórzyłyby repozytorium, synchronizacja i serwer</td>
+</tr>
+<tr>
+<td><code>TaskListScreen</code> (view)</td>
+<td>rysuje stan view modelu, bez logiki [F1]</td>
+<td>— (widok jest konieczny)</td>
+</tr>
+<tr>
+<td><code>TaskListViewModel</code> (view model, <code>ChangeNotifier</code>, komendy)</td>
+<td>stan ekranu, komendy <code>addTask</code>, <code>toggleDone</code>… [F1], [F11]</td>
+<td>bez niego widget wołałby repozytorium i trzymał stan</td>
+</tr>
+<tr>
+<td><code>TaskRepository</code> (abstrakcja) + <code>TaskRepositoryLocal</code></td>
+<td>źródło prawdy zadań, outbox, kwarantanna, kursor [F1], [F4]; mapowanie wierszy drift na modele domeny i serializacja <code>TaskChange</code> w outboxie</td>
+<td>bez niego SQL drift w view modelach</td>
+</tr>
+<tr>
+<td><code>SyncRepository</code> (+ <code>SyncRepositoryRemote</code>)</td>
+<td>push/pull/strumień powiadomień jako modele domeny; mapowanie JSON protokołu ↔ modele (<code>lib/data/model/</code>); w odpowiedzi pull zmiana z nieznanym <code>field</code> → pominięta (sekcja 6)</td>
+<td>bez niego JSON protokołu wyciekłby do domeny</td>
+</tr>
+<tr>
+<td><code>SyncTasksUseCase</code> (warstwa domeny)</td>
+<td>silnik synchronizacji: outbox → push → pull → kursor</td>
+<td>bez niego repozytoria musiałyby się znać, wbrew [F1]</td>
+</tr>
+<tr>
+<td><code>LocalDatabaseService</code> (drift), <code>SyncApiService</code> (HTTP + WebSocket)</td>
+<td>bezstanowe opakowania API [F2], [F5]</td>
+<td>bez nich repozytoria znałyby szczegóły transportu</td>
+</tr>
+<tr>
+<td><code>main.dart</code> + <code>provider</code></td>
+<td>punkt startowy, wstrzykiwanie zależności [F5]</td>
+<td>jedyne miejsce łączenia</td>
+</tr>
+<tr>
+<td><code>server/</code> — Worker + <code>UserSyncObject</code> (TypeScript)</td>
+<td>jak w A [S11]–[S13]</td>
+<td>jak w A</td>
+</tr>
+</tbody></table>
+<p>Abstrakcyjne <code>TaskRepository</code> i <code>SyncRepository</code> z jedną implementacją to mechanizm frameworka — oficjalny przewodnik
+architektury Fluttera zaleca abstrakcyjne repozytoria, by w testach podstawić atrapy [F4], [F5] — a nie port z reguły
+dwóch adapterów. Port bazy z dwoma adapterami (konieczny w A) tu znika: drift daje jeden interfejs na wszystkich platformach [F7]. Kontrakt
+protokołu ma jedno źródło <code>contract/sync-protocol.schema.json</code> z przykładowymi komunikatami, które testy obu stron parsują
+(narzędzie generowania typów — do wyboru, niezweryfikowane). Od wersji 1 schemat odpowiedzi pull (parsuje go klient)
+obok znanych wariantów <code>set</code> dopuszcza dowolny obiekt z polem <code>field</code>, który <code>SyncRepositoryRemote</code> pomija; schemat
+żądania push (waliduje go Worker) zna tylko znane warianty — inny → <code>ProtocolInvalid</code> (sekcja 6). Wynik akcji to <code>Result&lt;T&gt;</code> zamiast wyjątku [F10]; widok
+wywołuje akcję przez komendę view modelu [F11]. Odejścia od przepisów Fluttera: flaga <code>synchronized</code> na rekordzie (wzorzec
+z [F3]) mówi „rekord do wysłania”, nie <em>które pole</em> — LWW per pole i idempotencja wymagają wpisu <code>TaskChange</code> z
+<code>changeId</code>; synchronizacja nie w <code>TaskRepository</code>, bo „Repositories should never be aware of each other” [F1].</p>
+<p>Typy z sekcji 4 w Dart: model niezmienny [F4], warianty pola jako <code>sealed class</code> (Dart 3):</p>
+<pre><code class="language-dart">// lib/domain/models/task.dart
+typedef TaskId = String; typedef ChangeId = String; typedef DeviceId = String; typedef Revision = int;
+sealed class TaskField { const TaskField(); }
+final class TitleSet extends TaskField { const TitleSet(this.value); final String value; }  // 1–500 znaków
+final class DoneSet extends TaskField { const DoneSet(this.value); final bool value; }
+final class Deleted extends TaskField { const Deleted(); }                                // nagrobek
+final class TaskChange {
+  const TaskChange({required this.changeId, required this.taskId, required this.deviceId, required this.set});
+  final ChangeId changeId; final TaskId taskId; final DeviceId deviceId; final TaskField set;
+}
+final class AcceptedChange { const AcceptedChange(this.change, this.revision); final TaskChange change; final Revision revision; }
+final class Task {
+  const Task({required this.id, required this.title, required this.done, required this.deleted});
+  final TaskId id; final String title; final bool done; final bool deleted;
+  static Task? apply(Task? task, TaskChange change) =&gt; /* … */ task;  // tworzenie z TitleSet; usunięcie ostateczne
+}
+final class TitleInvalid implements Exception { const TitleInvalid(); }  // tytuł poza 1–500 znaków; zwracany jako Result.error
+final class SyncCursor {  // ostatnia pobrana rewizja i wersja protokołu, przy której ją pobrano (sekcja 5)
+  const SyncCursor(this.revision, this.protocolVersion);
+  final Revision revision; final int protocolVersion;
+}
+</code></pre>
+<p>Interfejs kluczowego komponentu w kontekście — <code>lib/data/repositories/task_repository.dart</code>; wołają go
+<code>TaskListViewModel</code> (akcje użytkownika) i <code>SyncTasksUseCase</code> (outbox, pull, kursor), implementację wstrzykuje <code>main.dart</code>:</p>
+<pre><code class="language-dart">abstract class TaskRepository {
+  Stream&lt;List&lt;Task&gt;&gt; watchTasks();                                    // widok obserwuje lokalną bazę
+  Stream&lt;void&gt; localWrites();                                         // sygnał po każdym udanym applyLocal
+  Future&lt;Result&lt;Task&gt;&gt; applyLocal(TaskChange change);                 // jedna transakcja: tasks + pending_changes
+  Future&lt;Result&lt;List&lt;TaskChange&gt;&gt;&gt; pendingChanges();
+  Future&lt;Result&lt;void&gt;&gt; confirmPushed(List&lt;ChangeId&gt; changeIds);       // usuwa z outboxu dopiero po potwierdzeniu
+  Future&lt;Result&lt;void&gt;&gt; quarantine(List&lt;ChangeId&gt; changeIds);          // outbox → rejected_changes w jednej transakcji
+  Future&lt;Result&lt;SyncCursor&gt;&gt; readCursor();                            // brak zapisu → revision 0 (pełne pobranie)
+  Future&lt;Result&lt;void&gt;&gt; applyPulled(List&lt;AcceptedChange&gt; changes, SyncCursor cursor);  // zmiany + kursor w jednej transakcji
+}  // tryby błędów: Result.error(TitleInvalid) — nic nie zapisano; Result.error(błąd bazy) — transakcja wycofana
+// użycie w komendzie TaskListViewModel.renameTask (lib/ui/tasks/view_models/task_list_view_model.dart);
+// pola view modelu, wstrzykiwane przez main.dart: TaskRepository _tasks, DeviceId _deviceId,
+// ChangeId Function() _newChangeId (nowy UUID na akcję); stan: Exception? _fieldError
+final result = await _tasks.applyLocal(TaskChange(changeId: _newChangeId(), taskId: &#39;t-91b2&#39;, deviceId: _deviceId, set: TitleSet(draft)));
+switch (result) {  // Result z [F10]
+  case Ok(): _fieldError = null; notifyListeners();
+  case Error(:final error): _fieldError = error; notifyListeners();   // punkt powrotu: formularz z wpisanym tekstem
+}
+// synchronizacji nie uruchamia view model: SyncTasksUseCase słucha TaskRepository.localWrites() (subskrypcja w main.dart)
+// i synchronizuje 1 s po zapisie — odpowiednik onLocalWrite z A
+</code></pre>
+<h2 id="9-układ-kodu-i-jednostki-wdrożenia-f">9. Układ kodu i jednostki wdrożenia [F]</h2>
+<p>Według case study Compass [F5]: <code>lib/ui/tasks/{view_models,widgets}/</code>, <code>lib/domain/{models,use_cases}/</code>,
+<code>lib/data/{repositories,services,model}/</code>, <code>test/</code> jak <code>lib/</code>, <code>testing/fakes/</code>. Jednostki wdrożenia: aplikacja Flutter i
+<code>server/</code>; kontrakt w <code>contract/</code>.</p>
+<h2 id="11-reguły-zależności-i-zakazy-f">11. Reguły zależności i zakazy [F]</h2>
+<p>Kierunek: <code>ui → domain</code>, <code>ui → data/repositories</code>, <code>domain/use_cases → data/repositories</code>, <code>data → domain/models</code>.
+Reguła: <strong>modele domeny nie importują <code>data/</code> ani <code>ui/</code></strong>. Narzędzie: import_lint [F12] w <code>dart analyze --fatal-infos</code> [F9],
+cykle: <code>lakos --no-cycles-allowed lib</code> [F13].</p>
+<pre><code class="language-yaml"># analysis_options.yaml
+plugins:
+  import_lint: ^2.0.0
+import_lint:
+  rules:
+    domain_models_pure:
+      target: &quot;package:tasks/domain/models/**/*.dart&quot;
+      from: &quot;package:tasks/data/**/*.dart&quot;
+      except: []
+</code></pre>
+<p>Naruszenie: <code>lib/domain/models/task.dart</code> importuje <code>package:tasks/data/repositories/task_repository.dart</code> → analizator
+zgłasza <code>info - lib/domain/models/task.dart:1:1 - Found Import Lint Error: domain_models_pure …</code>, a <code>dart analyze --fatal-infos</code> kończy się kodem 1. Postać komunikatu pochodzi z sondy, która użyła innej ścieżki i nazwy reguły; dla tej
+konfiguracji nieuruchomiona. Analogiczną regułę (<code>from: &quot;package:tasks/ui/**/*.dart&quot;</code>) dodaje się osobno; składni z
+nawiasami <code>{data,ui}</code> nie sprawdzałem.</p>
+<h2 id="13-projekt-zmiany-termin-zadania-dueon">13. Projekt zmiany: termin zadania (<code>dueOn</code>)</h2>
+<ol>
+<li><strong>Klasyfikacja: w ramie.</strong> Wymóg: QA4 (scenariusz zmiany) i LWW per pole → rozumowanie: nowe pole istniejącego bytu
+<code>Task</code>, bez zmiany jego kategorii i niezmienników → wzorzec: nowy wariant <code>TaskField</code> → przykład poniżej. Zmiana modelu
+danych wymaga zgody Tomasza (zapisanej przy zamknięciu zadania).</li>
+<li><strong>Domena</strong> (dzień kalendarzowy bez strefy czasowej, <code>&#39;YYYY-MM-DD&#39;</code>):<pre><code class="language-dart">// Task dostaje `final String? dueOn;`
+// przed: Task(id: &#39;t-91b2&#39;, title: &#39;Kupić mleko&#39;, done: false, deleted: false)
+// po:    Task(id: &#39;t-91b2&#39;, title: &#39;Kupić mleko&#39;, done: false, deleted: false, dueOn: &#39;2026-11-03&#39;)
+final class DueOnSet extends TaskField { const DueOnSet(this.value); final String? value; }  // null = bez terminu
+const change = TaskChange(changeId: &#39;c-80e1&#39;, taskId: &#39;t-91b2&#39;, deviceId: &#39;pixel-1&#39;, set: DueOnSet(&#39;2026-11-03&#39;));
+</code></pre>
+</li>
+<li><strong>Zdarzenia i przepływ.</strong> Wymóg: tabela z sekcji 6 → nowa akcja <code>setDueOn</code> tego samego rodzaju co <code>renameTask</code>:
+wytwarza widok listy, reaguje <code>TaskRepository.applyLocal</code> (zadanie + outbox), potem widok i koordynacja
+synchronizacji; push/pull bez zmian. Błąd <code>DueOnInvalid</code> → punkt powrotu jak przy <code>TitleInvalid</code>. Zgodność wstecz
+daje mechanizm ramy „Zgodność protokołu (od wersji 1)” z sekcji 6 i schemat pull z sekcji 7, nie ta zmiana: <code>dueOn</code>
+podnosi wersję protokołu z 1 do 2; klient w wersji 1 pomija zmiany <code>dueOn</code> w pull, a po aktualizacji
+<code>SyncTasksUseCase</code> pobiera od kursora 0 (sekcja 5).</li>
+<li><strong>Pliki i interfejsy.</strong> Wymóg: układ z sekcji 9 → wzorzec komendy view modelu i repozytorium (sekcja 7):
+<code>lib/domain/models/task.dart</code> — <code>DueOnSet</code>, pole <code>dueOn</code>, obsługa w <code>Task.apply</code> i typ błędu
+<code>final class DueOnInvalid implements Exception { const DueOnInvalid(); }</code> (zwracany jako <code>Result.error</code>, tym samym
+wzorcem co <code>TitleInvalid</code>); <code>lib/data/services/</code> — migracja drift <code>schemaVersion</code> 2 (<code>due_on TEXT</code>) i stała wersji
+protokołu klienta 1 → 2 w <code>SyncApiService</code>; <code>lib/data/repositories/task_repository_local.dart</code> — mapowanie
+kolumny <code>due_on</code> ↔ <code>Task.dueOn</code> (<code>NULL</code> ↔ <code>null</code>) przy odczycie i zapisie wiersza zadania oraz serializacja i
+odczyt <code>DueOnSet</code> zmiany <code>TaskChange</code> w <code>pending_changes</code>; <code>lib/data/repositories/sync_repository_remote.dart</code> i
+<code>lib/data/model/</code> — mapowanie wariantu <code>dueOn</code> protokołu ↔ <code>DueOnSet</code> w push i pull;
+<code>contract/sync-protocol.schema.json</code> — wariant <code>dueOn</code>, wersja protokołu 2 i przykładowy komunikat;
+<code>lib/ui/tasks/view_models/</code> — komenda <code>setDueOn</code>; <code>lib/ui/tasks/widgets/</code> — widget pola terminu; <code>server/</code> —
+<code>schema_version</code> 2 w <code>UserSyncObject</code>. <code>SyncTasksUseCase</code> bez zmian — metryka QA4. <code>sealed class</code> sprawia, że
+kompilator wskaże nieobsłużone <code>switch</code> po <code>TaskField</code> — to kontrola tej listy, nie jej zastępstwo.</li>
+<li><strong>Testy.</strong> Domena: <code>Task.apply</code> ustawia i czyści <code>dueOn</code>, nagrobek wygrywa z późniejszym <code>DueOnSet</code>; dwie zmiany
+<code>dueOn</code> — wygrywa wyższa rewizja (QA2). Kontrakt: obie strony parsują przykładowy komunikat z <code>dueOn</code>. Migracja 1 → 2
+zachowuje zadania. Zgodność: klient bez <code>DueOnSet</code> pomija go w pull; schemat pull przepuszcza nieznany wariant,
+schemat push go odrzuca. Aktualizacja klienta: klient w wersji protokołu 1 pobiera zmianę <code>dueOn</code> (pomija ją, kursor
+rośnie); po aktualizacji do wersji 2 pierwszy <code>sync</code> pobiera od kursora 0 i zadanie ma <code>dueOn</code>, a zmiany z outboxu
+zostają i są wysyłane. QA4: diff nie dotyka <code>sync_tasks.dart</code>.</li>
+</ol>
+<h2 id="co-wspólne-co-z-frameworka">Co wspólne, co z frameworka</h2>
+<table>
+<thead>
+<tr>
+<th>Wspólne z natury produktu (A i B)</th>
+<th>Tylko z mechanizmów TS/React/Tauri (A)</th>
+<th>Tylko z mechanizmów Fluttera (B)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>local-first, outbox, sync hybrydowy, LWW per pole w porządku serwera, nagrobek</td>
+<td>port <code>LocalStore</code> z dwoma adapterami (Tauri SQL vs SQLite WASM/OPFS w Web Workerze)</td>
+<td>jeden magazyn drift na wszystkich platformach — brak portu z dwoma adapterami</td>
+</tr>
+<tr>
+<td>typy i przykładowe dane, tabela stanu, akcje i granice transakcji</td>
+<td><code>TaskStore</code> pod <code>useSyncExternalStore</code></td>
+<td>warstwy MVVM: view, view model z komendami, repozytoria, serwisy, use-case [F1]</td>
+</tr>
+<tr>
+<td><code>UserSyncObject</code> na użytkownika (Cloudflare), protokół push/pull/powiadomienie</td>
+<td>wspólny pakiet <code>sync-protocol</code> z Workerem (ten sam język)</td>
+<td>kontrakt w JSON Schema, bo klient i Worker mają różne języki</td>
+</tr>
+<tr>
+<td>projekt zmiany <code>dueOn</code></td>
+<td>dependency-cruiser; <code>isTauri()</code> w punkcie startowym; Rust i Xcode w łańcuchu budowy</td>
+<td><code>Result</code> [F10], <code>sealed class</code>, import_lint + <code>--fatal-infos</code>, lakos</td>
+</tr>
+</tbody></table>
+<h2 id="źródła-sprawdzone-27102026-przykład-nie-przeszedł-implementacji">Źródła (sprawdzone 27.10.2026; przykład nie przeszedł implementacji)</h2>
+<p>Wspólne z A: [S1]–[S14] — pełne wpisy w <code>offline-data-ts-tauri.md</code> (Ink &amp; Switch, Android offline-first, Fowler PoEAA,
+Cloudflare Storage options / Rules of DO / D1 Limits / SQLite Storage API / WebSockets / Namespace / What are DO).</p>
+<ul>
+<li>[F1] Flutter, Guide to app architecture — <a href="https://docs.flutter.dev/app-architecture/guide">https://docs.flutter.dev/app-architecture/guide</a> — „Data layer › Repositories”: „Repository classes are the source of truth for your model data.”; „Repositories should never be aware of each other.”; „Views and view models should have a one-to-one relationship.”; „Optional: Domain layer”: „Use-cases depend on repositories”.</li>
+<li>[F2] tamże — „Services”: „They wrap API endpoints and expose asynchronous response objects”.</li>
+<li>[F3] Flutter, Offline-first support — <a href="https://docs.flutter.dev/app-architecture/design-patterns/offline-first">https://docs.flutter.dev/app-architecture/design-patterns/offline-first</a> — „Offline-first writing”: „allows users to store data locally even when the application is offline”; „Storing a synchronization flag”.</li>
+<li>[F4] Flutter, Architecture recommendations — <a href="https://docs.flutter.dev/app-architecture/recommendations">https://docs.flutter.dev/app-architecture/recommendations</a> — „Creating abstract repository classes allows you to create different implementations.”; dane niezmienne („Strongly recommend”).</li>
+<li>[F5] Flutter, Architecture case study — <a href="https://docs.flutter.dev/app-architecture/case-study">https://docs.flutter.dev/app-architecture/case-study</a> — „Package structure”: „The data folder organizes code by type”; DI przez <code>package:provider</code>; podstrona „Data layer”: „Services are stateless Dart classes that interact with APIs.”</li>
+<li>[F6] Flutter, Persistent storage architecture: SQL — <a href="https://docs.flutter.dev/app-architecture/design-patterns/sql">https://docs.flutter.dev/app-architecture/design-patterns/sql</a> — „Support for web is provided in the experimental plugin” (<code>sqflite_common_ffi_web</code>).</li>
+<li>[F7] drift, Web — <a href="https://drift.simonbinder.eu/platforms/web/">https://drift.simonbinder.eu/platforms/web/</a> — „Web support is now stable, but please continue to report all issues”; platformy: <a href="https://drift.simonbinder.eu/platforms/">https://drift.simonbinder.eu/platforms/</a> (<code>NativeDatabase</code>: Android, iOS, Windows, Linux, macOS).</li>
+<li>[F8] Flutter, Supported deployment platforms — <a href="https://docs.flutter.dev/reference/supported-platforms">https://docs.flutter.dev/reference/supported-platforms</a> — tabele Mobile/Desktop/Web dla Flutter 3.47.</li>
+<li>[F9] Dart, <code>dart analyze</code> — <a href="https://dart.dev/tools/dart-analyze">https://dart.dev/tools/dart-analyze</a> — „performs the same static analysis that you get when you use an IDE.”; flaga <code>--fatal-infos</code>.</li>
+<li>[F10] Flutter, Error handling with Result objects — <a href="https://docs.flutter.dev/app-architecture/design-patterns/result">https://docs.flutter.dev/app-architecture/design-patterns/result</a> — „Result classes force the calling method to check for errors.”</li>
+<li>[F11] Flutter, Architecture recommendations — <a href="https://docs.flutter.dev/app-architecture/recommendations">https://docs.flutter.dev/app-architecture/recommendations</a> — „Command pattern”: „Commands prevent rendering errors in your app.”</li>
+<li>[F12] import_lint — <a href="https://pub.dev/packages/import_lint">https://pub.dev/packages/import_lint</a> — „defines import lint rules and report on lints found in Dart code.” (2.0.0, Dart ≥ 3.10, 150 pkt pub)</li>
+<li>[F13] lakos — <a href="https://pub.dev/packages/lakos">https://pub.dev/packages/lakos</a> — „exits with a non-zero exit code if a dependency cycle is detected.” (2.0.7, 160 pkt pub; repozytorium <a href="https://github.com/OlegAlexander/lakos">https://github.com/OlegAlexander/lakos</a>)</li>
+</ul>
+<h2 id="punkty-niezweryfikowane">Punkty niezweryfikowane</h2>
+<ul>
+<li>Sonda na Dart 3.12.2 (2026-10-27): <code>lakos --no-cycles-allowed</code> wykrył cykl (kod 5), ale w pierwszej próbie pominął
+importy względne w tej samej linii co deklaracja (z importami <code>package:</code> w osobnych liniach — policzył); przyczyny nie
+ustalono, stąd reguła lint <code>always_use_package_imports</code>. Kody wyjścia <code>dart analyze</code> pochodzą z sondy, nie z dokumentacji.</li>
+<li>Konfiguracja <code>domain_models_pure</code> z sekcji 11 nie była uruchomiona; postać komunikatu przeniesiona z sondy.</li>
+<li>Składnia <code>{data,ui}</code> w globach <code>import_lint</code> niesprawdzona (w przykładzie dwie osobne reguły).</li>
+<li>Kryterium „generowanie przez AI” nie zostało ocenione żadnym źródłem ani próbą.</li>
+<li>Narzędzie generowania typów Dart i TypeScript z JSON Schema nie zostało wybrane.</li>
+<li>Dokumentacja <code>idFromName</code>/<code>getByName</code> nie mówi wprost, że ta sama nazwa zawsze daje ten sam Durable Object.</li>
+<li>Liczby w scenariuszach jakości są przykładowe.</li>
+</ul>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/examples/offline-data-flutter.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill: user-communication</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="acceptance-review.html">acceptance-review</a></li><li><a href="architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="change-design.html">change-design</a></li><li><a href="designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="knowledge-authoring.html">knowledge-authoring</a></li><li><a href="lead-fork.html">lead-fork</a></li><li><a href="leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="product-architecture-design.html">product-architecture-design</a></li><li><a href="product-publication.html">product-publication</a></li><li><a href="product-showcase.html">product-showcase</a></li><li><a href="product-start.html">product-start</a></li><li><a href="product-takeover.html">product-takeover</a></li><li><a href="prototype-design.html">prototype-design</a></li><li><a href="prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="python-project-environment.html">python-project-environment</a></li><li><a href="requirement-elicitation.html">requirement-elicitation</a></li><li><a href="requirement-specification.html">requirement-specification</a></li><li><a href="task-acceptance.html">task-acceptance</a></li><li><a href="task-authoring.html">task-authoring</a></li><li><a href="task-delegation.html">task-delegation</a></li><li><a href="task-execution.html">task-execution</a></li><li><a href="task-plan-review.html">task-plan-review</a></li><li><a href="task-planning.html">task-planning</a></li><li><a href="task-process-audit.html">task-process-audit</a></li><li class="current"><a href="user-communication.html">user-communication</a></li><li><a href="visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="komunikacja-procesu-dla-odbiorcy">Komunikacja procesu dla odbiorcy</h1>
+<p>Dotyczy tekstu odczytywanego głosem; nie zmienia raportu, nazw plików ani danych technicznych.</p>
+<h2 id="kiedy-mówisz">Kiedy mówisz</h2>
+<table>
+<thead>
+<tr>
+<th>Kiedy</th>
+<th>Komunikat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lider zamyka zadanie (<code>close</code>)</td>
+<td>obowiązkowy: bez <code>--voice-text</code> narzędzie odrzuca zamknięcie</td>
+</tr>
+<tr>
+<td>Użytkownik ma coś zrobić: decyzja, zgoda, ocena gustu, działanie poza sesją</td>
+<td>obowiązkowy: <code>voice publish</code> do Użytkownika przed oddaniem tury</td>
+</tr>
+<tr>
+<td>Lider zleca zadanie (<code>start</code>); Wykonawca pyta (także o plan)</td>
+<td>zalecany, żeby Użytkownik słyszał postęp</td>
+</tr>
+<tr>
+<td>Kandydat i jego zwrot, wstrzymanie, wznowienie, anulowanie, projekt testów</td>
+<td>opcjonalny, gdy niesie nową informację</td>
+</tr>
+</tbody></table>
+<p>W zadaniu <code>PROC-*</code> Lider mówi do Użytkownika. Jedna sprawa to jeden komunikat: przy operacji mówisz jej
+<code>--voice-text</code>, bez osobnego <code>voice publish</code>. Po przyjęciu do kolejki pracujesz dalej. Kontrole w tle są ciche;
+proces nie mówi sam.</p>
+<h2 id="reguły">Reguły</h2>
+<ol>
+<li>Po polsku, krótkimi zdaniami, zrozumiale po samym odsłuchu.</li>
+<li>Tylko nowa, istotna informacja: co robisz albo ustaliłaś, dlaczego to ważne i — gdy ma sens — jak sprawdzisz
+rezultat. Nie „pracuję dalej”, tylko konkret.</li>
+<li>Zamiast identyfikatorów, ścieżek, nazw komend i testów, hashy i surowych błędów podajesz ich znaczenie po polsku
+(„uruchamiam test całej ścieżki użytkownika”, nie nazwę polecenia ani „E2E”).</li>
+<li>Tekst zaczyna się imieniem odbiorcy: <strong>„Zosiu,”</strong> do Wykonawcy, <strong>„Romanie,”</strong> do Lidera produktu, <strong>„Tomku,”</strong>
+do Użytkownika. Narzędzie imion nie dopisuje ani nie poprawia.</li>
+</ol>
+<h2 id="sens-komunikatu-dla-użytkownika">Sens komunikatu dla Użytkownika</h2>
+<p>Użytkownik świadomie słucha komunikacji Lidera z Zosią, aby rozumieć postęp
+pracy i decyzje. Nie skracaj jej do samych poleceń ani nie
+wyciszaj komunikatów między rolami. Każdy komunikat przekazuje zwięźle tylko te
+znaczenia, które pasują do sytuacji:</p>
+<ol>
+<li><strong>Etap zadania</strong> — powiedz, czy trwa planowanie, realizacja, kontrola,
+poprawka, blokada, wznowienie albo odbiór.</li>
+<li><strong>Poprawka</strong> — nazwij konkretną wadę rezultatu, jej skutek oraz następną
+pracę Zosi. Jeżeli dowody zadania potwierdzają, dlaczego wada nie została
+wcześniej wykryta, wyjaśnij to bezpośrednio Zosi: „Ty tego wcześniej nie
+wykryłaś, bo…”. Przyczynę przypisujesz Zosi tylko wtedy, gdy jest
+potwierdzona; inaczej powiedz, że przyczyna jest badana.</li>
+<li><strong>Pytanie albo przeszkoda</strong> — podaj sprawdzony fakt, jego wpływ na zadanie,
+dlaczego Zosia nie może sama podjąć decyzji oraz jakiej konkretnej decyzji,
+zmiany kontraktu lub dostępu potrzebuje od Romana.</li>
+<li><strong>Rezultat</strong> — powiedz, jaką wartość dostarczyła praca, co po niej działa
+albo jest dostępne, jakie najważniejsze dowody to potwierdzają i co jest
+gotowe do odbioru. Nazwa testu, liczba kontroli lub lista plików nie są
+samodzielnym opisem wartości.</li>
+</ol>
+<p>Komunikat pozostaje zwięzłą wypowiedzią, nie pełną diagnozą ani listą tych czterech punktów. Pełne przykłady
+poprawki, pytania, przeszkody i rezultatu: <a href="user-communication/reference/examples.html">examples.md</a>.</p>
+<h2 id="treść-według-operacji">Treść według operacji</h2>
+<ul>
+<li>Lider → Wykonawca, <code>start</code>: rezultat i wartość, granice, co praca ma rozstrzygnąć albo udowodnić; przy zmianie ramy
+albo modelu danych — że przed kodem Zosia pyta o plan.</li>
+<li>Lider → Użytkownik, <code>start</code> zadania <code>PROC-*</code>: zmiana procesu, jej wartość i co Użytkownik zauważy po niej.</li>
+<li>Wykonawca → Lider, <code>submit-candidate</code>: gotowość do odbioru, dostarczona wartość, co działa, najważniejsze dowody.</li>
+<li>Lider → Wykonawca, <code>return-candidate</code>: konkretna wada, jej skutek, niespełnione kryterium; potwierdzona przyczyna
+niewykrycia bezpośrednio do Zosi.</li>
+<li>Wykonawca → Lider, <code>request-lead-decision</code>: przedmiot pytania, sprawdzony fakt, wpływ, granica decyzji Zosi i
+potrzebna decyzja Romana (warianty tylko, gdy Roman ma między nimi wybrać); przy planie — kolejność pracy, dowody,
+ryzyka i co Roman ocenia; przy przeszkodzie — przeszkoda, jej wpływ i potrzebna interwencja.</li>
+<li>Lider → Wykonawca, <code>suspend</code> / <code>resume</code> / <code>cancel</code>: decyzja, powód i etap; przy wznowieniu co usunęło przeszkodę i
+następny oczekiwany rezultat; przy anulowaniu, że Zosia nie kontynuuje.</li>
+<li>Lider → Użytkownik, projekt testów (opcjonalnie, po zielonym <code>requirements design-check</code>): jednym zdaniem, co
+testy sprawdzą, ile przypadków brzegowych, jakie luki.</li>
+<li>Lider → Użytkownik, <code>close</code>: po faktycznym odbiorze dostarczona wartość, co działa i czym to potwierdzono.</li>
+<li>Lider → Użytkownik, prośba o odbiór (<code>voice publish</code>): jeden główny rezultat, jak go otworzyć, co się zmieniło,
+że działanie sprawdziłeś sam, i o co pytasz w sensie gustu (wygląd, odczucie, dźwięk, tempo); cropy, logi i testy
+to dowody, a odbiór dotyczy działającej aplikacji, nie samych cropów.</li>
+</ul>
+<p>Przykład: „Romanie, poprawię zmianę odsłuchiwanego głosu: najpierw zatrzymam poprzednie odtwarzanie, potem
+rozpocznę nowe. Sprawdzę szybkie kliknięcia i ponowne wybranie tego samego głosu.”</p>
+<h2 id="terminologia">Terminologia</h2>
+<p>Przed komunikatem czytasz obie listy: terminy ogólne w <a href="user-communication/reference/general-terms.html">general-terms.md</a> i terminy
+procesu niżej. Terminu spoza list najpierw opisujesz funkcją po polsku. Nazwę techniczną bez dobrego polskiego
+odpowiednika zapisujesz fonetycznie dla polskiego głosu (<code>voice profile</code> → „vojs profajl”, <code>commit</code> → „komit”,
+<code>max-width</code> → „maks łidt”); utrwalone użycia (<code>skill</code>, <code>designer</code>, <code>Software Factory</code>) zostają. To wyjątek odsłuchu:
+w tekście pisanym nazwy komponentów i wzorców są angielskie (<code>process/docs/roles/common.md</code>).</p>
+<h2 id="terminy-procesu">Terminy procesu</h2>
+<p>Ta sekcja jest generowana z właścicielskich definicji terminów. Nie edytuj jej ręcznie.</p>
+<table>
+<thead>
+<tr>
+<th>Angielska nazwa w kodzie</th>
+<th>Polska nazwa procesu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>application-background-session</code></td>
+<td>Sesja ręczna w tle</td>
+</tr>
+<tr>
+<td><code>application-build-preparation</code></td>
+<td>Przygotowanie artefaktu aplikacji</td>
+</tr>
+<tr>
+<td><code>application-data-mode</code></td>
+<td>Tryb danych aplikacji</td>
+</tr>
+<tr>
+<td><code>application-e2e-scenario</code></td>
+<td>Scenariusz E2E aplikacji</td>
+</tr>
+<tr>
+<td><code>backlog</code></td>
+<td>Backlog</td>
+</tr>
+<tr>
+<td><code>capture-comparison-receipt</code></td>
+<td>Potwierdzenie porównywalności zrzutów</td>
+</tr>
+<tr>
+<td><code>capture-manifest</code></td>
+<td>Manifest zrzutu weryfikacyjnego</td>
+</tr>
+<tr>
+<td><code>code-map</code></td>
+<td>Mapa kodu</td>
+</tr>
+<tr>
+<td><code>code-quality-history</code></td>
+<td>Historia jakości kodu</td>
+</tr>
+<tr>
+<td><code>command-handle</code></td>
+<td>Uchwyt komendy</td>
+</tr>
+<tr>
+<td><code>component-capture</code></td>
+<td>Zrzut komponentu</td>
+</tr>
+<tr>
+<td><code>cost-ledger</code></td>
+<td>Rejestr kosztu</td>
+</tr>
+<tr>
+<td><code>coverage-report</code></td>
+<td>Raport pokrycia</td>
+</tr>
+<tr>
+<td><code>data-model-change</code></td>
+<td>Zmiana kluczowa modelu danych</td>
+</tr>
+<tr>
+<td><code>derived-documentation</code></td>
+<td>Artefakt pochodny</td>
+</tr>
+<tr>
+<td><code>direct-evidence</code></td>
+<td>Dowód bezpośredni</td>
+</tr>
+<tr>
+<td><code>executor</code></td>
+<td>Wykonawca</td>
+</tr>
+<tr>
+<td><code>external-blocker</code></td>
+<td>Przeszkoda zewnętrzna</td>
+</tr>
+<tr>
+<td><code>external-designer</code></td>
+<td>Designer zewnętrzny</td>
+</tr>
+<tr>
+<td><code>first-pass-rate</code></td>
+<td>Odsetek przyjętych za pierwszym razem</td>
+</tr>
+<tr>
+<td><code>full-capture</code></td>
+<td>Pełny zrzut weryfikacyjny całego ekranu</td>
+</tr>
+<tr>
+<td><code>hypothesis</code></td>
+<td>Hipoteza</td>
+</tr>
+<tr>
+<td><code>image-provenance</code></td>
+<td>Plik pochodzenia obrazu</td>
+</tr>
+<tr>
+<td><code>import-cycle</code></td>
+<td>Cykl importów</td>
+</tr>
+<tr>
+<td><code>indirect-evidence</code></td>
+<td>Dowód pośredni</td>
+</tr>
+<tr>
+<td><code>instruction-eval</code></td>
+<td>Eval instrukcji</td>
+</tr>
+<tr>
+<td><code>lead-prototype-design</code></td>
+<td>Projekt Lidera</td>
+</tr>
+<tr>
+<td><code>leader-directory</code></td>
+<td>Katalog Liderów</td>
+</tr>
+<tr>
+<td><code>llm-agent</code></td>
+<td>Konkretny agent LLM</td>
+</tr>
+<tr>
+<td><code>mechanism-owner</code></td>
+<td>Właściciel mechanizmu</td>
+</tr>
+<tr>
+<td><code>observation</code></td>
+<td>Obserwacja</td>
+</tr>
+<tr>
+<td><code>paid-services-consent</code></td>
+<td>Zgoda na koszt</td>
+</tr>
+<tr>
+<td><code>process-audit-report</code></td>
+<td>Raport audytu procesu</td>
+</tr>
+<tr>
+<td><code>process-lead</code></td>
+<td>Lider procesu</td>
+</tr>
+<tr>
+<td><code>process-local-state</code></td>
+<td>Lokalny stan procesu</td>
+</tr>
+<tr>
+<td><code>process-role</code></td>
+<td>Rola w procesie</td>
+</tr>
+<tr>
+<td><code>process-tools</code></td>
+<td>Narzędzia procesu</td>
+</tr>
+<tr>
+<td><code>product-lead</code></td>
+<td>Lider produktu</td>
+</tr>
+<tr>
+<td><code>product-norm</code></td>
+<td>Norma produktu (cel)</td>
+</tr>
+<tr>
+<td><code>product-note</code></td>
+<td>Uwaga produktu</td>
+</tr>
+<tr>
+<td><code>product-operation</code></td>
+<td>Operacja produktu</td>
+</tr>
+<tr>
+<td><code>product-process-configuration</code></td>
+<td>Deklaracja procesu produktu</td>
+</tr>
+<tr>
+<td><code>product-representative</code></td>
+<td>Reprezentant produktu</td>
+</tr>
+<tr>
+<td><code>reference-target</code></td>
+<td>Target referencyjny</td>
+</tr>
+<tr>
+<td><code>requirements-configuration</code></td>
+<td>Konfiguracja wymagań</td>
+</tr>
+<tr>
+<td><code>self-test-scope</code></td>
+<td>Reguły testów procesu</td>
+</tr>
+<tr>
+<td><code>shortcut-marker</code></td>
+<td>Znacznik shortcut</td>
+</tr>
+<tr>
+<td><code>task</code></td>
+<td>Zadanie procesu</td>
+</tr>
+<tr>
+<td><code>task-acceptance</code></td>
+<td>Odbiór zadania</td>
+</tr>
+<tr>
+<td><code>task-acceptance-criterion</code></td>
+<td>Kryterium odbioru zadania</td>
+</tr>
+<tr>
+<td><code>task-candidate</code></td>
+<td>Zgłoszony rezultat wykonania zadania do odbioru</td>
+</tr>
+<tr>
+<td><code>task-check</code></td>
+<td>Kontrola kontraktowa</td>
+</tr>
+<tr>
+<td><code>task-check-receipt</code></td>
+<td>Potwierdzenie kontroli</td>
+</tr>
+<tr>
+<td><code>task-context</code></td>
+<td>Aktywny kontekst zadania</td>
+</tr>
+<tr>
+<td><code>task-contract</code></td>
+<td>Kontrakt zadania</td>
+</tr>
+<tr>
+<td><code>task-execution-plan</code></td>
+<td>Plan wykonania zadania</td>
+</tr>
+<tr>
+<td><code>task-state</code></td>
+<td>Stan zadania</td>
+</tr>
+<tr>
+<td><code>technology-adapter</code></td>
+<td>Adapter technologii procesu</td>
+</tr>
+<tr>
+<td><code>technology-capability</code></td>
+<td>Zdolność technologii</td>
+</tr>
+<tr>
+<td><code>telemetry-actor</code></td>
+<td>Aktor telemetryczny</td>
+</tr>
+<tr>
+<td><code>telemetry-actor-id</code></td>
+<td>Identyfikator aktora telemetrycznego</td>
+</tr>
+<tr>
+<td><code>telemetry-audit-scope</code></td>
+<td>Zakres telemetrii audytu</td>
+</tr>
+<tr>
+<td><code>telemetry-audit-snapshot</code></td>
+<td>Migawka telemetrii audytu</td>
+</tr>
+<tr>
+<td><code>telemetry-event</code></td>
+<td>Zdarzenie telemetryczne</td>
+</tr>
+<tr>
+<td><code>telemetry-tool-observation</code></td>
+<td>Obserwacja wywołania narzędzia</td>
+</tr>
+<tr>
+<td><code>telemetry-work-category</code></td>
+<td>Kategoria pracy</td>
+</tr>
+<tr>
+<td><code>temporary-data</code></td>
+<td>Dane tymczasowe produktu</td>
+</tr>
+<tr>
+<td><code>tool-invocation</code></td>
+<td>Wywołanie narzędzia</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>Użytkownik</td>
+</tr>
+<tr>
+<td><code>user-acceptance</code></td>
+<td>Akceptacja użytkownika</td>
+</tr>
+<tr>
+<td><code>user-view</code></td>
+<td>Widok dla Użytkownika</td>
+</tr>
+<tr>
+<td><code>visual-review</code></td>
+<td>Ręczny przegląd wizualny</td>
+</tr>
+<tr>
+<td><code>voice-message</code></td>
+<td>Komunikat głosowy</td>
+</tr>
+</tbody></table>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/user-communication/SKILL.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

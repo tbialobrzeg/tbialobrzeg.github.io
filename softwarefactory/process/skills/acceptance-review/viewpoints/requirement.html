@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>acceptance-review: viewpoints/requirement</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="punkt-widzenia-wymaganie-i-projekt-testów">Punkt widzenia: wymaganie i projekt testów</h1>
+<p>Pytanie: czy kandydat spełnia zatwierdzone wymaganie, a testy naprawdę
+sprawdzają jego kryteria?</p>
+<h2 id="fakty">Fakty</h2>
+<ul>
+<li><code>process requirements trace --catalog-file requirements/test-catalog.json</code>
+(luki w powiązaniach);</li>
+<li><code>process requirements design-check --requirements-file requirements/requirements.json --requirement &lt;ID&gt;</code>;</li>
+<li>zapisany wynik bramek zadania (<code>task show</code>: <code>gates</code>) i raport <code>requirements run</code>.</li>
+</ul>
+<p>Zadanie z klasą „import bez zmiany zachowania” (Q870) nie ma jeszcze wymagań
+ani katalogu testów: normą jest zachowanie commitu źródła, a dowodem testy
+źródła uruchomione portem <code>test</code>, które przechodzą tak jak w źródle.</p>
+<h2 id="co-sprawdzasz">Co sprawdzasz</h2>
+<ol>
+<li>Każde kryterium wymagania ma przypadek w projekcie testów i podłączony
+test, a <code>trace</code> nie pokazuje testu wymagania zadania w <code>stale_cases</code>
+(przypadek zmieniony od odcisku albo bez odcisku, Q820–Q823) inaczej niż
+dla testów, które Wykonawca napisał albo przepisał w tym zadaniu. Taki test
+(Q932) sprawdzasz: wejście, akcja i asercja realizują bieżącą treść
+zaprojektowanego przypadku. Wymień je w raporcie; odcisk zapisuje komplet
+przyjęć bieżącej próby (requirement i architecture) bez zwrotu, więc
+przyjmujesz tylko wtedy, gdy każdy z nich realizuje bieżący przypadek. Gdy wiele przypadków zmieniło
+tekst mechanicznie (ta sama zamiana nazwy albo formatu), nie oceniasz
+każdego osobno: sprawdzasz w diffie wymagań, że każda zmiana jest tą samą
+zamianą, i na próbce testów, że realizują nowy tekst; w raporcie podajesz
+wzorzec zamiany (Q984).
+Zmiana spoza wzorca idzie do listy testów do osobnej oceny.</li>
+<li>Test sprawdza <code>expected</code> z przypadku, a nie to, co robi implementacja:
+asercja odpowiada skutkowi opisanemu w kryterium.</li>
+<li>Przypadki brzegowe z kryteriów mają własne testy.</li>
+<li>Diff nie zmienia zachowania poza zakresem wymagania.</li>
+<li>Żaden test wymagań nie został osłabiony (usunięta asercja, poluzowany
+warunek, pominięty przypadek).</li>
+<li>Diff nie unieważnia zdania wymagania ani projektu testów (kryterium,
+<code>input</code>, <code>expected</code>) o elementach, które zmienia. Przeszukaj
+<code>requirements/requirements.json</code> po nazwach zmienianych plików, narzędzi,
+komponentów i zachowań. Zdanie, które po zmianie jest nieprawdziwe, jest
+ustaleniem <em>Must</em> z cytatem i plikiem diffu, także gdy jego test dalej
+przechodzi. Przykład: diff dodaje linter, a <code>expected</code> mówi „produkt nie
+ma lintera”. Zdanie wymagania albo projektu testów zmienione w diffie
+oceniasz też listą „Czego nie ma w wymaganiu” skilla <code>requirement-specification</code> (<code>reference/what-requirement-excludes.md</code>); naruszenie to ustalenie <em>Should</em> z
+cytatem.</li>
+<li>Każde ryzyko z sekcji „Ryzyka odbioru” specyfikacji ma pokrycie, które
+rzeczywiście je sprawdza (Q1001): wskazane kryterium albo przypadek testu
+obejmuje akcję i skutek tego ryzyka, a jego test jest w kandydacie.
+Pokrycie, które tylko nazywa ryzyko bez tej akcji, jest ustaleniem <em>Must</em>.
+Pozycja <code>akceptujemy: &lt;powód&gt;</code> nie wymaga testu: sprawdzasz, że powód
+wskazuje decyzję Użytkownika albo regułę procesu.</li>
+</ol>
+<h2 id="zadanie-procesu-proc-">Zadanie procesu (<code>PROC-*</code>)</h2>
+<p>Wymaganiem jest kontrakt zadania (<code>task show</code>: <code>acceptance_criteria</code>), a
+produktem — repozytorium procesu. Nie ma katalogu wymagań; zamiast faktów
+powyżej:</p>
+<ol>
+<li>Każde kryterium kontraktu ma dowód w kandydacie (<code>candidate.criteria</code>) i
+test, który padłby bez zmiany.</li>
+<li>Diff względem HEAD (<code>git diff HEAD</code>, nowe pliki z <code>git status</code>) nie zmienia
+zachowania poza zakresem kontraktu. Porównaj zachowanie przed i po
+zmianie na konkretnych przypadkach: wersję HEAD możesz odczytać przez
+<code>git show HEAD:&lt;ścieżka&gt;</code> do <code>tmp/</code> repozytorium procesu i uruchomić obie
+wersje funkcji w <code>python3</code>. Regresja (coś, co HEAD robił dobrze, a nowa
+wersja źle) jest ustaleniem z dowodem w postaci wejścia i obu wyników.</li>
+<li>Dokumentacja i skille opisujące zmienione zachowanie mówią to samo co kod;
+dokumentacja pochodna jest aktualna (zapisany wynik <code>process-tests</code>
+zawiera testy świeżości generatora).</li>
+<li>Zapisany wynik kontroli pochodzi z bieżącej wersji plików (czas wyniku
+późniejszy niż ostatnia zmiana pliku z diffu).</li>
+</ol>
+<h2 id="przykład">Przykład</h2>
+<ul>
+<li><strong>Dobrze:</strong> kryterium „trzy błędne hasła w 10 minut blokują konto”; test
+wykonuje trzy logowania w 9 minut i sprawdza komunikat blokady, a drugi test
+sprawdza, że w 11 minut blokady nie ma.</li>
+<li><strong>Źle:</strong> test sprawdza tylko, że licznik prób rośnie, a sam stan blokady nie
+jest asertowany. Ustalenie: kryterium bez dowodu, <code>test/lock_test.dart:42</code>.</li>
+</ul>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/acceptance-review/viewpoints/requirement.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

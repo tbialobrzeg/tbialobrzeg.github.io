@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: reference/architectures/layered-architecture</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../../acceptance-review.html">acceptance-review</a></li><li><a href="../../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../../change-design.html">change-design</a></li><li><a href="../../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../../lead-fork.html">lead-fork</a></li><li><a href="../../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../../product-publication.html">product-publication</a></li><li><a href="../../../product-showcase.html">product-showcase</a></li><li><a href="../../../product-start.html">product-start</a></li><li><a href="../../../product-takeover.html">product-takeover</a></li><li><a href="../../../prototype-design.html">prototype-design</a></li><li><a href="../../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../../python-project-environment.html">python-project-environment</a></li><li><a href="../../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../../requirement-specification.html">requirement-specification</a></li><li><a href="../../../task-acceptance.html">task-acceptance</a></li><li><a href="../../../task-authoring.html">task-authoring</a></li><li><a href="../../../task-delegation.html">task-delegation</a></li><li><a href="../../../task-execution.html">task-execution</a></li><li><a href="../../../task-plan-review.html">task-plan-review</a></li><li><a href="../../../task-planning.html">task-planning</a></li><li><a href="../../../task-process-audit.html">task-process-audit</a></li><li><a href="../../../user-communication.html">user-communication</a></li><li><a href="../../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="layered-architecture-architektura-warstwowa">Layered architecture (architektura warstwowa)</h1>
+<p><strong>Poziom:</strong> kontrakt komponentu albo system — podział kodu na warstwy
+odpowiedzialności.</p>
+<p><strong>Czym jest z zewnątrz:</strong> kod dzieli się na warstwy (layers) ułożone jedna
+nad drugą, każda z jedną odpowiedzialnością. Warstwa wyższa korzysta z
+niższej; niższa nigdy z wyższej. Kontrakt między dwiema warstwami określa
+warstwa niższa, a wyższa się do niego dopasowuje i mówi jej pojęciami. W
+wariancie <strong>zamkniętym</strong> warstwa woła tylko warstwę bezpośrednio pod sobą; w
+<strong>otwartym</strong> — dowolną niższą. Przykład: prezentacja → logika biznesowa →
+dostęp do danych; gdy warstwą niższą jest baza SQL, kontrakt mówi pojęciami
+SQL (tabele, wiersze, zapytania).</p>
+<p><strong>Warunki konieczne:</strong></p>
+<ul>
+<li>Zależności biegną tylko w dół; warstwa niższa nie zna wyższej.</li>
+<li>Kontrakt między warstwami określa warstwa niższa.</li>
+<li>Każda warstwa ma jedną, nazwaną odpowiedzialność.</li>
+<li>Wybrany wariant (zamknięty albo otwarty) obowiązuje jawnie; w zamkniętym
+żadne wywołanie nie przeskakuje warstwy.</li>
+</ul>
+<p><strong>Co jest dowolne:</strong> liczba i nazwy warstw; czy warstwy działają w jednym
+procesie, czy w osobnych warstwach fizycznych (<em>tiers</em>) na różnych maszynach;
+komunikacja między warstwami fizycznymi (wywołanie albo kolejka).</p>
+<p><strong>Podobne podejścia i co je odróżnia:</strong></p>
+<ul>
+<li>Jeśli kontrakt określa aplikacja według swojej potrzeby, a warstwa
+techniczna go realizuje (zależność odwrócona do środka) — to
+<a href="ports-and-adapters.html">ports and adapters</a>, nie klasyczne warstwy.
+Porównanie obu na wspólnym scenariuszu jest we wpisie ports and adapters.
+Przykład: w warstwach kontrakt zapisu określa warstwa dostępu do danych, a
+logika go importuje; w portach i adapterach kontrakt <code>save(note)</code> określa
+aplikacja, a moduły iPhone&#39;a i przeglądarki go implementują.</li>
+<li><em>Layer</em> to podział logiczny, <em>tier</em> to fizyczne rozdzielenie na maszyny;
+kilka warstw może działać w jednej warstwie fizycznej. Pomylenie ich miesza
+architekturę kodu z topologią wdrożenia.</li>
+<li>Jeśli warstwa pośrednia tylko przekazuje żądania dalej (same operacje
+zapisu i odczytu), dokłada opóźnienie bez wartości — to znak, że podział
+nie odpowiada odpowiedzialnościom.</li>
+</ul>
+<p><strong>Typowe realizacje:</strong> pakiety albo katalogi w jednej aplikacji; aplikacja
+trójwarstwowa (front, serwer aplikacji, baza danych).</p>
+<p><strong>Źródła:</strong> Microsoft Azure Architecture Center, <em>N-tier architecture style</em>,
+<a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier">https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier</a>
+— warstwy logiczne i fizyczne, „A higher layer can use services in a lower
+layer, but a lower layer can&#39;t use services in a higher layer”, warstwy
+zamknięte i otwarte, warstwa pośrednia z samymi operacjami CRUD jako problem.</p>
+<p><strong>Punkty niezweryfikowane:</strong> zasada „kontrakt określa warstwa niższa” to
+wniosek z reguły zależności w dół (wyższa warstwa używa interfejsu niższej),
+uzgodniony z Tomaszem (Q203); źródło nie formułuje jej wprost.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/reference/architectures/layered-architecture.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

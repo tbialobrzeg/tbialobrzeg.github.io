@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: examples/offline-data-ts-tauri</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="przykład-osobista-lista-zadań-offline-z-synchronizacją--podejście-a-typescript--react--tauri-2">Przykład: osobista lista zadań offline z synchronizacją — podejście A (TypeScript + React + Tauri 2)</h1>
+<p><strong>Spis treści</strong></p>
+<ul>
+<li><a href="#1-natura-produktu-i-scenariusze-jako%C5%9Bci-w">1. Natura produktu i scenariusze jakości [W]</a></li>
+<li><a href="#2-koncepcje-architektury-w">2. Koncepcje architektury [W]</a></li>
+<li><a href="#3-wsp%C3%B3lny-j%C4%99zyk-w">3. Wspólny język [W]</a></li>
+<li><a href="#4-model-domeny-w-w-tre%C5%9Bci-typy-w-notacji-typescript-jako-zapisie-neutralnym">4. Model domeny [W w treści; typy w notacji TypeScript jako zapisie neutralnym]</a></li>
+<li><a href="#5-model-stanu-w">5. Model stanu [W]</a></li>
+<li><a href="#6-zmiana-stanu-w">6. Zmiana stanu [W]</a></li>
+<li><a href="#technologia-product-start-krok-3">Technologia (product-start, krok 3)</a></li>
+<li><a href="#7-komponenty-logiki-f-w-nazwach-w-w-rolach">7. Komponenty logiki [F w nazwach, W w rolach]</a></li>
+<li><a href="#9-uk%C5%82ad-kodu-i-jednostki-wdro%C5%BCenia-f">9. Układ kodu i jednostki wdrożenia [F]</a></li>
+<li><a href="#11-regu%C5%82y-zale%C5%BCno%C5%9Bci-i-zakazy-f">11. Reguły zależności i zakazy [F]</a></li>
+<li><a href="#13-projekt-zmiany-termin-zadania-dueon">13. Projekt zmiany: termin zadania (<code>dueOn</code>)</a></li>
+<li><a href="#%C5%BAr%C3%B3d%C5%82a-sprawdzone-27102026-przyk%C5%82ad-nie-przeszed%C5%82-implementacji">Źródła (sprawdzone 27.10.2026; przykład nie przeszedł implementacji)</a></li>
+<li><a href="#punkty-niezweryfikowane">Punkty niezweryfikowane</a></li>
+</ul>
+<p>Przykład syntetyczny. Pokazuje <strong>metodę</strong> skilla <code>product-architecture-design</code>, nie gotową architekturę do skopiowania.
+Oznaczenia: <strong>[W]</strong> — wynika z natury produktu (to samo w podejściu B, Flutter); <strong>[F]</strong> — wynika tylko z mechanizmów
+technologii (porównanie A i B: tabela „Co wspólne, co z frameworka” w <code>offline-data-flutter.md</code>). <code>[S…]</code>, <code>[T…]</code> —
+źródła na końcu. Numery sekcji jak w kanonicznym spisie treści; pominięte w przykładzie: 8, 10, 12, 14, 15.</p>
+<h2 id="1-natura-produktu-i-scenariusze-jakości-w">1. Natura produktu i scenariusze jakości [W]</h2>
+<p>Jedna osoba prowadzi listę zadań na kilku urządzeniach. Każda zmiana działa bez sieci; urządzenia uzgadniają stan, gdy
+sieć wraca. Poza zakresem: współdzielenie list z innymi osobami, załączniki, wyszukiwanie pełnotekstowe. Cechy:</p>
+<ul>
+<li><strong>Praca bez sieci jest normą, nie awarią</strong> (najważniejsza). Kopia na urządzeniu jest główna, serwer — wtórna [S1].</li>
+<li><strong>Współbieżność bez współpracy</strong> (najważniejsza). Jedna osoba, ale dwa urządzenia mogą zmienić to samo zadanie offline;
+konflikt powstaje tylko przy tej samej właściwości tego samego obiektu [S2].</li>
+<li><strong>Cztery platformy z wymagań: web, macOS, iOS, Android</strong> (najważniejsza). Zapis lokalny zależy od platformy.</li>
+<li><strong>Mało danych, proste wartości.</strong> Setki–tysiące zadań, pola skalarne (tytuł, „zrobione”).</li>
+<li>Rozważone i nieistotne: uprawnienia (jedna osoba), duże wolumeny, koszt wywołań.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kontekst</th>
+<th>Bodziec</th>
+<th>Reakcja</th>
+<th>Metryka</th>
+<th>Priorytet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>QA1</td>
+<td>urządzenie bez sieci</td>
+<td>użytkownik dodaje albo zmienia zadanie, potem zabija aplikację</td>
+<td>zmiana widoczna od razu i przetrwa restart</td>
+<td>&lt; 100 ms do widoku; 0 utraconych zmian</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>QA2</td>
+<td>dwa urządzenia offline zmieniły to samo zadanie</td>
+<td>oba wracają do sieci</td>
+<td>oba pokazują identyczny stan; różne pola — obie zmiany zostają</td>
+<td>zbieżność po ≤ 2 cyklach synchronizacji każdego urządzenia</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>QA3</td>
+<td>oba urządzenia online</td>
+<td>zmiana na A</td>
+<td>widoczna na B bez ręcznego odświeżania</td>
+<td>p95 &lt; 5 s</td>
+<td>średni</td>
+</tr>
+<tr>
+<td>QA4 (zmiana)</td>
+<td>autor</td>
+<td>dodaje nowe pole zadania (np. termin)</td>
+<td>silnik synchronizacji bez zmian</td>
+<td>0 zmian w silniku synchronizacji; po 1 migracji lokalnej i serwerowej</td>
+<td>wysoki</td>
+</tr>
+</tbody></table>
+<h2 id="2-koncepcje-architektury-w">2. Koncepcje architektury [W]</h2>
+<p><strong>Całość jednym zdaniem:</strong> lokalna baza jako źródło prawdy z dziennikiem zmian (outbox), synchronizowana z jednym
+koordynatorem na użytkownika na serwerze.</p>
+<table>
+<thead>
+<tr>
+<th>Koncepcja</th>
+<th>Dlaczego (scenariusz)</th>
+<th>Źródło</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>local-first</strong>: interfejs czyta i pisze tylko lokalną bazę</td>
+<td>QA1</td>
+<td>[S1], [S3]</td>
+</tr>
+<tr>
+<td><strong>zapis leniwy z dziennikiem zmian (outbox)</strong>: zmiana i wpis do kolejki w jednej transakcji lokalnej</td>
+<td>QA1: zmiana nie ginie przy braku sieci</td>
+<td>[S4]</td>
+</tr>
+<tr>
+<td><strong>synchronizacja hybrydowa</strong>: pobieranie od kursora rewizji + powiadomienie z serwera, że dane są nieaktualne</td>
+<td>QA3 bez ciągłego odpytywania; QA2 po długim offline</td>
+<td>[S5]</td>
+</tr>
+<tr>
+<td><strong>ostatni zapis wygrywa (LWW) per pole</strong>, porządek = kolejność przyjęcia przez serwer</td>
+<td>QA2; pola skalarne</td>
+<td>[S6]</td>
+</tr>
+<tr>
+<td><strong>Repository</strong> nad lokalną bazą</td>
+<td>domena nie zna magazynu</td>
+<td>[S7]</td>
+</tr>
+<tr>
+<td><strong>jeden koordynator na użytkownika</strong> (serwer jako osobna jednostka wdrożenia): jednostka koordynacji = dane jednej osoby</td>
+<td>QA2: jeden punkt porządkowania zmian; QA3: powiadomienia</td>
+<td>[S9]</td>
+</tr>
+<tr>
+<td><strong>Ports and Adapters</strong> dla zapisu lokalnego, gdy platformy zapisują różnie</td>
+<td>cecha „cztery platformy”</td>
+<td>skill, etap 3</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Wariant odrzucony</th>
+<th>Dlaczego nie</th>
+<th>Wrócić, gdy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CRDT (np. Automerge)</td>
+<td>rozwiązuje scalanie współbieżnych edycji struktur [S2]; tu jedna osoba i pola skalarne — LWW per pole wystarcza, CRDT dodałby format i bibliotekę bez scenariusza</td>
+<td>pojawi się pole wymagające scalania tekstu (np. wspólne notatki)</td>
+</tr>
+<tr>
+<td>zapis tylko online</td>
+<td>przewodnik Androida zaleca go dla transakcji „near real time” (sekcja „Online-only writes”) [S4]; łamie QA1</td>
+<td>nigdy przy QA1</td>
+</tr>
+<tr>
+<td>LWW według zegara urządzenia</td>
+<td>[S6] opisuje znaczniki czasu urządzeń; zegary urządzeń się rozjeżdżają, porządek serwera jest pewniejszy</td>
+<td>zabraknie serwera jako punktu porządkowania</td>
+</tr>
+<tr>
+<td>jeden globalny koordynator</td>
+<td>antywzorzec „global singleton” [S9]</td>
+<td>nigdy; współdzielenie list zmieniłoby jednostkę koordynacji na listę, nie na całość</td>
+</tr>
+</tbody></table>
+<h2 id="3-wspólny-język-w">3. Wspólny język [W]</h2>
+<table>
+<thead>
+<tr>
+<th>Pojęcie</th>
+<th>Nazwa w kodzie</th>
+<th>Znaczenie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>zadanie</td>
+<td><code>Task</code></td>
+<td>jedna pozycja listy z tytułem i stanem „zrobione”</td>
+</tr>
+<tr>
+<td>zmiana zadania</td>
+<td><code>TaskChange</code></td>
+<td>niezmienny fakt: jedno pole jednego zadania ustawione na urządzeniu</td>
+</tr>
+<tr>
+<td>zmiana przyjęta</td>
+<td><code>AcceptedChange</code></td>
+<td>zmiana z rewizją nadaną przez serwer</td>
+</tr>
+<tr>
+<td>rewizja</td>
+<td><code>Revision</code></td>
+<td>numer porządkowy zmian jednej osoby; decyduje w LWW</td>
+</tr>
+<tr>
+<td>nagrobek (tombstone)</td>
+<td><code>deleted</code></td>
+<td>trwały znak usunięcia; wygrywa z późniejszymi zmianami</td>
+</tr>
+<tr>
+<td>dziennik zmian (outbox)</td>
+<td><code>pending_changes</code></td>
+<td>zmiany zapisane lokalnie, jeszcze nieprzyjęte przez serwer</td>
+</tr>
+<tr>
+<td>kursor; wypchnięcie / pobranie</td>
+<td><code>sync_cursor</code>; <code>push</code> / <code>pull</code></td>
+<td>ostatnia pobrana rewizja; wysłanie outboxu / pobranie zmian od kursora</td>
+</tr>
+<tr>
+<td>koordynator użytkownika</td>
+<td>— (nazwa klasy w sekcji 7)</td>
+<td>serwerowy punkt porządkujący zmiany jednej osoby (realizacja w sekcji 7)</td>
+</tr>
+</tbody></table>
+<h2 id="4-model-domeny-w-w-treści-typy-w-notacji-typescript-jako-zapisie-neutralnym">4. Model domeny [W w treści; typy w notacji TypeScript jako zapisie neutralnym]</h2>
+<p><code>Task</code> to encja (tożsamość trwa przez zmiany); <code>TaskChange</code> to Value Object (niezmienny fakt). Identyfikatory powstają na
+urządzeniu, bo zadanie musi istnieć offline (QA1).</p>
+<pre><code class="language-ts">type TaskId = string; type DeviceId = string;  // UUID z urządzenia
+type ChangeId = string;  // UUID; klucz idempotencji przy ponownym wysłaniu
+type Revision = number;  // numer nadany przez koordynatora użytkownika; porządek LWW
+type TaskField =
+  | { readonly field: &#39;title&#39;; readonly value: string }   // 1–500 znaków po przycięciu
+  | { readonly field: &#39;done&#39;; readonly value: boolean }
+  | { readonly field: &#39;deleted&#39;; readonly value: true };  // nagrobek (tombstone)
+interface TaskChange { readonly changeId: ChangeId; readonly taskId: TaskId; readonly deviceId: DeviceId; readonly set: TaskField }
+interface AcceptedChange extends TaskChange { readonly revision: Revision }
+interface Task { readonly id: TaskId; readonly title: string; readonly done: boolean; readonly deleted: boolean }
+// reguła domeny: zadanie powstaje z pierwszej zmiany &#39;title&#39;; usunięcie jest ostateczne
+function applyChange(task: Task | undefined, change: TaskChange): Task | undefined { /* … */ }
+const example: AcceptedChange = { changeId: &#39;c-7f3a&#39;, taskId: &#39;t-91b2&#39;, deviceId: &#39;mac-1&#39;, set: { field: &#39;done&#39;, value: true }, revision: 42 };
+</code></pre>
+<p>Przypadek brzegowy: A usuwa zadanie, B offline zmienia jego tytuł i wysyła później → nagrobek wygrywa z każdą późniejszą
+zmianą (w tym przykładzie przyjęta decyzja produktu; bez niej usunięte zadania „wracałyby”).</p>
+<h2 id="5-model-stanu-w">5. Model stanu [W]</h2>
+<table>
+<thead>
+<tr>
+<th>Stan</th>
+<th>Właściciel</th>
+<th>Trwałość, magazyn</th>
+<th>Źródło prawdy</th>
+<th>Po restarcie</th>
+<th>Uszkodzenie</th>
+<th>Współbieżność</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tasks</code> lokalne</td>
+<td><code>TaskRepository</code></td>
+<td>trwały, lokalna baza</td>
+<td>dla interfejsu tego urządzenia [S3]</td>
+<td>wczytane</td>
+<td>reset bazy + pełne pobranie od rewizji 0; giną tylko niewysłane zmiany (komunikat)</td>
+<td>jedna transakcja na akcję</td>
+</tr>
+<tr>
+<td><code>pending_changes</code> (outbox)</td>
+<td><code>TaskRepository</code></td>
+<td>trwały, ta sama baza</td>
+<td>zmiany jeszcze nieprzyjęte przez serwer</td>
+<td>wysyłane ponownie (idempotentne po <code>changeId</code>)</td>
+<td>jw.</td>
+<td>usuwane dopiero po potwierdzeniu albo przeniesieniu do kwarantanny</td>
+</tr>
+<tr>
+<td><code>rejected_changes</code> (kwarantanna)</td>
+<td><code>TaskRepository</code></td>
+<td>trwały, ta sama baza</td>
+<td>zmiany trwale odrzucone przez serwer (<code>ProtocolInvalid</code>), tylko do diagnozy</td>
+<td>wczytane; nie są wysyłane</td>
+<td>jw. (reset bazy je usuwa)</td>
+<td>zapis w transakcji z usunięciem z outboxu</td>
+</tr>
+<tr>
+<td><code>sync_cursor</code></td>
+<td><code>SyncEngine</code></td>
+<td>trwały, ta sama baza</td>
+<td>ostatnia pobrana <code>Revision</code> i wersja protokołu, przy której ją pobrano</td>
+<td>wczytany; brak → 0; wyższa wersja protokołu klienta niż zapisana → 0 (pełne pobranie)</td>
+<td>→ 0</td>
+<td>zapis w transakcji z zastosowaniem zmian</td>
+</tr>
+<tr>
+<td>dziennik zmian + <code>tasks</code> serwera</td>
+<td>koordynator użytkownika</td>
+<td>trwały, baza serwera</td>
+<td><strong>porządek zmian</strong> i stan zbieżny</td>
+<td>trwa</td>
+<td>odtworzenie z kopii zapasowej serwera</td>
+<td>jeden koordynator przetwarza zmiany po kolei</td>
+</tr>
+<tr>
+<td>stan widoku (filtr, edycja)</td>
+<td>interfejs</td>
+<td>pamięć</td>
+<td>—</td>
+<td>domyślny</td>
+<td>nie dotyczy</td>
+<td>nie dotyczy</td>
+</tr>
+</tbody></table>
+<p>Wersja formatu: lokalnie numerowane migracje schematu; na serwerze <code>schema_version</code> w bazie koordynatora, migracja przy
+jego starcie (realizacja w sekcji 7).</p>
+<h2 id="6-zmiana-stanu-w">6. Zmiana stanu [W]</h2>
+<table>
+<thead>
+<tr>
+<th>Zdarzenie / akcja</th>
+<th>Kto wytwarza</th>
+<th>Kto reaguje i co zmienia (granica transakcji)</th>
+<th>Błąd → punkt powrotu</th>
+<th>Idempotencja</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>addTask</code>, <code>renameTask</code>, <code>toggleDone</code>, <code>deleteTask</code></td>
+<td>użytkownik (interfejs)</td>
+<td><code>TaskService</code>: jedna transakcja lokalna — <code>applyChange</code> na <code>tasks</code> + wpis do <code>pending_changes</code> [S4]; potem <code>TaskStore</code> (widok) i <code>SyncEngine</code> (sync 1 s po zapisie)</td>
+<td><code>TitleInvalid</code> → formularz z wpisanym tekstem i komunikatem, nic nie zapisane</td>
+<td>nowy <code>changeId</code> na akcję</td>
+</tr>
+<tr>
+<td><code>sync</code></td>
+<td><code>SyncEngine</code> (start, powrót sieci, powiadomienie, 1 s po zapisie)</td>
+<td><code>TaskRepository</code>: push wysyła outbox, usuwa potwierdzone; pull — zmiany od kursora, pomija pola z oczekującą zmianą lokalną i zmiany nieznanego pola, przesuwa kursor — w jednej transakcji</td>
+<td>sieć → zmiana zostaje w outboxie, lista pokazuje stan lokalny, ponowienie z wykładniczym opóźnieniem</td>
+<td>tak</td>
+</tr>
+<tr>
+<td><code>push</code></td>
+<td><code>SyncEngine</code></td>
+<td>koordynator użytkownika: jedna transakcja — każda zmiana walidowana osobno; znany <code>changeId</code> → zwrot starej rewizji; nowy → <code>revision++</code>, zapis, zastosowanie; błędna → <code>ProtocolInvalid</code> dla jej <code>changeId</code>, pozostałe przyjęte</td>
+<td><code>ProtocolInvalid</code> (trwały, ponowienie nic nie zmieni) → <code>TaskRepository</code> w jednej transakcji przenosi zmianę z outboxu do <code>rejected_changes</code>, wpis w dzienniku; push pozostałych zmian trwa, potem pełne pobranie od kursora 0</td>
+<td>tak</td>
+</tr>
+<tr>
+<td><code>headRevision</code></td>
+<td>koordynator → pozostałe połączenia użytkownika</td>
+<td><code>SyncEngine</code> pozostałych urządzeń: tylko sygnał „pobierz” [S5]</td>
+<td>—</td>
+<td>tak</td>
+</tr>
+</tbody></table>
+<p>Pominięcie pól z oczekującą zmianą lokalną jest zgodne z LWW serwera: zmiana lokalna dotrze później, więc i tak wygra.
+Uszkodzona baza lokalna → punkt powrotu: lista po pełnym pobraniu z komunikatem o utraconych niewysłanych zmianach.
+Zmiana w kwarantannie → punkt powrotu: lista po pełnym pobraniu, w której pole ma znowu wartość z serwera (zmiana nie
+jest już oczekująca, więc pull jej nie pomija), i komunikat „Nie udało się zapisać zmiany zadania «…»; przywrócono
+poprzednią wartość”; pozostałe zmiany zostały wysłane.</p>
+<p><strong>Zgodność protokołu (od wersji 1).</strong> Każde żądanie push i pull niesie wersję protokołu klienta. Walidator odpowiedzi
+pull w <code>sync-protocol</code> (używa go klient) od pierwszej wersji przepuszcza zmianę z nieznanym <code>field</code> jako zmianę do
+pominięcia: klient jej nie stosuje, a kursor przesuwa się za nią. Po aktualizacji klienta do wyższej wersji protokołu
+<code>SyncEngine</code> widzi wersję wyższą niż zapisana przy kursorze i pobiera od kursora 0 (sekcja 5), więc pominięte zmiany
+wracają. Wybrane zamiast wstrzymywania kursora przez serwer, bo kursor jest jedną liczbą: serwer nie przesunie go za
+późniejsze znane zmiany bez przeskoczenia nieznanej, więc starszy klient utknąłby na pierwszej zmianie nowego pola, a
+jednorazowe pełne pobranie setek–tysięcy zadań jest tanie. Przed aktualizacją starszy klient nie nadpisze nowego pola,
+bo LWW działa per pole. Walidator żądania push (używa go Worker) jest ścisły: nieznany albo błędny wariant →
+<code>ProtocolInvalid</code>.</p>
+<h2 id="technologia-product-start-krok-3">Technologia (product-start, krok 3)</h2>
+<p>Kryteria: jedna baza kodu, generowanie przez AI, dojrzałe narzędzia, jedno rozwiązanie na podejście. Podejście A:
+TypeScript + React + Tauri 2 na urządzeniach, Cloudflare Workers z Durable Objects na serwerze. Mechanizmy technologii dopiero od sekcji 7.</p>
+<ul>
+<li><strong>Jedna baza kodu:</strong> desktop i telefony z jednego pakietu React w Tauri; <strong>Tauri nie buduje wersji web</strong> — web to ten sam
+pakiet w przeglądarce z innym zapisem lokalnym [T6], [T7]. Serwer w tym samym języku (wspólny pakiet protokołu).</li>
+<li><strong>Dojrzałe narzędzia:</strong> Tauri 2.0 stabilne od 2.10.2024 [T1]; zespół pisał, że można budować „production ready mobile
+applications” [T2], ale nie jest „completely happy about the developer experience”, a na mobile nie działają wszystkie
+oficjalne pluginy [T1]. Plugin SQL: ✅ dla iOS i Androida [T4]. Na 27.10.2026 w <code>tauri-apps/tauri</code> otwartych 44
+zgłoszeń <code>platform: iOS</code> i 91 <code>platform: Android</code> (GitHub search); ostatnie wydanie <code>tauri-cli-v2.12.4</code> z 21.10.2026.
+Budowa iOS wymaga macOS i Xcode [T5]. Wniosek: desktop dojrzały; mobile z ryzykiem (pluginy, DX, Rust w zespole) —
+przed decyzją próba na fizycznych urządzeniach.</li>
+<li><strong>Generowanie przez AI:</strong> niesprawdzone w tym przykładzie (punkty niezweryfikowane).</li>
+<li><strong>Jedno rozwiązanie na potrzebę:</strong> zapis — plugin SQL Tauri [T3] i SQLite WASM/OPFS [T7] (dwa adaptery jednego portu);
+obserwacja stanu — <code>useSyncExternalStore</code> [T8]; zależności — dependency-cruiser [T9]; serwer — jeden Durable Object na
+użytkownika: „per-user or per-customer SQL state”, „global ordering of requests and storage operations” [S8],
+obiekt jednowątkowy [S14].</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Odrzucona technologia serwera</th>
+<th>Dlaczego nie</th>
+<th>Wrócić, gdy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D1 jako jedna baza wszystkich użytkowników</td>
+<td>baza D1 jest „inherently single-threaded, and processes queries one at a time” [S10]; D1 celuje w dane relacyjne [S8]; brak WebSocket do powiadomień — Durable Object i tak byłby potrzebny</td>
+<td>potrzebne będą zapytania przez dane wielu użytkowników (poza zakresem MVP)</td>
+</tr>
+<tr>
+<td>jeden globalny Durable Object</td>
+<td>antywzorzec „global singleton” [S9]</td>
+<td>nigdy (jak w sekcji 2)</td>
+</tr>
+</tbody></table>
+<h2 id="7-komponenty-logiki-f-w-nazwach-w-w-rolach">7. Komponenty logiki [F w nazwach, W w rolach]</h2>
+<table>
+<thead>
+<tr>
+<th>Komponent</th>
+<th>Odpowiedzialność</th>
+<th>Test usunięcia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>domain/task.ts</code></td>
+<td>reguły zadania: tworzenie, LWW pola, nagrobek</td>
+<td>bez niego te same reguły powtórzyłyby <code>TaskService</code>, <code>SyncEngine</code> i serwer</td>
+</tr>
+<tr>
+<td><code>packages/sync-protocol</code></td>
+<td>typy i walidacja push/pull/powiadomień, wspólne dla klienta i Workera; walidator odpowiedzi pull tolerancyjny (nieznany <code>field</code> → zmiana do pominięcia), walidator żądania push ścisły (sekcja 6)</td>
+<td>bez niego klient i Worker rozjechałyby się w kontrakcie (jeden język = jedno źródło)</td>
+</tr>
+<tr>
+<td><code>TaskRepository</code></td>
+<td>Repository [S7] nad <code>LocalStore</code>: zadania, outbox, kwarantanna, kursor; mapowanie wierszy bazy na typy domeny i serializacja <code>TaskChange</code> w outboxie</td>
+<td>bez niego SQL trafiłby do serwisów i interfejsu</td>
+</tr>
+<tr>
+<td><code>LocalStore</code> (port) + <code>TauriSqlStore</code>, <code>OpfsSqliteStore</code></td>
+<td>transakcje SQL na platformie [T3], [T7]; dwa adaptery = dwie realne platformy zapisu; migracje z unikalnym numerem wersji [T3], w OPFS ta sama lista</td>
+<td>bez portu warunki „Tauri czy przeglądarka” w każdym zapytaniu</td>
+</tr>
+<tr>
+<td><code>TaskService</code></td>
+<td>akcje użytkownika → jedna transakcja lokalna</td>
+<td>bez niego każdy ekran sam pilnowałby zapisu do dwóch tabel (QA1)</td>
+</tr>
+<tr>
+<td><code>TaskStore</code></td>
+<td>obserwowalny odczyt dla Reacta (<code>subscribe</code>, <code>getSnapshot</code>) [T8]</td>
+<td>bez niego komponenty odpytywałyby bazę same</td>
+</tr>
+<tr>
+<td><code>SyncEngine</code> + <code>HttpSyncClient</code></td>
+<td>push/pull/kursor, ponowienia, gniazdo powiadomień</td>
+<td>bez niego synchronizacja rozlałaby się po interfejsie; <code>HttpSyncClient</code> bez portu — jeden adapter, testy na lokalnym Workerze</td>
+</tr>
+<tr>
+<td><code>main.tsx</code></td>
+<td>punkt startowy: <code>isTauri()</code> [T6] wybiera adapter, łączy resztę</td>
+<td>jedyne miejsce wyboru platformy</td>
+</tr>
+<tr>
+<td><code>worker/index.ts</code></td>
+<td>uwierzytelnienie, <code>env.USER_SYNC.getByName(userId)</code> [S13]</td>
+<td>bez niego klient adresowałby obiekty sam</td>
+</tr>
+<tr>
+<td><code>worker/user-sync-object.ts</code></td>
+<td>koordynator użytkownika: dziennik zmian, rewizje, LWW, gniazda; push w <code>transactionSync</code> („If callback() throws an exception, the transaction will be rolled back.”), PITR [S11]; WebSocket z hibernacją [S12]</td>
+<td>bez niego nie ma jednego porządku zmian (QA2)</td>
+</tr>
+</tbody></table>
+<p>Interfejs kluczowego komponentu w kontekście — <code>packages/app/src/app/task-service.ts</code>; woła go interfejs
+(<code>ui/screens/TaskListScreen.tsx</code>), tworzy <code>main.tsx</code>:</p>
+<pre><code class="language-ts">export type ActionResult =
+  | { kind: &#39;ok&#39;; task: Task }
+  | { kind: &#39;failed&#39;; error: &#39;TitleInvalid&#39; | &#39;TaskNotFound&#39; };   // nic nie zapisano; TaskNotFound: zadanie usunięte w międzyczasie przez synchronizację (błąd środowiska, nie programisty)
+
+export class TaskService {
+  constructor(repository: TaskRepository, deviceId: DeviceId, onLocalWrite: () =&gt; void);  // onLocalWrite: TaskStore + SyncEngine
+  addTask(title: string): Promise&lt;ActionResult&gt;;
+  renameTask(id: TaskId, title: string): Promise&lt;ActionResult&gt;;
+  toggleDone(id: TaskId): Promise&lt;ActionResult&gt;;
+  deleteTask(id: TaskId): Promise&lt;ActionResult&gt;;
+}  // niezmiennik: `tasks` i `pending_changes` w jednej transakcji LocalStore albo wcale; błąd bazy → odrzucona Promise
+// użycie w TaskListScreen.tsx
+const result = await taskService.renameTask(&#39;t-91b2&#39;, draftTitle);
+if (result.kind === &#39;failed&#39;) showFieldError(result.error);   // punkt powrotu: formularz z wpisanym tekstem
+</code></pre>
+<h2 id="9-układ-kodu-i-jednostki-wdrożenia-f">9. Układ kodu i jednostki wdrożenia [F]</h2>
+<p>Dwie jednostki wdrożenia: aplikacja (<code>packages/app</code>, Tauri i przeglądarka) i serwer (<code>worker/</code>); kontrakt w
+<code>packages/sync-protocol</code>. Reguła miejsca: reguły zadania w <code>packages/app/src/domain/</code>, akcje i obserwowalny odczyt w
+<code>app/</code>, <code>TaskRepository</code> i port <code>LocalStore</code> w <code>storage/</code> (<code>task-repository.ts</code>, <code>local-store.ts</code>), adaptery bazy obok
+(<code>tauri-sql-store.ts</code>, <code>opfs-sqlite-store.ts</code>), synchronizacja w <code>sync/</code>, ekrany w <code>ui/</code>, punkt startowy
+<code>packages/app/src/main.tsx</code>.</p>
+<h2 id="11-reguły-zależności-i-zakazy-f">11. Reguły zależności i zakazy [F]</h2>
+<p>Kierunek: <code>ui → app (TaskService, TaskStore) → domain</code>; <code>app → storage/task-repository.ts</code>;
+<code>sync → domain, sync-protocol, storage/task-repository.ts</code> (pull i push idą przez <code>TaskRepository</code>, jak w sekcji 6);
+adaptery <code>LocalStore</code> tylko z <code>main.tsx</code>.
+Reguła: <strong>domena nie zna Reacta, Tauri, bazy ani synchronizacji</strong>. Narzędzie: dependency-cruiser [T9].</p>
+<pre><code class="language-js">// .dependency-cruiser.cjs (fragment forbidden)
+{ name: &#39;domain-is-pure&#39;, severity: &#39;error&#39;,
+  from: { path: &#39;^packages/app/src/domain/&#39; },
+  to:   { path: &#39;^packages/app/src/(ui|sync|storage)/|node_modules/(react|@tauri-apps)/&#39; } },
+{ name: &#39;no-circular&#39;, severity: &#39;error&#39;, from: {}, to: { circular: true } },
+</code></pre>
+<p>Naruszenie: <code>packages/app/src/domain/task.ts</code> importuje <code>storage/tauri-sql-store.ts</code>, żeby zapisać zadanie → <code>depcruise</code>
+kończy się błędem reguły <code>domain-is-pure</code> dla tej krawędzi; poprawnie: zapis w <code>TaskRepository</code>.</p>
+<h2 id="13-projekt-zmiany-termin-zadania-dueon">13. Projekt zmiany: termin zadania (<code>dueOn</code>)</h2>
+<ol>
+<li><strong>Klasyfikacja: w ramie.</strong> Wymóg: QA4 (scenariusz zmiany) i LWW per pole → rozumowanie: nowe pole istniejącego bytu
+<code>Task</code>, bez zmiany jego kategorii i niezmienników (nagrobek, tworzenie z <code>title</code>) → wzorzec: nowy wariant <code>TaskField</code>,
+nie nowy mechanizm → przykład poniżej. Zmiana modelu danych wymaga zgody Tomasza (zapisanej przy zamknięciu zadania).</li>
+<li><strong>Domena</strong> (dzień kalendarzowy bez strefy czasowej):<pre><code class="language-ts">type LocalDate = string;  // &#39;YYYY-MM-DD&#39;; Task dostaje `readonly dueOn: LocalDate | null`
+// przed: { id: &#39;t-91b2&#39;, title: &#39;Kupić mleko&#39;, done: false, deleted: false }
+// po:    { id: &#39;t-91b2&#39;, title: &#39;Kupić mleko&#39;, done: false, deleted: false, dueOn: &#39;2026-11-03&#39; }
+type TaskField = /* … dotychczasowe warianty … */ | { readonly field: &#39;dueOn&#39;; readonly value: LocalDate | null };
+const change: TaskChange = { changeId: &#39;c-80e1&#39;, taskId: &#39;t-91b2&#39;, deviceId: &#39;mac-1&#39;, set: { field: &#39;dueOn&#39;, value: &#39;2026-11-03&#39; } };
+</code></pre>
+</li>
+<li><strong>Zdarzenia i przepływ.</strong> Wymóg: tabela akcji z sekcji 6 → nowa akcja użytkownika <code>setDueOn</code> tego samego rodzaju co
+<code>renameTask</code>: wytwarza interfejs, reaguje <code>TaskService</code> (jedna transakcja: <code>tasks</code> + outbox), potem <code>TaskStore</code> i
+<code>SyncEngine</code>; push/pull bez zmian. Błąd <code>DueOnInvalid</code> → punkt powrotu jak przy <code>TitleInvalid</code>. Zgodność wstecz
+daje mechanizm ramy „Zgodność protokołu (od wersji 1)” z sekcji 6, nie ta zmiana: <code>dueOn</code> podnosi wersję protokołu
+z 1 do 2; klient w wersji 1 pomija zmiany <code>dueOn</code> w pull, a po aktualizacji pobiera od kursora 0 (sekcja 5).</li>
+<li><strong>Pliki i interfejsy.</strong> Wymóg: reguła miejsca (sekcja 9) → wzorzec akcji <code>TaskService</code> (sekcja 7):
+<code>domain/task.ts</code> — wariant <code>dueOn</code>, obsługa w <code>applyChange</code>; <code>sync-protocol</code> — walidacja wariantu, wersja protokołu
+1 → 2; <code>app/task-service.ts</code> — <code>setDueOn(id: TaskId, dueOn: LocalDate | null): Promise&lt;ActionResult&gt;</code> i rozszerzony
+typ <code>ActionResult</code>: <code>{ kind: &#39;failed&#39;; error: &#39;TitleInvalid&#39; | &#39;TaskNotFound&#39; | &#39;DueOnInvalid&#39; }</code>; <code>storage/</code> — migracja v2
+(<code>ALTER TABLE tasks ADD COLUMN due_on TEXT</code>) [T3], ta sama w OPFS; <code>storage/task-repository.ts</code> — mapowanie
+kolumny <code>due_on</code> ↔ <code>Task.dueOn</code> (<code>NULL</code> ↔ <code>null</code>) przy odczycie i zapisie wiersza <code>tasks</code> oraz serializacja i
+odczyt wariantu <code>dueOn</code> zmiany <code>TaskChange</code> w <code>pending_changes</code>; <code>worker/user-sync-object.ts</code> — <code>schema_version</code> 2;
+<code>ui/</code> — pole terminu w formularzu. <code>sync/</code> bez zmian — metryka QA4 spełniona.</li>
+<li><strong>Testy.</strong> Domena: <code>applyChange</code> ustawia i czyści <code>dueOn</code>, nagrobek wygrywa z późniejszym <code>dueOn</code>; dwie zmiany <code>dueOn</code>
+— wygrywa wyższa rewizja (QA2). Protokół: odrzuca <code>&#39;2026-13-40&#39;</code>. Migracja v1 → v2 zachowuje zadania. Zgodność: klient
+bez wariantu <code>dueOn</code> pomija go w pull i nie zmienia innych pól; walidator pull przepuszcza nieznany wariant, walidator
+push go odrzuca (<code>ProtocolInvalid</code>). Aktualizacja klienta: klient w wersji protokołu 1 pobiera zmianę <code>dueOn</code> (pomija
+ją, kursor rośnie); po aktualizacji do wersji 2 pierwszy <code>sync</code> pobiera od kursora 0 i zadanie ma <code>dueOn</code>, a zmiany z
+outboxu zostają i są wysyłane. QA4: diff zmiany nie dotyka <code>sync/</code>. Pole wymagające
+scalania tekstu (np. wspólne notatki) byłoby zmianą ramy (CRDT, warunek powrotu z sekcji 2).</li>
+</ol>
+<h2 id="źródła-sprawdzone-27102026-przykład-nie-przeszedł-implementacji">Źródła (sprawdzone 27.10.2026; przykład nie przeszedł implementacji)</h2>
+<ul>
+<li>[S1] Kleppmann i in., „Local-first software”, Ink &amp; Switch — <a href="https://www.inkandswitch.com/essay/local-first/">https://www.inkandswitch.com/essay/local-first/</a> — „Seven ideals for local-first software”: „Servers still exist, but they hold secondary copies of your data…”</li>
+<li>[S2] tamże — „Findings”: „Conflicts arise only if users concurrently modify the same property of the same object”.</li>
+<li>[S3] Android, „Build an offline-first app” — <a href="https://developer.android.com/topic/architecture/data-layer/offline-first">https://developer.android.com/topic/architecture/data-layer/offline-first</a> — „The local data source”: „The local data source is the canonical source of truth for the app.”</li>
+<li>[S4] tamże — „Write strategies › Lazy writes”: „Write to the local data source first, then queue the write”.</li>
+<li>[S5] tamże — „Push-based synchronization”: „relies on notifications from the server to alert it when that data is stale.” (wariant łączony: „Hybrid synchronization”)</li>
+<li>[S6] tamże — „Conflict resolution › Last write wins”: „For mobile apps, a common approach is &quot;last write wins.&quot;”</li>
+<li>[S7] M. Fowler, PoEAA, Repository — <a href="https://martinfowler.com/eaaCatalog/repository.html">https://martinfowler.com/eaaCatalog/repository.html</a> — „Mediates between the domain and data mapping layers using a collection-like interface”.</li>
+<li>[S8] Cloudflare, Storage options — <a href="https://developers.cloudflare.com/workers/platform/storage-options/">https://developers.cloudflare.com/workers/platform/storage-options/</a> — „SQL database options”: Durable Objects dla „per-user or per-customer SQL state”, „global ordering of requests and storage operations”.</li>
+<li>[S9] Cloudflare, Rules of Durable Objects — <a href="https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/">https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/</a> — „Create one Durable Object per logical unit that needs coordination.”</li>
+<li>[S10] Cloudflare D1, Limits — <a href="https://developers.cloudflare.com/d1/platform/limits/">https://developers.cloudflare.com/d1/platform/limits/</a> — „inherently single-threaded, and processes queries one at a time.”</li>
+<li>[S11] Cloudflare, SQLite-backed Durable Object Storage API — <a href="https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/">https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/</a> — <code>transactionSync</code>: „If callback() throws an exception, the transaction will be rolled back.”; sekcja PITR.</li>
+<li>[S12] Cloudflare, Durable Objects WebSockets — <a href="https://developers.cloudflare.com/durable-objects/best-practices/websockets/">https://developers.cloudflare.com/durable-objects/best-practices/websockets/</a> — „Why use Hibernation?”: „Billable Duration (GB-s) charges do not accrue during hibernation.”</li>
+<li>[S13] Cloudflare, Durable Object Namespace — <a href="https://developers.cloudflare.com/durable-objects/api/namespace/">https://developers.cloudflare.com/durable-objects/api/namespace/</a> — <code>getByName</code>: „obtains a DurableObjectStub from a provided name”.</li>
+<li>[S14] Cloudflare, What are Durable Objects? — <a href="https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/">https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/</a> — „Durable Objects are single-threaded and cooperatively multi-tasked”.</li>
+<li>[T1] Tauri 2.0 Stable Release (2.10.2024) — <a href="https://v2.tauri.app/blog/tauri-20/">https://v2.tauri.app/blog/tauri-20/</a> — „On mobile not all of the official plugins are supported.”</li>
+<li>[T2] Tauri 2.0 Release Candidate — <a href="https://v2.tauri.app/blog/tauri-2-0-0-release-candidate/">https://v2.tauri.app/blog/tauri-2-0-0-release-candidate/</a> — „The Road to Stable and Beyond”: „can develop production ready mobile applications with Tauri NOW”.</li>
+<li>[T3] Tauri, SQL plugin — <a href="https://v2.tauri.app/plugin/sql/">https://v2.tauri.app/plugin/sql/</a> — „Migrations”: „Each migration must have a unique version number.”</li>
+<li>[T4] tauri-apps/plugins-workspace, README (tabela platform) — <a href="https://github.com/tauri-apps/plugins-workspace">https://github.com/tauri-apps/plugins-workspace</a> — wiersz <code>sql</code>: ✅ Win/Mac/Lin/iOS/Android.</li>
+<li>[T5] Tauri, Prerequisites — <a href="https://v2.tauri.app/start/prerequisites/">https://v2.tauri.app/start/prerequisites/</a> — „Configure for Mobile Targets › iOS”: „iOS development requires Xcode and is only available on macOS.”</li>
+<li>[T6] Tauri JS API, <code>core.isTauri</code> — <a href="https://v2.tauri.app/reference/javascript/api/namespacecore/">https://v2.tauri.app/reference/javascript/api/namespacecore/</a> — „Checks whether the code is running inside a Tauri webview.”</li>
+<li>[T7] SQLite WASM, Persistent storage — <a href="https://sqlite.org/wasm/doc/trunk/persistence.md">https://sqlite.org/wasm/doc/trunk/persistence.md</a> — „OPFS is only available in Worker-thread contexts, not the main UI thread.”</li>
+<li>[T8] React, <code>useSyncExternalStore</code> — <a href="https://react.dev/reference/react/useSyncExternalStore">https://react.dev/reference/react/useSyncExternalStore</a> — „lets you subscribe to an external store.”</li>
+<li>[T9] dependency-cruiser — <a href="https://github.com/sverweij/dependency-cruiser">https://github.com/sverweij/dependency-cruiser</a> — „Validate and visualize dependencies. Your rules.” (npm 18.7.0, publikacja 23.10.2026)</li>
+</ul>
+<h2 id="punkty-niezweryfikowane">Punkty niezweryfikowane</h2>
+<ul>
+<li>Dojrzałość Tauri 2 na iOS i Androidzie (stan 2026-10-27; dane w bloku „Technologia”): przed wyborem podejścia dla
+telefonów obowiązkowa próba na fizycznych urządzeniach (<code>product-start</code>).</li>
+<li>Kryterium „generowanie przez AI” nie zostało ocenione żadnym źródłem ani próbą.</li>
+<li>Tabela platform na stronie pluginów Tauri nieczytelna; użyto README plugins-workspace.</li>
+<li>Dokumentacja <code>idFromName</code>/<code>getByName</code> nie mówi wprost, że ta sama nazwa zawsze daje ten sam Durable Object.</li>
+<li>Konfiguracja dependency-cruiser nie była uruchomiona; dokładna treść komunikatu <code>depcruise</code> niesprawdzona.</li>
+<li>Nagrobek (usunięcie ostateczne) to decyzja przyjęta w tym wymyślonym
+produkcie; w prawdziwym produkcie wymaga decyzji właściciela.</li>
+<li>Liczby w scenariuszach jakości są przykładowe.</li>
+</ul>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/examples/offline-data-ts-tauri.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

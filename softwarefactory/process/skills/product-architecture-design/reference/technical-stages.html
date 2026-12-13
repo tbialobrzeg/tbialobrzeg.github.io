@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: reference/technical-stages</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="etapy-części-technicznej-712-i-narzędzia-procesu">Etapy części technicznej (7–12) i narzędzia procesu</h1>
+<p><strong>Spis treści</strong></p>
+<ul>
+<li><a href="#etap-7-typy-w-plikach-technologii">Etap 7: typy w plikach technologii</a></li>
+<li><a href="#etap-8-komponenty">Etap 8: komponenty</a></li>
+<li><a href="#etap-9-uk%C5%82ad-kodu-i-jednostki-wdro%C5%BCenia">Etap 9: układ kodu i jednostki wdrożenia</a></li>
+<li><a href="#etap-10-wzorce-implementacji">Etap 10: wzorce implementacji</a></li>
+<li><a href="#etap-11-zale%C5%BCno%C5%9Bci-i-zakazy">Etap 11: zależności i zakazy</a></li>
+<li><a href="#etap-12-testy-i-projektowanie-zmian">Etap 12: testy i projektowanie zmian</a></li>
+<li><a href="#model-danych-i-narz%C4%99dzia-procesu">Model danych i narzędzia procesu</a></li>
+</ul>
+<p>Plik pomocniczy części technicznej skilla <code>product-architecture-design</code>. Rejestr
+decyzji opisuje <code>reference/decision-record.md</code>, sekcje warunkowe
+<code>reference/conditional-sections.md</code>, sprawdzenie zasad bazowych
+<code>reference/base-principles.md</code>.</p>
+<h2 id="etap-7-typy-w-plikach-technologii">Etap 7: typy w plikach technologii</h2>
+<p>Wynik trafia do sekcji 4–5. Model z etapów 5–6 zapisujesz jako realne pliki
+technologii (np. interfejsy TypeScript, klasy Dart) w folderze modelu
+(domyślnie <code>source/model/</code>, etap 9).</p>
+<p><strong>Model danych</strong> to każdy istotny model aplikacji: typy domeny rdzenia i typy
+innego komponentu, który przechowuje stan trwały albo jego format (np.
+trwałość); lokalny stan interfejsu nie jest modelem danych. Gdy model leży w
+kilku komponentach, każdy ma własny folder modelu, a wszystkie wymienia lista w
+polu <code>layout.data_model</code> (etap 9).</p>
+<p>W sekcjach 4–5 dokumentu zastępujesz notację neutralną kodem w języku produktu
+i podajesz ścieżki tych plików. Pokazujesz Tomaszowi ich treść z przykładowymi
+danymi. Zgodę utrwala commit: pierwszy model commitujesz przy wspólnym
+zatwierdzeniu wymagań i architektury (<code>product-start</code>, krok 6), a zmianę ramy —
+po zgodzie Tomasza na tę zmianę.</p>
+<h2 id="etap-8-komponenty">Etap 8: komponenty</h2>
+<p>Wynik trafia do sekcji 7–8. Dla każdego komponentu: nazwa, rola według
+koncepcji (rola to kategoria, nie komponent: „model” to rola, a komponent to
+nazwa typu albo modułu), wpis katalogu z zewnątrz i w
+środku, odpowiedzialność jednym zdaniem i <strong>interfejs</strong>: sygnatury,
+niezmienniki, kolejność wywołań, tryby błędów — pokazany w kontekście (plik,
+kto woła, przykład wywołania).</p>
+<p><strong>Katalog komponentów domeny i backendu</strong> (<code>architecture/components.json</code>,
+część ramy; plan software factory 2.1, Q1028) jest jedynym źródłem pól
+maszynowych komponentu:</p>
+<pre><code class="language-json">{&quot;schema_version&quot;: 1, &quot;components&quot;: [
+ {&quot;id&quot;: &quot;score-store&quot;, &quot;layer&quot;: &quot;app&quot;, &quot;paths&quot;: [&quot;source/app/score-store.ts&quot;],
+  &quot;interface&quot;: &quot;source/app/score-store.ts: ScoreStore.current()&quot;,
+  &quot;tests&quot;: [&quot;source/app/score-store.test.ts&quot;], &quot;users&quot;: [&quot;ui&quot;]}]}
+</code></pre>
+<p>Katalog obejmuje cały kod w <code>source/</code>: komponent domeny i backendu ma własny
+wpis, a warstwa widoków może mieć jeden wpis z globem (np. <code>source/ui/**</code>).
+<code>paths</code> to globy względem repozytorium, <code>users</code> — id komponentów albo warstw,
+które mogą go używać (dziś tylko sprawdzane; regułę zależności daje narzędzie
+produktu, sekcja 11). Tabela komponentów w sekcjach 7–8 podaje id z katalogu,
+odpowiedzialność i uzasadnienie, bez kopii ścieżek, interfejsu i testów;
+opis interfejsu w kontekście (wyżej) odsyła do pliku po id komponentu. Bramka
+<code>architecture</code> w <code>task gates</code> ostrzega (nie blokuje) o nowym pliku kodu spoza
+<code>paths</code> wszystkich komponentów, poza zadaniem z klasyfikacją inną niż „w ramie” (np. „zmiana ramy”); zadanie „w ramie” nie zmienia katalogu (Q761). Katalog komponentów UI
+z prototypu to osobny katalog.</p>
+<p><strong>Test usunięcia.</strong> Gdyby komponent usunąć, czy złożoność zniknęłaby (zbędna
+warstwa), czy rozlała się po wołających (komponent zostaje)?</p>
+<p><strong>Reguła dwóch adapterów.</strong> Port wymaga dwóch adapterów albo scenariusza
+zmiany, który nazywa drugi. Atrapa testowa liczy się jako drugi adapter tylko
+dla usługi zewnętrznej, zawodnej albo płatnej, której testy z sekcji 12 nie
+mogą używać naprawdę; abstrakcja zalecana przez oficjalną architekturę
+frameworka jest jego mechanizmem, nie portem.</p>
+<p>Mechanizm frameworka (np. React, <code>useSyncExternalStore</code>, <code>ChangeNotifier</code>)
+opisujesz według jego dokumentacji i architektury, bez własnych kombinacji, i
+oddzielasz od własnych komponentów.</p>
+<p>Interfejs zewnętrzny opisujesz jako kontrakt: UI (komponenty widoku, dane,
+które czytają, i zdarzenia, które wysyłają), API (kontrakt maszynowy, błędy,
+wersjonowanie), CLI, integracje przychodzące. Sposób budowania UI z prototypu
+opisuje proces (<code>designer-prototype-collaboration</code>,
+<code>visual-capture-comparison</code>); powiązanie ekranów i elementów prototypu z
+komponentami należy do kontraktu zadania, nie do dokumentu architektury.
+Dokument opisuje tylko to, co specyficzne dla produktu.</p>
+<p>Dla kluczowego interfejsu możesz zlecić 2–3 subagentom radykalnie różne
+warianty i przedstawić jedną rekomendację z porównaniem.</p>
+<h2 id="etap-9-układ-kodu-i-jednostki-wdrożenia">Etap 9: układ kodu i jednostki wdrożenia</h2>
+<p>Wynik trafia do sekcji 9: pakiety i katalogi z ich komponentami, jednostki
+wdrożenia i sposób komunikacji, <strong>reguła miejsca</strong> (gdzie powstaje nowy
+element danego rodzaju) i tabela, w którym pliku leży każdy element użyty w
+przykładach kodu. Plik dłuższy niż 400 linii jest sygnałem, który zgłasza
+<code>architecture check</code> (sekcja „Model danych i narzędzia procesu”).</p>
+<p>Układ zaczyna się od normy produktu:</p>
+<ul>
+<li>cały kod w <code>source/</code>, w nim foldery nazwane według roli w produkcie (domena
+przed technologią, nazwy angielskie i opisowe);</li>
+<li>model danych w <code>source/model/</code>; inny folder albo listę folderów (np. model
+rdzenia i model trwałości) wskazuje pole <code>layout.data_model</code> w
+<code>process/technology-commands-adapters.json</code>; plik jest porównywany po pełnej
+ścieżce, a przeniesienie pliku albo folderu modelu nie jest zmianą modelu;</li>
+<li>testy jednostkowe obok kodu, testy wymagań w <code>tests/&lt;wymaganie&gt;/</code>;</li>
+<li>adaptery komend procesu w <code>process/adapters/</code>.</li>
+</ul>
+<p>Przykład: <code>examples/sumlands.md</code>, „Układ folderów”.</p>
+<h2 id="etap-10-wzorce-implementacji">Etap 10: wzorce implementacji</h2>
+<p>Wynik trafia do sekcji 10: dla każdego rodzaju elementu jeden wzorzec z
+łańcuchem i przykładem w języku technologii. Przykład jest kodem, który
+Wykonawca skopiuje — musi się kompilować w myślach i obsługiwać przypadki
+brzegowe z sekcji 4.</p>
+<h2 id="etap-11-zależności-i-zakazy">Etap 11: zależności i zakazy</h2>
+<p>Wynik trafia do sekcji 11: tabela <em>z</em> | <em>do</em> | dozwolone albo zakazane |
+sposób sprawdzenia.</p>
+<ul>
+<li>Importy sprawdza narzędzie (np. dependency-cruiser dla TypeScript,
+import_lint i lakos dla Darta, import-linter dla Pythona); kontrakt między
+jednostkami wdrożenia — test kontraktu. Bez narzędzia — zapisany powód
+kontroli ręcznej.</li>
+<li>Gdy narzędzie sprawdza tylko część reguły, sposób sprawdzenia to
+„przybliżenie: &lt;narzędzie i co sprawdza&gt;; całość — przegląd jakościowy”
+(skill <code>architecture-conformance-review</code>). Przykład: reguła „domena nie
+łączy się z siecią”, a lint zakazuje tylko wywołania <code>fetch</code> — to
+przybliżenie, bo nie widzi biblioteki sieciowej.</li>
+<li>Narzędzie reguł uruchamiasz jako port komend <code>dependencies</code> (operacja o tej
+nazwie w <code>process/technology-commands-adapters.json</code>, bramka lint <code>task gates</code>) i kontrolę w kontrakcie zadań. <code>architecture check</code> procesu
+sprawdza tylko cykle, długość plików, nowe zależności i brakujące odwołania
+dokument–kod, a reguły z sekcji 11 sprawdza port <code>dependencies</code>.</li>
+</ul>
+<p>W tym etapie uzupełniasz też kolumnę „sposób sprawdzenia” tabeli zasad
+bazowych z sekcji 2 według <code>reference/base-principles.md</code>, „Sposób sprawdzenia
+i brak mechanizmu”.</p>
+<h2 id="etap-12-testy-i-projektowanie-zmian">Etap 12: testy i projektowanie zmian</h2>
+<p>Wynik trafia do sekcji 12–15.</p>
+<p><strong>Testy (sekcja 12).</strong> Interfejs komponentu jest powierzchnią jego testów;
+tabela <em>scenariusz jakości</em> | test albo pomiar | narzędzie | próg. Rama
+preferuje układ, który da się testować szybko (najszybszy test dający ten sam
+dowód, <code>process/docs/test-strategy.md</code>): logika domeny i stanu bez
+przeglądarki, wejścia przez parametry, czas przez wstrzykiwany zegar. Sekcja 12
+mówi dla każdego komponentu, jakim najszybszym testem sprawdza się jego
+zachowanie, a przeglądarkę zostawia dla wyglądu i przepływu całej aplikacji;
+podaje też budżet czasu pełnego zestawu. Przykład: „reguły gry — unit w Node
+(ms); widok planszy — test komponentu; podróż od startu do końca gry — jedno
+e2e w Chromium, WebKit tylko dla przeciągania”.</p>
+<p><strong>Projektowanie zmian (sekcja 13)</strong> ma podsekcje: 13.1 receptura
+wyprowadzenia nowej funkcji z ramy, 13.2 przykłady (po jednym na każdą klasę
+projektu zmiany ze skilla <code>change-design</code>), 13.3 zmiana ramy, 13.4 tabela
+<em>objaw → przyczyna → poprawka</em> dla typowych naruszeń.</p>
+<p><strong>Rejestr decyzji (sekcja 14)</strong> i <strong>sekcje warunkowe (sekcja 15)</strong> opisują
+pliki wskazane na początku tego pliku. Przykłady sekcji warunkowych:
+<code>examples/offline-data-ts-tauri.md</code> i <code>examples/llm-service-ts-cloudflare.md</code>.</p>
+<h2 id="model-danych-i-narzędzia-procesu">Model danych i narzędzia procesu</h2>
+<ul>
+<li><code>source/model/</code> (albo folder lub lista folderów z <code>layout.data_model</code>):
+pliki typów domeny i stanu, schematy bazy, kontrakty API — jedyny opis
+modelu danych (testy leżące obok kodu się nie liczą).</li>
+<li><code>process --project &lt;repo&gt; data-model diff --task-id ID</code>: różnica modelu
+względem stanu sprzed zadania; słowa zgody Tomasza na zmianę kluczową
+podajesz przy <code>task close --data-model-consent &quot;…&quot;</code>.</li>
+<li><code>process --project &lt;repo&gt; architecture check</code>: cykle importów (Dart,
+TypeScript, Python), pliki dłuższe niż 400 linii, nowe zależności
+zewnętrzne. W TypeScript import liczy się tylko wtedy, gdy zostaje po
+kompilacji według <code>tsconfig.json</code> produktu: <code>import type</code> i <code>export type</code>
+nie tworzą cyklu, a <code>import { type A }</code> przy <code>verbatimModuleSyntax</code> tworzy.
+Rozstrzyga kompilator TypeScript procesu (<code>process/runtime/package.json</code>);
+wynik zasila bramkę (automatyczną kontrolę procesu przed zgłoszeniem
+kandydata; nowy cykl ją blokuje) i recenzenta kandydata z punktu widzenia
+architektury.</li>
+</ul>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/reference/technical-stages.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: reference/domain-modeling</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="model-domeny">Model domeny</h1>
+<p>Plik pomocniczy etapu 5 skilla <code>product-architecture-design</code> (używany też przy
+stanie w etapie 6).</p>
+<h2 id="opis-obiektu">Opis obiektu</h2>
+<p>Wynik trafia do sekcji 4. Dla każdego obiektu: nazwa typu, kategoria według
+wybranej koncepcji modelowania, <strong>dowód kategorii</strong> (niżej), struktura,
+właściciel, zachowanie, <strong>przypadek brzegowy</strong> i typ z przykładową instancją.</p>
+<p>Do wyboru technologii typy zapisujesz w notacji TypeScript jako zapisie
+neutralnym — to nie jest wybór technologii; etap 7 przenosi je do języka
+produktu.</p>
+<p>Treść tworzoną poza aplikacją (np. poziomy gry) oddzielasz od specyfikacji, z
+której powstała.</p>
+<h2 id="kategorie-i-ich-dowód-domain-driven-design">Kategorie i ich dowód (Domain-Driven Design)</h2>
+<p>Kategorię dowodzisz z tego, <strong>czym byt jest</strong>, nie z tego, co robią z nim inne
+byty. Przykład: „zamówienia wskazują kategorię” to cecha zamówień, nie
+kategorii.</p>
+<table>
+<thead>
+<tr>
+<th>Kategoria</th>
+<th>Pytanie rozstrzygające</th>
+<th>Konsekwencja</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Value Object</td>
+<td>czy dwa obiekty o tych samych atrybutach są tym samym? → tak</td>
+<td>niezmienny; inna wartość to nowa instancja; operacje bez efektów ubocznych; może mieć zachowanie i stały klucz (np. <code>Currency.code</code>)</td>
+</tr>
+<tr>
+<td>Encja</td>
+<td>czy liczy się, <strong>który</strong> to jest, mimo zmiany atrybutów? → tak</td>
+<td>model mówi, co znaczy „ten sam” (przypadek brzegowy tożsamości); ma cykl życia</td>
+</tr>
+<tr>
+<td>Agregat</td>
+<td>jaki <strong>prawdziwy niezmiennik</strong> musi być spełniony po każdej zmianie?</td>
+<td>granica spójności wokół niezmiennika; jeden korzeń; z zewnątrz tylko referencje do korzenia; inne agregaty przez identyfikator; jedna operacja zmienia jeden agregat; poza granicą spójność ostateczna</td>
+</tr>
+<tr>
+<td>Zdarzenie domenowe</td>
+<td>co się stało, co interesuje kogoś innego?</td>
+<td>niezmienny fakt w czasie przeszłym z danymi potrzebnymi odbiorcom</td>
+</tr>
+</tbody></table>
+<p>Źródła: Eric Evans, <em>Domain-Driven Design Reference</em> (2015, CC BY 4.0),
+<a href="https://www.domainlanguage.com/ddd/reference/">https://www.domainlanguage.com/ddd/reference/</a> — Entities, Value Objects,
+Domain Events, Aggregates; Vaughn Vernon, <em>Effective Aggregate Design</em>,
+części I–II, <a href="https://www.dddcommunity.org/library/vernon_2011/">https://www.dddcommunity.org/library/vernon_2011/</a> (podstawa
+rozdz. 10 „Implementing Domain-Driven Design”).</p>
+<p>Bez DDD używasz kategorii wybranej koncepcji (np. przy ECS: encja jako
+identyfikator, komponent jako dane, system jako zachowanie; przy Pipes and
+Filters: rekord wejściowy, specyfikacja raportu).</p>
+<h2 id="zachowanie-przy-obiekcie-z-wiedzą">Zachowanie przy obiekcie z wiedzą</h2>
+<p>Zachowanie należy do obiektu, który ma do niego wiedzę. Logika oderwana od
+obiektu (model anemiczny, np. <code>OrderService</code> z regułami zamówienia obok
+danych <code>Order</code>) jest w DDD antywzorcem
+(anemic domain model, wpis katalogu
+<code>reference/architectures/anemic-domain-model.md</code>). Osobny Domain Service tworzysz tylko wtedy, gdy żadna encja ani
+Value Object nie ma potrzebnej wiedzy — i po teście usunięcia.</p>
+<p><strong>Wymienna reguła</strong> (np. algorytm planowania powtórek, gdy scenariusz zmiany
+każe go wymieniać): wzorzec Strategy — reguła jako czysta funkcja albo Value
+Object z zachowaniem, podawana bytowi, który jej używa. To nie jest port: port
+tworzysz, gdy implementacja zależy od platformy albo usługi zewnętrznej.</p>
+<h2 id="typowe-pułapki">Typowe pułapki</h2>
+<table>
+<thead>
+<tr>
+<th>Pułapka</th>
+<th>Zasada</th>
+<th>Przykład błędu</th>
+<th>Poprawnie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>kategoria z cechy innego bytu</td>
+<td>kategorię wyznacza to, czym byt jest, nie to, co robią z nim inne byty</td>
+<td>„<code>Category</code> jest encją, bo zamówienia na nią wskazują”</td>
+<td>obiekt wartości ze stałym kluczem</td>
+</tr>
+<tr>
+<td>reguła przy bycie bez wiedzy</td>
+<td>reguła należy do bytu, który ma wszystkie potrzebne dane</td>
+<td>reguła rabatu na <code>OrderLine</code>, choć zależy od całego zamówienia</td>
+<td>reguła na <code>Order</code></td>
+</tr>
+<tr>
+<td>wskazanie pozycją</td>
+<td>odwołanie trwałe wskazuje stały klucz, nie pozycję w liście — chyba że lista zmienia się tylko przez dopisanie na końcu albo podmianę elementu w tym samym miejscu; ten warunek jest wtedy zapisaną decyzją</td>
+<td>historia wskazuje lekcję kursu indeksem, choć lekcje są wstawiane w środek</td>
+<td>stały klucz <code>LessonId</code> (pozycja przesuwa się po wstawieniu lekcji); numer wystarcza, gdy kurs tylko dopisuje lekcje na końcu</td>
+</tr>
+<tr>
+<td>dwa kształty jednego pojęcia</td>
+<td>jedno pojęcie ma jedno źródło, reszta jest wyliczana</td>
+<td><code>total</code> obok <code>lines[].price</code></td>
+<td>suma wyliczana z pozycji</td>
+</tr>
+<tr>
+<td>struktura zamiast tekstu bez powodu</td>
+<td>struktura tylko wtedy, gdy kod ją przetwarza</td>
+<td>opis produktu jako drzewo węzłów formatowania</td>
+<td>tekst ze znacznikami, rysowanie w interfejsie</td>
+</tr>
+<tr>
+<td>specyfikacja w danych produktu</td>
+<td>reguły tworzenia treści leżą przy narzędziu, które ją tworzy</td>
+<td>zakresy losowania pytań zapisane w treści quizu</td>
+<td>specyfikacja generowania poza aplikacją</td>
+</tr>
+<tr>
+<td>wynik jako stan</td>
+<td>wynik, który tylko informuje, jest zdarzeniem — chyba że jest potrzebny do odtworzenia stanu</td>
+<td><code>lastResult</code> w stanie gry</td>
+<td>zdarzenie (<code>AnswerRejected</code>), stan bez zmian; wynik potrzebny do odtworzenia stanu jest stanem trwałym (przykład: ocena powtórki fiszki)</td>
+</tr>
+<tr>
+<td>stan pod widok</td>
+<td>stan bytu zawiera fakty domeny, nie to, co pokazać</td>
+<td>ekran albo „komunikat do pokazania” w stanie rdzenia</td>
+<td>ekran i komunikaty w interfejsie, wyliczane z faktów (np. <code>lastSyncFailed</code>)</td>
+</tr>
+<tr>
+<td>wariant wyniku bez czytelnika</td>
+<td>wariant wyniku metody istnieje tylko, gdy ktoś na nim decyduje</td>
+<td><code>{ kind: &#39;ignored&#39;, reason }</code> dla ruchu bez reakcji, którego nikt nie odróżnia</td>
+<td>ta sama wersja bytu i pusta lista zdarzeń</td>
+</tr>
+<tr>
+<td>błąd kodu jako reguła domeny</td>
+<td>sytuacja, której poprawny kod nie wytworzy, jest wyjątkiem, nie wynikiem ani zdarzeniem</td>
+<td><code>{ kind: &#39;failed&#39;, error: &#39;itemNotInCart&#39; }</code> z punktem powrotu w bycie</td>
+<td><code>throw new Error(…)</code> do jednej globalnej obsługi błędów</td>
+</tr>
+<tr>
+<td>trwałość zna znaczenie danych</td>
+<td>o tym, co trwałe i czy pasuje do treści, decyduje byt z wiedzą; trwałość zna tylko format</td>
+<td>adapter zapisu sprawdza, czy zapisana lekcja istnieje w kursie</td>
+<td>byt odtwarza się z typu stanu trwałego (<code>fromDurableState</code> → <code>null</code>, gdy nie pasuje), trwałość tylko odczytuje i zapisuje ten typ</td>
+</tr>
+<tr>
+<td>nazwa myląca pojęcia</td>
+<td>nazwa mówi, czym byt jest, i nie koliduje z sąsiednim pojęciem</td>
+<td><code>SyncState</code> dla faktów o powodzeniu synchronizacji</td>
+<td><code>SyncStatus</code> (status synchronizacji, nie synchronizowane dane)</td>
+</tr>
+</tbody></table>
+<p>Pułapki pochodzą z projektowania przykładu zweryfikowanego i jego zmiany ramy
+(<code>examples/sumlands.md</code>); przykłady w tabeli są
+ogólne.</p>
+<h2 id="identyfikatory-i-granice">Identyfikatory i granice</h2>
+<ul>
+<li>Prosty identyfikator to nazwany alias (<code>type ClientId = string</code>), używany
+wszędzie, gdzie występuje.</li>
+<li>Reprezentacje na granicach (format zapisu, wiersz bazy, DTO API) są jawnymi,
+nazwanymi typami z mapowaniem w adapterze; kontrakt między jednostkami
+wdrożenia ma jedno źródło (wspólny pakiet typów albo schemat, z którego
+generuje się typy obu stron).</li>
+<li>Dane masowe zostają w strukturze wydajnej dla nich; typ domenowy opisuje ich
+schemat, nie każdy wiersz.</li>
+</ul>
+<h2 id="czego-nie-robimy">Czego nie robimy</h2>
+<p>Wzorców strategicznych w pełni (mapa kontekstów, wiele bounded contexts,
+warstwa antykorupcyjna) przy jednym kontekście — tylko przy integracji z obcym
+modelem (sekcja 15.4). Repozytoriów, fabryk i serwisów domenowych jako
+obowiązkowych warstw — tylko po teście usunięcia.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/reference/domain-modeling.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

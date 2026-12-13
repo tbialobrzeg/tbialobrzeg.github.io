@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill: architecture-conformance-review</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="acceptance-review.html">acceptance-review</a></li><li class="current"><a href="architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="change-design.html">change-design</a></li><li><a href="designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="knowledge-authoring.html">knowledge-authoring</a></li><li><a href="lead-fork.html">lead-fork</a></li><li><a href="leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="product-architecture-design.html">product-architecture-design</a></li><li><a href="product-publication.html">product-publication</a></li><li><a href="product-showcase.html">product-showcase</a></li><li><a href="product-start.html">product-start</a></li><li><a href="product-takeover.html">product-takeover</a></li><li><a href="prototype-design.html">prototype-design</a></li><li><a href="prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="python-project-environment.html">python-project-environment</a></li><li><a href="requirement-elicitation.html">requirement-elicitation</a></li><li><a href="requirement-specification.html">requirement-specification</a></li><li><a href="task-acceptance.html">task-acceptance</a></li><li><a href="task-authoring.html">task-authoring</a></li><li><a href="task-delegation.html">task-delegation</a></li><li><a href="task-execution.html">task-execution</a></li><li><a href="task-plan-review.html">task-plan-review</a></li><li><a href="task-planning.html">task-planning</a></li><li><a href="task-process-audit.html">task-process-audit</a></li><li><a href="user-communication.html">user-communication</a></li><li><a href="visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="przegląd-jakościowy-kodu-względem-ramy">Przegląd jakościowy kodu względem ramy</h1>
+<p>Narzędzia sprawdzają reguły ramy szybko, ale część tylko przybliżają, a
+recenzent kandydata widzi tylko kod zadania. Przegląd porównuje <strong>cały</strong> kod
+produktu z <strong>całą</strong> ramą (<code>architecture/product-architecture.md</code>,
+<code>architecture/implementation-decisions.md</code>) i znajduje regułę łamaną poza
+zadaniami, zdanie ramy nieaktualne wobec kodu i regułę za ogólną albo z
+wyjątkiem. Kontroli deterministycznych nie zastępuje.</p>
+<p>Kiedy: co 14 dni (hook startu rozmowy przypomina po terminie) i na żądanie
+Użytkownika; gdy kod mógł się rozjechać z ramą wcześniej, proponujesz przegląd.
+Przegląd nie zmienia kodu ani ramy: zapisuje raporty w <code>tmp/conformance/</code> i
+rejestr ustaleń (krok 5); poprawki idą osobnymi zadaniami.</p>
+<h2 id="procedura">Procedura</h2>
+<ol>
+<li><strong>Podział ramy</strong> na trzy albo więcej części o podobnej liczbie reguł i
+wspólnych plikach kodu (np. sekcje 1–7, 8–10, 11–15 z decyzjami
+implementacyjnymi).</li>
+<li><strong>Świeży agent tylko do odczytu na część</strong> (Agent <code>Explore</code> albo
+<code>general-purpose</code> z zakazem zmian), równolegle. Polecenie: ścieżka produktu,
+dokument ramy i sekcje części; każdą regułę „Wolno / Nie wolno”, zasadę,
+wzorzec, konwencję nazw i regułę miejsca porównać z kodem, testami i
+konfiguracją (część z sekcją 2 — każdy wiersz tabeli zasad bazowych,
+<code>.claude/skills/product-architecture-design/reference/base-principles.md</code>);
+przy regule sprawdzanej narzędziem — czy narzędzie obejmuje całą regułę i
+czy jest łamana tam, gdzie nie patrzy; klasyfikacja każdej rozbieżności z
+<code>plik:linia</code> i cytatem z ramy i kodu; liczba reguł sprawdzonych i zgodnych;
+raport do <code>tmp/conformance/&lt;RRRR-MM-DD&gt;/czesc-&lt;sekcje&gt;.md</code>.</li>
+<li><strong>Weryfikacja Lidera.</strong> Raport agenta to materiał: ustalenia o wadze
+średniej i wyższej oraz każde prowadzące do zmiany ramy sprawdzasz sam w
+kodzie; nieprawdziwe odrzucasz z powodem.</li>
+<li><strong>Połączenie powtórzeń</strong> z różnych części w jedną pozycję.</li>
+<li><strong>Rejestr ustaleń</strong> <code>process/backlog/findings-register.json</code> produktu (poza
+Gitem, nie czyści go <code>tmp clean</code>; brak pliku — zakładasz):
+<code>{&quot;schema_version&quot;: 1, &quot;findings&quot;: [{&quot;id&quot;: &quot;F-1&quot;, &quot;rule&quot;: &quot;&lt;sekcja ramy&gt;&quot;, &quot;summary&quot;: &quot;&lt;zdanie&gt;&quot;, &quot;seen&quot;: [{&quot;date&quot;: &quot;&lt;RRRR-MM-DD&gt;&quot;, &quot;source&quot;: &quot;&lt;przegląd albo zadanie&gt;&quot;}], &quot;check&quot;: null}]}</code>. Każdą rozbieżność (a) i (c)
+przypisujesz do pozycji o tej samej regule i rodzaju naruszenia albo
+dodajesz nową; wystąpienie dopisujesz do <code>seen</code>. Pozycja z co najmniej
+dwoma wystąpieniami i <code>check: null</code> dostaje rekomendację reguły
+deterministycznej: narzędzie (np. dependency-cruiser, import-linter,
+eslint, ast-grep), treść reguły i komunikat, jak naprawić — jako zadanie
+„w ramie”. Po zadaniu wpisujesz w <code>check</code> narzędzie, regułę i zadanie.</li>
+<li><strong>Podsumowanie</strong> <code>tmp/conformance/&lt;RRRR-MM-DD&gt;/podsumowanie.md</code> (format
+niżej).</li>
+<li><strong>Rozmowa z Użytkownikiem:</strong> liczby i ocena, potem sprawy (c) rundą decyzji
+(<code>requirement-elicitation</code>), na końcu propozycje zadań (a) i (b).
+Rozbieżność (a) z poprawką kodu bez zmiany zachowania, wymagań i ramy
+zakładasz od razu jako zadanie sprzątające (<code>task-authoring</code>), bez pytania.
+Poprawka ramy to zadanie z klasą „zmiana ramy” (<code>change-design</code>).</li>
+</ol>
+<h2 id="klasyfikacja-rozbieżności">Klasyfikacja rozbieżności</h2>
+<ul>
+<li><strong>(a) kod łamie ramę</strong> — rama aktualna, kod odszedł; poprawka w kodzie.</li>
+<li><strong>(b) rama nieaktualna</strong> — kod dobry i świadomie zmieniony; poprawka w
+ramie.</li>
+<li><strong>(c) do decyzji</strong> — nie wiadomo, kto ma rację, albo reguła jest
+niedokładna; decyzja Użytkownika, potem (a) albo (b).</li>
+</ul>
+<p>Waga: wysoka (łamie wymóg jakości, grozi błędem), średnia (utrudnia zmianę),
+niska (konwencja), znikoma.</p>
+<p><strong>Dokładniejsza zasada zamiast wyjątku.</strong> Rozbieżność reguły z dobrym kodem
+znaczy, że reguła jest niedokładna: rekomendujesz dokładniejszą, bez wyjątku.
+Dobrze: rama mówi „hook obserwuje stan magazynu”, a jeden hook tylko czyta
+kontekst → „kontekst z hookiem, który go czyta — <code>*-context.ts</code>; inny hook —
+<code>use-*.ts</code>”. Źle: „z wyjątkiem <code>use-format.ts</code>” — następny podobny plik znów
+będzie rozbieżnością.</p>
+<h2 id="format-podsumowania">Format podsumowania</h2>
+<ol>
+<li><p><strong>Zakres:</strong> dokument ramy z datą zmiany, części i agenci, co sprawdzono
+samodzielnie.</p>
+</li>
+<li><p><strong>Liczby:</strong> reguły sprawdzone i zgodne, rozbieżności przed i po połączeniu,
+podział (a)/(b)/(c), liczba i odsetek już obecnych w rejestrze, pozycje z
+regułą skryptu; ocena jednym zdaniem z obszarem, w którym jest wzrost. Pod
+spodem tabela obszarów ramy (sekcje najwyższego poziomu, także bez
+rozbieżności):</p>
+<table>
+<thead>
+<tr>
+<th>Obszar ramy</th>
+<th>Reguły sprawdzone</th>
+<th>Poprzednio (data)</th>
+<th>Teraz</th>
+<th>Zmiana</th>
+</tr>
+</thead>
+</table>
+<p>„Teraz” to rozbieżności (a)+(c) po połączeniu; „Poprzednio” — wystąpienia z
+rejestru (<code>seen</code>, obszar z <code>rule</code>) z poprzedniego przeglądu: najpóźniejsza
+data wcześniejsza niż bieżąca wśród wpisów, których <code>source</code> jest
+przeglądem (nie odbiorem zadania). Pierwszy przegląd: „brak” i „—”.</p>
+</li>
+<li><p><strong>Tabele</strong> (a), (b), (c): numer, co, gdzie (<code>plik:linia</code>), waga.</p>
+</li>
+<li><p><strong>Każda sprawa:</strong> Jak jest (cytat ramy i kodu), Co nie tak (skutek), Co
+zmienić (konkretna poprawka), Rekomendacja (jednym zdaniem). Przykład: rama
+8.2 „zdarzenie niesie dane odbiorcy” (<code>architecture.md:412</code>), a
+<code>OrderRejected</code> nie niesie pozycji i ekran czyta je z magazynu
+(<code>order-screen.tsx:88</code>) → ekran zależy od stanu sprzed zdarzenia → dodać
+<code>lines</code> do <code>OrderRejected</code> → (a), bo <code>OrderAccepted</code> już tak działa.</p>
+</li>
+<li><p><strong>Powtórzenia i reguły:</strong> pozycje rejestru z kolejnym wystąpieniem, każda z
+rekomendacją reguły (narzędzie, reguła, komunikat naprawy).</p>
+</li>
+<li><p><strong>Reguły przybliżane narzędziem</strong> i czy przegląd znalazł naruszenie poza
+jego zasięgiem.</p>
+</li>
+<li><p><strong>Odrzucone ustalenia agentów</strong> z powodem.</p>
+</li>
+</ol>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/architecture-conformance-review/SKILL.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

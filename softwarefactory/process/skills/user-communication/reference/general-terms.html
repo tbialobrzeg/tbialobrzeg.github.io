@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>user-communication: reference/general-terms</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="terminy-ogólne">Terminy ogólne</h1>
+<p>Czytasz ten plik przed tworzeniem komunikatu, razem z sekcją „Terminy procesu”
+w <code>SKILL.md</code>; reguły stosowania terminów i zapisu fonetycznego są w sekcji
+„Terminologia” w <code>SKILL.md</code>.</p>
+<p>Ten plik jest utrzymywany ręcznie. Każdy wiersz podaje polskie brzmienie oraz przykład użycia w komunikacie; gdy znaczenie zależy od kontekstu, podaje jego warianty.</p>
+<table>
+<thead>
+<tr>
+<th>Termin angielski</th>
+<th>Polskie brzmienie i przykłady w kontekście</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>action</td>
+<td><strong>akcja</strong> jako czynność narzędzia: „wykonuję akcję komunikacji”; <strong>działanie</strong> jako element planu: „kolejnym działaniem będzie sprawdzenie rezultatu”.</td>
+</tr>
+<tr>
+<td>artifact</td>
+<td><strong>artefakt zadania</strong> dla trwałego wyniku: „dołączam artefakt zadania”; <strong>plik tymczasowy</strong> dla materiału roboczego: „sprawdzam plik tymczasowy”.</td>
+</tr>
+<tr>
+<td>batch</td>
+<td><strong>przetwarzanie zbiorcze</strong> jako czynność: „uruchamiam przetwarzanie zbiorcze”; <strong>pełny zestaw</strong> jako grupa wyników: „sprawdzam pełny zestaw zrzutów weryfikacyjnych”.</td>
+</tr>
+<tr>
+<td>body</td>
+<td><strong>treść odpowiedzi</strong>: „sprawdzam treść odpowiedzi”; <strong>treść odpowiedzi dostawcy</strong> przy komunikacji z usługą zewnętrzną: „zapisuję treść odpowiedzi dostawcy”.</td>
+</tr>
+<tr>
+<td>build</td>
+<td><strong>kompilacja aplikacji</strong> jako czynność: „uruchamiam kompilację aplikacji”; <strong>bieżąca wersja aplikacji</strong> jako wynik: „sprawdzam bieżącą wersję aplikacji”.</td>
+</tr>
+<tr>
+<td>cache</td>
+<td><strong>pamięć podręczna</strong>: „odczytuję dane z pamięci podręcznej”; <strong>pamięć podręczna odpowiedzi</strong> albo <strong>kompilacji</strong>, gdy wskazany jest jej rodzaj.</td>
+</tr>
+<tr>
+<td>capture</td>
+<td><strong>zrzut weryfikacyjny</strong>: „porównuję zrzut weryfikacyjny aplikacji z prototypem”.</td>
+</tr>
+<tr>
+<td>command</td>
+<td><strong>polecenie</strong>: „uruchamiam polecenie sprawdzające”; nie odczytuj jego technicznej nazwy.</td>
+</tr>
+<tr>
+<td>diff</td>
+<td><strong>różnica zmian</strong> przy wyniku porównania: „sprawdzam różnicę zmian”; <strong>porównanie zmian</strong> przy czynności: „wykonuję porównanie zmian”.</td>
+</tr>
+<tr>
+<td>end-to-end / E2E</td>
+<td><strong>test całej ścieżki użytkownika</strong>: „wykonam test całej ścieżki użytkownika”; nie literuj „E2E”.</td>
+</tr>
+<tr>
+<td>data model</td>
+<td><strong>model danych</strong>: „zmiana dodaje pole do modelu danych i wymaga Twojej zgody”.</td>
+</tr>
+<tr>
+<td>fixture</td>
+<td><strong>konfiguracja testowa</strong>: „przygotowuję konfigurację testową dla tego przypadku”.</td>
+</tr>
+<tr>
+<td>gate</td>
+<td><strong>bramka</strong>: „nie przechodzi bramka testów wymagań”; <strong>bramki</strong> w podsumowaniu: „wszystkie bramki przechodzą”.</td>
+</tr>
+<tr>
+<td>golden</td>
+<td><strong>wzorzec wyglądu</strong>: „test porównuje komponent z zatwierdzonym wzorcem wyglądu”; nie mów „golden”.</td>
+</tr>
+<tr>
+<td>grilling</td>
+<td><strong>rozmowa rundami</strong>: „wymaganie ustalamy w rozmowie rundami”.</td>
+</tr>
+<tr>
+<td>Git</td>
+<td><strong>historia zmian</strong> przy sprawdzaniu zmian: „sprawdzam historię zmian”; <strong>Git</strong> tylko gdy nazwa narzędzia jest potrzebna do sensu wypowiedzi.</td>
+</tr>
+<tr>
+<td>origin</td>
+<td><strong>pochodzenie danych</strong>: „sprawdzam pochodzenie danych”; <strong>źródło adresu</strong> dla technicznego pochodzenia adresu internetowego; <strong>zdalne repozytorium o nazwie <code>origin</code></strong> wyłącznie gdy nazwa Gita jest konieczna dla sensu wypowiedzi.</td>
+</tr>
+<tr>
+<td>prompt</td>
+<td><strong>instrukcja zadania</strong>: „doprecyzowuję instrukcję zadania”; <strong>polecenie dla modelu</strong> tylko gdy mowa o jego treści technicznej.</td>
+</tr>
+<tr>
+<td>queue</td>
+<td><strong>kolejka komunikatów głosowych</strong>: „komunikat został dodany do kolejki komunikatów głosowych”.</td>
+</tr>
+<tr>
+<td>requirement</td>
+<td><strong>wymaganie</strong> i <strong>kryterium wymagania</strong>: „drugie kryterium wymagania o blokadzie konta nie przechodzi”; nie czytaj jego identyfikatora.</td>
+</tr>
+<tr>
+<td>recipient</td>
+<td><strong>odbiorca komunikatu</strong> jako rola procesu: „odbiorcą jest Lider produktu”; imię w treści wynika z roli, np. zwrot „Romanie”.</td>
+</tr>
+<tr>
+<td>review</td>
+<td><strong>przegląd planu</strong>, <strong>przegląd rezultatu</strong> albo <strong>ręczny przegląd wizualny</strong> — zawsze nazwij przedmiot przeglądu.</td>
+</tr>
+<tr>
+<td>screenshot</td>
+<td><strong>zrzut ekranu</strong>: „sprawdzam zrzut ekranu z testu”.</td>
+</tr>
+<tr>
+<td>seed</td>
+<td><strong>zestaw danych początkowych testu</strong>: „przygotowuję zestaw danych początkowych testu”.</td>
+</tr>
+<tr>
+<td>skill</td>
+<td><strong>instrukcja specjalistyczna</strong>: „stosuję instrukcję specjalistyczną komunikacji”.</td>
+</tr>
+<tr>
+<td>source</td>
+<td><strong>źródło informacji</strong> przy badaniu: „porównuję dwa źródła informacji”; <strong>źródło danych</strong> przy pochodzeniu danych: „sprawdzam źródło danych”.</td>
+</tr>
+<tr>
+<td>temporary / tmp</td>
+<td><strong>pliki tymczasowe</strong>: „zapisuję dowód w plikach tymczasowych”; nie odczytuj nazwy katalogu <code>tmp</code>.</td>
+</tr>
+<tr>
+<td>test design</td>
+<td><strong>projekt testów</strong>: „projekt testów ma sześć przypadków, w tym dwa brzegowe”.</td>
+</tr>
+<tr>
+<td>test</td>
+<td><strong>test</strong> dla pojedynczej kontroli: „uruchamiam test poprawności”; <strong>sprawdzenie</strong> w podsumowaniu: „sprawdzenie zakończyło się powodzeniem”.</td>
+</tr>
+<tr>
+<td>unit test</td>
+<td><strong>test jednostkowy</strong>: „uruchamiam test jednostkowy tej funkcji”.</td>
+</tr>
+<tr>
+<td>viewpoint</td>
+<td><strong>punkt widzenia</strong> przeglądu: „przegląd z punktu widzenia architektury nie znalazł problemu”.</td>
+</tr>
+<tr>
+<td>visual test</td>
+<td><strong>test zgodności wizualnej</strong>: „wykonuję test zgodności wizualnej ekranu”.</td>
+</tr>
+<tr>
+<td>web search</td>
+<td><strong>sprawdzanie źródeł internetowych</strong>: „sprawdzam źródła internetowe przed podjęciem decyzji”.</td>
+</tr>
+<tr>
+<td>worker</td>
+<td><strong>proces pomocniczy</strong> przy wykonaniu pracy technicznej: „czekam na proces pomocniczy”; <strong>proces odtwarzający komunikaty</strong> przy głosie: „działa proces odtwarzający komunikaty”.</td>
+</tr>
+</tbody></table>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/user-communication/reference/general-terms.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

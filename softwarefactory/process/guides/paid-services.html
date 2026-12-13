@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Płatne usługi: zgoda, limit kosztu i sekrety</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li class="current"><a href="paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../skills/acceptance-review.html">acceptance-review</a></li><li><a href="../skills/architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../skills/change-design.html">change-design</a></li><li><a href="../skills/designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../skills/knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../skills/lead-fork.html">lead-fork</a></li><li><a href="../skills/leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../skills/product-architecture-design.html">product-architecture-design</a></li><li><a href="../skills/product-publication.html">product-publication</a></li><li><a href="../skills/product-showcase.html">product-showcase</a></li><li><a href="../skills/product-start.html">product-start</a></li><li><a href="../skills/product-takeover.html">product-takeover</a></li><li><a href="../skills/prototype-design.html">prototype-design</a></li><li><a href="../skills/prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../skills/python-project-environment.html">python-project-environment</a></li><li><a href="../skills/requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../skills/requirement-specification.html">requirement-specification</a></li><li><a href="../skills/task-acceptance.html">task-acceptance</a></li><li><a href="../skills/task-authoring.html">task-authoring</a></li><li><a href="../skills/task-delegation.html">task-delegation</a></li><li><a href="../skills/task-execution.html">task-execution</a></li><li><a href="../skills/task-plan-review.html">task-plan-review</a></li><li><a href="../skills/task-planning.html">task-planning</a></li><li><a href="../skills/task-process-audit.html">task-process-audit</a></li><li><a href="../skills/user-communication.html">user-communication</a></li><li><a href="../skills/visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="płatne-usługi-zgoda-limit-kosztu-i-sekrety">Płatne usługi: zgoda, limit kosztu i sekrety</h1>
+<p>Konwencja procesu dla wywołań usług, które kosztują pieniądze (modele językowe,
+generatory obrazów) i wymagają klucza (Q862–Q868). Ścieżki <code>process/...</code> i
+<code>tmp/...</code> są względem repozytorium produktu.</p>
+<h2 id="kto-decyduje">Kto decyduje</h2>
+<p>O pieniądzach decyduje zawsze Tomasz (Q865), także w produkcie, w którym o
+produkcie decyduje Reprezentant produktu. Reprezentant może wybrać obraz albo
+model, ale nie budżet.</p>
+<h2 id="zgoda-i-limit">Zgoda i limit</h2>
+<ul>
+<li><p><strong>Stała zgoda produktu</strong> jest w <code>process/product-decisions.json</code>:</p>
+<pre><code class="language-json">{&quot;decided_by&quot;: &quot;user&quot;, &quot;paid_services&quot;: {&quot;daily_limit_usd&quot;: 10, &quot;consent&quot;: &quot;tak, 10 USD dziennie (2026-11-11)&quot;}}
+</code></pre>
+<p><code>consent</code> to dosłowne słowa Tomasza. Limit dotyczy dnia (czas lokalny) i
+wszystkich płatnych wywołań produktu przez proces.</p>
+</li>
+<li><p><strong>Limit zadania</strong>: kontrakt zadania może mieć
+<code>&quot;external_cost&quot;: {&quot;limit_usd&quot;: 2, &quot;consent&quot;: &quot;…&quot;}</code>. Gdy bieżące zadanie go
+ma, liczą się tylko wydatki tego zadania i ten limit zastępuje dzienny.</p>
+</li>
+<li><p>Płatna komenda sprawdza limit <strong>przed</strong> wywołaniem i odmawia, gdy suma w
+rejestrze go osiągnęła. Koszt jednego wywołania znamy dopiero po nim, więc
+ostatnie wywołanie może przekroczyć limit najwyżej o swój koszt (wywołania
+biegnące jednocześnie, np. obrazy wsadu: o koszt ich wszystkich).</p>
+</li>
+<li><p>Bez <code>paid_services</code> i bez <code>external_cost</code> każde płatne wywołanie jest odmówione.</p>
+</li>
+</ul>
+<h2 id="rejestr-kosztu">Rejestr kosztu</h2>
+<p>Każde płatne wywołanie przez proces dopisuje wiersz do
+<code>process/backlog/cost-ledger.jsonl</code> (lokalnie, poza Gitem, jak backlog): czas,
+komenda, koszt w USD albo <code>null</code>, zadanie i aktor. <code>process cost report</code> pokazuje
+sumy na dzień i na zadanie, obowiązujący limit i koszty nieznane.</p>
+<p><strong>Koszt nieznany</strong> (<code>cost_usd: null</code>) powstaje, gdy usługa albo operacja nie
+zgłosiła kosztu (nie dotyczy operacji, która padła przed pierwszym żądaniem:
+sekcja o operacjach produktu niżej). Blokuje kolejne płatne wywołania, dopóki Tomasz nie ustali
+kwoty (np. z panelu dostawcy) i Lider nie zapisze jego decyzji:
+<code>process cost resolve-unknown --cost-usd 0.42 --consent &quot;&lt;słowa Tomasza&gt;&quot;</code>.</p>
+<h2 id="sekrety">Sekrety</h2>
+<ul>
+<li><p>Klucze są wyłącznie w pęku kluczy macOS, we wpisie o nazwie usługi
+<code>tbialobrzeg.&lt;dostawca&gt;.&lt;nazwa&gt;</code>, np. <code>tbialobrzeg.openrouter.api_key</code>,
+<code>tbialobrzeg.deepseek.regime_key</code>. Dodaje je Tomasz:
+<code>security add-generic-password -s &lt;usługa&gt; -a &quot;$USER&quot; -w</code> (wartość z
+wejścia, nie z argumentu).</p>
+</li>
+<li><p>Klucz czyta tylko proces, w chwili wywołania, i przekazuje go komendzie w
+zmiennej środowiskowej. Wartość nie trafia do wyniku komendy, receiptu
+(<code>request.json</code> zapisuje same nazwy zmiennych w <code>secret_variables</code>), logów
+ani repozytorium. Agent nie czyta klucza sam (<code>security … -w</code>).</p>
+</li>
+<li><p>Operacja produktu deklaruje klucze w
+<code>process/technology-commands-adapters.json</code>:</p>
+<pre><code class="language-json">&quot;batch-regime&quot;: {&quot;kind&quot;: &quot;test&quot;, &quot;cwd&quot;: &quot;.&quot;, &quot;command&quot;: [&quot;python&quot;, &quot;-m&quot;, &quot;kio.regime&quot;], &quot;paid&quot;: true,
+                 &quot;secrets&quot;: {&quot;DEEPSEEK_API_KEY&quot;: &quot;tbialobrzeg.deepseek.regime_key&quot;}}
+</code></pre>
+<p>Jedna zmienna na etap pozwala dostawcy pokazać koszt każdego etapu osobno.</p>
+</li>
+</ul>
+<h2 id="operacje-płatne-produktu">Operacje płatne produktu</h2>
+<p>Płatna albo z kluczem jest tylko własna operacja produktu o nazwie innej niż
+port procesu. Porty (<code>test</code>, <code>e2e</code>, <code>build-*</code>, <code>capture</code>, porty lint i sesji
+testowej) woła proces automatycznie, więc deklaracja portu z <code>paid</code> albo
+<code>secrets</code> jest błędem z nazwą portu (<code>technology status</code>, bramki, sesja).</p>
+<p>Operacja z <code>&quot;paid&quot;: true</code>:</p>
+<ul>
+<li>biegnie tylko na jawne <code>process product-operation run --operation &lt;nazwa&gt;</code>;
+bramki <code>task gates</code> (lint, signals), testy wymagań i sesja testowa jej nie
+uruchamiają (zwracają <code>paid_operation_runs_only_through_product_operation_run</code>);</li>
+<li>nie wpisujesz jej jako kontroli kontraktu (<code>checks</code>): <code>task check</code> i
+<code>task ensure-checks</code> uruchamiają argv kontroli, więc kontrola
+<code>process product-operation run --operation &lt;płatna&gt;</code> płaciłaby przy każdym
+przeliczeniu (w limicie i z wpisem w rejestrze, ale bez Twojej decyzji o
+każdym przebiegu);</li>
+<li>w katalogu testów wymagań (<code>requirements/test-catalog.json</code>) zwraca porażkę
+z tą samą przyczyną, więc płatny przypadek testu uruchamia się ręcznie;</li>
+<li>dostaje w zmiennej <code>SF_COST_FILE</code> ścieżkę pliku, do którego dopisuje po
+wierszu JSON <code>{&quot;cost_usd&quot;: 0.0123}</code> na każde wywołanie usługi; proces sumuje
+je i zapisuje w rejestrze. Wiersz dopisuje zaraz po odpowiedzi dostawcy,
+przed jej przetwarzaniem, żeby późniejszy błąd nie ukrył wydatku; żądanie
+wysłane bez znanego kosztu (np. timeout) zgłasza jako <code>{&quot;cost_usd&quot;: null}</code>.
+Operacja zakończona własnym błędem bez żadnego wiersza nie wysłała żądania:
+rejestr zapisuje koszt 0 z powodem <code>no_request</code>, który niczego nie blokuje
+(Q897). Sukces bez wiersza, zły wiersz, <code>null</code> i zatrzymanie przez nadzorcę
+(timeout, cisza wyjścia, przerwanie) albo jego awaria bez wyniku to koszt
+nieznany.</li>
+</ul>
+<p>Limit w kodzie produktu (np. ledger i cap KIO) jest architekturą produktu i
+zostaje; limit procesu jest drugą, niezależną granicą.</p>
+<h2 id="obrazy-z-generatora">Obrazy z generatora</h2>
+<p><code>process image generate --prompt-file P [--reference-image R …] [--aspect A] [--size 1K|2K|4K] [--model M] --out ŚCIEŻKA</code> (OpenRouter, domyślnie <code>google/gemini-3-pro-image</code>,
+klucz <code>tbialobrzeg.openrouter.api_key</code>) zapisuje obraz pod <code>prototype/</code> albo
+<code>tmp/</code> produktu i obok plik pochodzenia <code>&lt;out&gt;.json</code>. Obraz wzorcowy musi leżeć w
+repozytorium produktu, bo trafia do dostawcy (Q881). Woła ją Lider produktu (także
+przy własnym projekcie prototypu, Q1032) bez pytania o każde wywołanie, w limicie (Q868).
+<code>--size</code> wybiera rozdzielczość (<code>image_config.image_size</code>; bez opcji 1K
+dostawcy, 4K kosztuje więcej, Q1012). Wynik i plik pochodzenia podają
+rzeczywiste wymiary obrazu (<code>dimensions</code>), bo model bywa ignoruje rozmiar,
+zwłaszcza przy obrazach wzorcowych.</p>
+<p>Wiele obrazów generuje jedno wywołanie z <code>--jobs-file</code> (JSON lista
+<code>{prompt_file, out, reference_images?, aspect?, size?}</code>, Q876): proces sprawdza
+wszystkie zadania przed pierwszym wywołaniem, porównuje szacunek (suma
+ostatnich znanych kosztów obrazu modelu w rozmiarze każdego zadania; wpis bez
+rozmiaru to 1K, Q1012) z pozostałym limitem i odrzuca za duży wsad; gdy rejestr
+nie zna jeszcze kosztu modelu w którymś rozmiarze, przyjmuje tylko jeden
+obraz, żeby koszt poznać. Potem generuje wszystkie obrazy wsadu naraz (Q891).
+Koszt wsadu chroni więc szacunek całego wsadu przed startem: obrazy, które już
+wystartowały, nie są wstrzymywane, gdy jeden z nich skończy się kosztem
+nieznanym albo gdy rzeczywisty koszt obrazu okaże się wyższy niż ostatni znany
+(wsad może przekroczyć limit o liczbę obrazów × tę różnicę). Koszt nieznany z
+wsadu blokuje dopiero następne wywołanie, do <code>cost resolve-unknown</code>. Odpowiedź
+dostawcy 429 (limit zapytań) nie
+tworzy obrazu ani kosztu: obraz czeka 5, 10, 20… s i ponawia, łącznie najwyżej
+180 s, potem kończy się porażką. Każdy obraz ma własny wpis kosztu i plik
+pochodzenia, a porażka jednego nie przerywa pozostałych. Wynik podaje szacunek
+całego wsadu (<code>estimate_usd</code>) i jednego obrazu (<code>estimate_per_image_usd</code>).
+Wywołania <code>image generate</code> jednego produktu idą jedno po drugim pod blokadą
+<code>process/backlog/image-generate.lock</code>: drugie czeka na koniec pierwszego i
+porównuje z limitem budżet, który po nim został (F-17). Rejestr dopisuje
+wiersze pod blokadą pliku, więc równoległe zapisy go nie psują.</p>
+<p>Nowy styl grafiki zaczyna się od próbek: kilka obrazów w różnych wariantach
+stylu, z których wybiera Tomasz (Q892, także w produkcie z Reprezentantem).
+Wsad dalszych obrazów w tym stylu idzie dopiero po wyborze stylu i akceptacji
+liczby obrazów (Q891). Zasady
+zasobów prototypu są w <a href="../reference/prototype-package-standard.html">standardzie paczki prototypu</a>.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>process/docs/paid-services.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

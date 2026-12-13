@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: reference/technology-map</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="mapa-technologii">Mapa technologii</h1>
+<p>Plik pomocniczy etapu wyboru technologii. Opisuje realizacje: <strong>kategorie
+technologii</strong> (rodzaj realizacji, np. relacyjna baza SQL) i <strong>produkty</strong>
+(konkretne realizacje kategorii, np. Postgres). Podejścia architektoniczne
+opisuje <code>reference/architecture-catalog.md</code>; najpierw wybierasz podejście i
+potrzebę, potem kategorię, na końcu produkt. Dostawca chmury dostarcza
+produkty; nie jest koncepcją. Każdy wpis ma osobny plik w <code>technologies/</code>;
+ten plik jest spisem.</p>
+<h2 id="spis-kategorii">Spis kategorii</h2>
+<table>
+<thead>
+<tr>
+<th>Kategoria</th>
+<th>Czym jest</th>
+<th>Czym różni się od podobnych kategorii</th>
+<th>Przykładowe produkty</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="technologies/relational-database.html">Relational database</a></td>
+<td>Dane w tabelach o stałym schemacie (schema-on-write), relacje i więzy integralności, zapytania SQL, transakcje ACID.</td>
+<td><strong>Bazy nierelacyjne (NoSQL):</strong> elastyczny schemat i łatwiejsze skalowanie poziome kosztem zakresu transakcji i złączeń. <strong>Magazyny analityczne:</strong> zoptymalizowane pod duże skany historyczne, nie pod wiele drobnych transakcji.</td>
+<td><a href="technologies/postgresql.html">PostgreSQL</a></td>
+</tr>
+<tr>
+<td><a href="technologies/pipeline-orchestrator.html">Pipeline orchestrator</a></td>
+<td>Definiuje, planuje, uruchamia i monitoruje wsadowe przepływy pracy złożone z zadań z zależnościami (DAG); odpowiada za przepływ sterowania — kolejność, harmonogram, ponowienia — a nie za to, co dzieje się w zadaniach.</td>
+<td><strong>Silnik przetwarzania danych:</strong> wykonuje przekształcenia danych; orkiestrator tylko mówi, kiedy i po czym. <strong>Przetwarzanie strumieniowe:</strong> działa ciągle na danych w ruchu, nie wsadami. <strong>Kolejka z konkurującymi konsumentami:</strong> dzieli niezależne zadania, nie zna zależności ani przebiegu.</td>
+<td><a href="technologies/airflow.html">Apache Airflow</a></td>
+</tr>
+<tr>
+<td><a href="technologies/distributed-processing-engine.html">Distributed processing engine</a></td>
+<td>Wykonuje obliczenia na danych zbyt dużych dla jednej maszyny: dzieli je na partycje i przetwarza równolegle na klastrze; program opisuje, co ma powstać (SQL, ramki danych), silnik planuje wykonanie.</td>
+<td><strong>Pipeline orchestrator:</strong> mówi, kiedy i po czym uruchomić zadanie — silnik wykonuje samo przekształcenie danych. <strong>Relational database:</strong> przechowuje dane i liczy zwykle na jednym serwerze — silnik zwykle czyta dane z zewnętrznego magazynu. <strong>Ramki danych na jednej maszynie (np. pandas):</strong> te same operacje w pamięci jednego procesu.</td>
+<td><a href="technologies/spark.html">Apache Spark</a></td>
+</tr>
+<tr>
+<td><a href="technologies/data-platform.html">Data platform</a></td>
+<td>Zintegrowana platforma (zwykle usługa) łącząca magazyn w otwartym formacie z transakcjami, silnik przetwarzania, SQL dla analityków, ML, potoki i wspólne zarządzanie (uprawnienia, pochodzenie danych, audyt).</td>
+<td><strong>Distributed processing engine:</strong> jeden składnik — samo liczenie; platforma to produkt złożony z elementów z jednym zarządzaniem. <strong>Samodzielnie złożony zestaw:</strong> swoboda wyboru elementów kosztem integracji i utrzymania.</td>
+<td><a href="technologies/databricks.html">Databricks</a></td>
+</tr>
+<tr>
+<td><a href="technologies/tool-protocol.html">Tool protocol for AI applications</a></td>
+<td>Standard, przez który aplikacja AI (host) łączy się z osobnymi serwerami narzędzi, danych i szablonów promptów, odkrywa ich możliwości i wywołuje narzędzia.</td>
+<td><strong>LLM application framework:</strong> działa wewnątrz hosta i prowadzi pętlę modelu — protokół łączy host z serwerami. <strong>API usługi (REST):</strong> kod integracji dla każdej usługi osobno.</td>
+<td><a href="technologies/mcp.html">MCP</a></td>
+</tr>
+<tr>
+<td><a href="technologies/llm-application-framework.html">LLM application framework</a></td>
+<td>Biblioteka w kodzie aplikacji z gotowymi elementami workflow i agentów: wspólny interfejs modeli, narzędzia, pętla agenta, graf kroków ze stanem, trwałość, człowiek w pętli.</td>
+<td><strong>Pipeline orchestrator:</strong> graf zadań wsadowych według harmonogramu — tu przebieg z modelem w czasie działania aplikacji. <strong>Tool protocol:</strong> dostarcza narzędzia z zewnątrz. <strong>Bezpośrednie wywołania API modelu:</strong> wystarczają dla prostych układów, bez warstwy abstrakcji.</td>
+<td><a href="technologies/langgraph.html">LangGraph</a>, <a href="technologies/langchain.html">LangChain</a></td>
+</tr>
+<tr>
+<td><a href="technologies/ui-library.html">UI library</a></td>
+<td>Biblioteka, w której interfejs buduje się z komponentów ułożonych w drzewo; sama przelicza, co zmienić na ekranie przy zmianie danych.</td>
+<td><strong>Framework aplikacji:</strong> narzuca strukturę całej aplikacji — biblioteka zajmuje się tylko widokiem. <strong>Silnik grafiki i gier:</strong> rysuje scenę w pętli klatek. <strong>Magazyn stanu:</strong> przechowuje stan aplikacji, biblioteka łączy się z nim przez subskrypcję.</td>
+<td><a href="technologies/react.html">React</a></td>
+</tr>
+</tbody></table>
+<h2 id="spis-produktów">Spis produktów</h2>
+<table>
+<thead>
+<tr>
+<th>Produkt</th>
+<th>Rodzaj</th>
+<th>Kategoria</th>
+<th>Kontrakt na zewnątrz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="technologies/postgresql.html">PostgreSQL</a></td>
+<td>silnik bazy danych (open source)</td>
+<td>relational database</td>
+<td>SQL przez protokół klient–serwer</td>
+</tr>
+<tr>
+<td><a href="technologies/airflow.html">Apache Airflow</a></td>
+<td>platforma orkiestracji przepływów (open source)</td>
+<td>pipeline orchestrator</td>
+<td>przepływy (DAG) definiowane jako kod w Pythonie</td>
+</tr>
+<tr>
+<td><a href="technologies/spark.html">Apache Spark</a></td>
+<td>silnik obliczeniowy (open source); PySpark — API dla Pythona</td>
+<td>distributed processing engine</td>
+<td>DataFrame, Spark SQL, pandas API, Structured Streaming, MLlib w Pythonie, Scali, Javie</td>
+</tr>
+<tr>
+<td><a href="technologies/mcp.html">MCP</a></td>
+<td>protokół otwarty (specyfikacja i SDK)</td>
+<td>tool protocol for AI applications</td>
+<td>serwer udostępnia tools, resources, prompts przez JSON-RPC 2.0 po stdio albo Streamable HTTP</td>
+</tr>
+<tr>
+<td><a href="technologies/langgraph.html">LangGraph</a></td>
+<td>biblioteka (Python) ze środowiskiem wykonania</td>
+<td>LLM application framework</td>
+<td>graf (<code>StateGraph</code>) z węzłami, krawędziami i współdzielonym stanem</td>
+</tr>
+<tr>
+<td><a href="technologies/langchain.html">LangChain</a></td>
+<td>biblioteka (Python)</td>
+<td>LLM application framework</td>
+<td>wspólny interfejs modeli wielu dostawców, gotowy agent <code>create_agent</code> z middleware, integracje</td>
+</tr>
+<tr>
+<td><a href="technologies/react.html">React</a></td>
+<td>biblioteka (JavaScript, TypeScript)</td>
+<td>UI library</td>
+<td>komponenty z props i stanem, jednokierunkowy przepływ danych, <code>useSyncExternalStore</code> do zewnętrznego magazynu</td>
+</tr>
+<tr>
+<td><a href="technologies/databricks.html">Databricks</a></td>
+<td>platforma SaaS</td>
+<td>data platform</td>
+<td>workspace z notatnikami, Databricks SQL, potokami Lakeflow i narzędziami ML; składniki: Delta Lake, Spark, Unity Catalog, MLflow</td>
+</tr>
+</tbody></table>
+<h2 id="format-wpisu">Format wpisu</h2>
+<p>Plik <code>technologies/&lt;nazwa&gt;.md</code>, nagłówek <code># &lt;nazwa w oryginale&gt; (&lt;polska nazwa albo rodzaj&gt;)</code>. Pole <code>**Rodzaj:**</code> mówi, czy to kategoria, czy produkt.</p>
+<p>Kategoria:</p>
+<pre><code class="language-text">**Rodzaj:** kategoria technologii
+**Czym jest:**
+**Jaką potrzebę realizuje i w jakich podejściach występuje:**
+**Czym różni się od podobnych kategorii:**
+**Przykładowe produkty:**
+**Źródła:**
+**Punkty niezweryfikowane:**
+</code></pre>
+<p>Produkt:</p>
+<pre><code class="language-text">**Rodzaj:** (np. biblioteka, platforma SaaS, silnik, protokół, usługa)
+**Kategoria:**
+**Kontrakt na zewnątrz:**
+**Do czego służy:**
+**Jak to rozwiązuje:**
+**Forma realizacji:**
+**Źródła:**
+**Punkty niezweryfikowane:**
+</code></pre>
+<p>Obowiązują reguły formatu katalogu architektur: zasada ogólnie, przykład
+osobno i jawnie (sekcja „Pisanie zasad i przykładów” skilla
+<a href="../../knowledge-authoring.html">knowledge-authoring</a>); angielski termin w nawiasie przy pierwszym użyciu; źródła
+odczytane online przy pisaniu wpisu. Nowy wpis dopisujesz do spisu; test
+procesu sprawdza, że spis i pliki się zgadzają.</p>
+<h2 id="zaplanowane-wpisy">Zaplanowane wpisy</h2>
+<p>Kategorie, na które wpisy już się powołują: bazy nierelacyjne (NoSQL),
+przetwarzanie strumieniowe (stream processing), broker komunikatów i
+platforma strumieniowania zdarzeń, magazyn analityczny (OLAP), framework
+aplikacji, silnik grafiki i gier, biblioteka magazynu stanu. Produkty, na które wpisy już się powołują:
+Microsoft Fabric, Snowflake, LangSmith, Redux, Zustand, NgRx, Apache Kafka,
+MySQL, SQL Server, pandas. Dalsze partie: integracje, bezpieczeństwo, dostawcy chmury.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/reference/technology-map.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

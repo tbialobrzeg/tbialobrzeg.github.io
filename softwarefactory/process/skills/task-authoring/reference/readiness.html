@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>task-authoring: reference/readiness</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="gotowość-do-kontraktu">Gotowość do kontraktu</h1>
+<p>Lista do sprawdzenia przed zapisem specyfikacji (sekcja „Zapis” skilla
+<code>task-authoring</code>). Pozycja, w której element listy jest nieustalony, nie jest
+gotowa: zadajesz pytanie o decyzję (<code>requirement-elicitation</code>) albo
+przeprowadzasz badanie; nie uzupełniasz braku najbardziej prawdopodobną
+interpretacją.</p>
+<h2 id="co-wolno-w-kontrakcie">Co wolno w kontrakcie</h2>
+<p>Kontrakt dla Wykonawcy zawiera wyłącznie sprawdzone fakty, uzgodnione normy i
+decyzje oraz jawne ograniczenia. Nie przedstawia metody, hipotezy, pytania,
+niejednoznacznej referencji ani interpretacji Lidera jako faktu, zakresu albo
+kryterium odbioru. Hipotezy o właścicielu nie podajesz jako ustalonego
+właściciela. Ogólny cel
+Użytkownika wyznacza rezultat, lecz nie daje podstawy do nowego zachowania,
+polityki ani decyzji produktu bez źródła normy albo jawnej decyzji.</p>
+<h2 id="każda-pozycja-ma-ustalone">Każda pozycja ma ustalone</h2>
+<ul>
+<li>aktualny fakt i jego źródło;</li>
+<li>właściciela odpowiedzialności;</li>
+<li>przeszukane pliki ustawień, każdy w zakresie albo w wyłączeniach z powodem;</li>
+<li>każde ryzyko niezależnej kontroli z pokryciem w sekcji „Ryzyka odbioru”;</li>
+<li>literalny zakres stanów lub przepływów;</li>
+<li>decyzję produktu oraz wyłączenia;</li>
+<li>pożądany rezultat;</li>
+<li>walidację jakościową i właściwe istniejące testy do rozszerzenia, powód
+nowego testu albo uzasadnienie, dlaczego test automatyczny nie dotyczy tej
+zmiany;</li>
+<li>przy zmianie niewizualnej: wejście, przebieg i obserwowalny skutek, a gdy są
+istotne — trwałość, obsługę błędu i ponowienie.</li>
+</ul>
+<p>Kontrakt nie zawiera więc poleceń „zbadaj”, „ustal”, „wybierz” ani „jeśli
+będzie potrzebne”. Wykonawca odkrywa wyłącznie drobny szczegół
+implementacyjny niezmieniający tych decyzji; gdy szczegół wpływa na kontrakt,
+wracasz do rozpoznania i uzgodnienia.</p>
+<h2 id="ui">UI</h2>
+<ul>
+<li>Element bez publicznego <code>element_id</code> wskazujesz istniejącym identyfikatorem
+semantycznym albo jednoznacznie nazwanym komponentem i wariantem. Gdy żaden
+identyfikator nie wskazuje elementu jednoznacznie, zadanie UI nie jest
+gotowe: najpierw dostarczasz identyfikowalność. Nie piszesz „cały element ma
+być zgodny z prototypem” bez listy badanych atrybutów.</li>
+<li>Dla interaktywnej kontrolki lista atrybutów zawiera zawsze: obecność,
+zewnętrzne granice, wysokość, kształt, surface lub obramowanie, padding,
+położenie etykiety i relację do sąsiednich kontrolek. Ograniczenie
+implementacyjne (np. „bez sztywnego rozmiaru”) nie usuwa atrybutu z
+porównania.</li>
+<li>Zanim nazwiesz różnicę wyglądu albo zaproponujesz naprawę, porównujesz crop
+aplikacji i prototypu tego samego stanu, profilu i elementu
+(<code>visual-capture-comparison</code>). Gdy cropa nie da się uzyskać, zadanie UI nie
+jest gotowe do kontraktu, dopóki nie ma materiału albo potwierdzonej
+przeszkody zewnętrznej.</li>
+<li>Prośba odbiegająca od zaakceptowanego prototypu bez wcześniejszej decyzji o
+odstępstwie to pytanie do decydującego: „odstępstwo od rewizji czy prototyp
+jest tu źródłem prawdy?”; nie wybierasz sam.</li>
+</ul>
+<h2 id="pozycje-w-jednym-zadaniu">Pozycje w jednym zadaniu</h2>
+<p>Jedno zadanie zawiera wiele pozycji tylko, gdy mają tego samego właściciela,
+tę samą decyzję produktu, ten sam rodzaj rezultatu i ten sam sposób walidacji;
+inaczej je dzielisz (reguła rozmiaru w sekcji „Rozmiar”).</p>
+<h2 id="kontrole">Kontrole</h2>
+<p>Do <code>checks</code> wpisujesz najszybszą kontrolę dającą ten sam dowód
+(<code>process/docs/test-strategy.md</code>, Q919); przeglądarka tylko dla wyglądu i
+całości aplikacji, pełny zestaw raz na końcu (<code>stage: final</code>, <code>heavy: true</code>).</p>
+<h2 id="zapis-i-zmiana">Zapis i zmiana</h2>
+<p>Rekord backlogu jest projekcją specyfikacji zapisaną przez narzędzie; nie
+edytujesz go i nie utrzymujesz drugiej wersji kontraktu. Zmiana decyzji to
+zmiana specyfikacji i ponowny zapis. Po zmianie wymagania ponownie stosujesz
+tę listę, zmieniasz specyfikację, a Wykonawca poprawia plan. W zadaniu
+<code>PROC-*</code> zmiana z nowej decyzji Użytkownika (<code>--cause scope_change</code>) wymaga jego
+dosłownych słów w <code>--brief-acceptance</code> (w trybie autonomicznym procesu: słowa
+Tomasza włączające tryb i decyzja Reprezentanta procesu).</p>
+<h2 id="pliki-ustawień">Pliki ustawień</h2>
+<p>Przeszukujesz po nazwie każdej zmienianej operacji,
+testu, komponentu i reguły: <code>requirements/test-catalog.json</code>,
+<code>process/technology-commands-adapters.json</code>, <code>process/capture-targets.json</code>,
+konfigurację narzędzi (np. <code>package.json</code>) i <code>process/onboarding/</code>. Każdy
+trafiony plik idzie do zakresu albo wyłączeń z powodem; linia podaje listę i
+wynik (także „żaden plik nie steruje …”).</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/task-authoring/reference/readiness.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

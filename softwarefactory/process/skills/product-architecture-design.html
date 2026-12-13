@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill: product-architecture-design</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="acceptance-review.html">acceptance-review</a></li><li><a href="architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="change-design.html">change-design</a></li><li><a href="designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="knowledge-authoring.html">knowledge-authoring</a></li><li><a href="lead-fork.html">lead-fork</a></li><li><a href="leader-process-change-coordination.html">leader-process-change-coordination</a></li><li class="current"><a href="product-architecture-design.html">product-architecture-design</a></li><li><a href="product-publication.html">product-publication</a></li><li><a href="product-showcase.html">product-showcase</a></li><li><a href="product-start.html">product-start</a></li><li><a href="product-takeover.html">product-takeover</a></li><li><a href="prototype-design.html">prototype-design</a></li><li><a href="prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="python-project-environment.html">python-project-environment</a></li><li><a href="requirement-elicitation.html">requirement-elicitation</a></li><li><a href="requirement-specification.html">requirement-specification</a></li><li><a href="task-acceptance.html">task-acceptance</a></li><li><a href="task-authoring.html">task-authoring</a></li><li><a href="task-delegation.html">task-delegation</a></li><li><a href="task-execution.html">task-execution</a></li><li><a href="task-plan-review.html">task-plan-review</a></li><li><a href="task-planning.html">task-planning</a></li><li><a href="task-process-audit.html">task-process-audit</a></li><li><a href="user-communication.html">user-communication</a></li><li><a href="visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="projektowanie-architektury-produktu">Projektowanie architektury produktu</h1>
+<h2 id="cel">Cel</h2>
+<p>Od natury produktu do zaakceptowanej <strong>ramy normatywnej</strong>: każde wymaganie
+MVP i typowa przyszła zmiana ma w niej miejsce, wzorzec i granice. Test
+gotowości: <strong>Wykonawca umieści nowy kod i połączy go z resztą wyłącznie na
+podstawie dokumentu, bez zgadywania.</strong> Modelowanie domeny i stanu sprawdza też
+wymagania przed kodem (przegląd po etapie 6). To metoda, nie gotowa
+architektura: rozwiązanie przykładu przenosisz tylko przez przejście łańcucha.</p>
+<h2 id="miejsce-w-procesie">Miejsce w procesie</h2>
+<table>
+<thead>
+<tr>
+<th>Kiedy</th>
+<th>Co robisz</th>
+<th>Kto woła</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>start produktu, po szkicu MVP</td>
+<td>część koncepcyjna (etapy 0–6), bez technologii; luki wymagań wracają do szkicu MVP</td>
+<td><code>product-start</code>, krok 2</td>
+</tr>
+<tr>
+<td>start produktu, po wyborze technologii</td>
+<td>część techniczna (etapy 7–12)</td>
+<td><code>product-start</code>, krok 4</td>
+</tr>
+<tr>
+<td>potrzeba poza wzorcami albo zmieniająca model, zależności lub styl</td>
+<td>„Zmiana istniejącej ramy”</td>
+<td><code>task-authoring</code></td>
+</tr>
+<tr>
+<td>każde zadanie produktowe</td>
+<td>dokument bez zmian; specyfikacja z ramy (sekcja 13) i projekt zmiany (<code>change-design</code>)</td>
+<td><code>task-authoring</code></td>
+</tr>
+</tbody></table>
+<p>Wejścia: <a href="product-architecture-design/reference/conceptual-stages.html">reference/conceptual-stages.md</a>.
+Wymagania i architekturę Tomasz zatwierdza razem, po części technicznej;
+dopiero potem tworzysz zadania funkcji. Rozbieżności kodu z nową ramą to
+zadania albo (za zgodą Tomasza) uwagi, poza dokumentem. Ustalenie zmieniające
+zachowanie jest pytaniem o wymaganie (<code>requirement-specification</code> po
+decyzji); otwartej decyzji produktu nie ukrywasz w nazwie typu ani schemacie.</p>
+<h2 id="łańcuch-wyprowadzenia">Łańcuch wyprowadzenia</h2>
+<p>Każdy element ramy (koncepcję, obiekt domeny, kategorię stanu, zdarzenie,
+komponent, regułę zależności, wzorzec) i każdą zmianę opisujesz czterema
+krokami:</p>
+<ol>
+<li><strong>Wymóg</strong> — wymaganie (ID), scenariusz jakości albo zasada ramy.</li>
+<li><strong>Rozumowanie</strong> — dlaczego element podlega wymogowi; przy scenariuszu
+jakości najpierw <strong>taktyka</strong> (np. „ponowienie z limitem czasu”), potem
+element, który ją realizuje.</li>
+<li><strong>Wzorzec</strong> — w części koncepcyjnej uznany wzorzec niezależny od
+technologii (np. outbox); w technicznej jego realizacja.</li>
+<li><strong>Przykład</strong> — dla kodu: definicja i użycie w miejscu, które go woła; dla
+koncepcji: jak przejawia się w produkcie; dla reguły zależności: naruszenie
+i to, co zgłosi narzędzie.</li>
+</ol>
+<p>Bez kroków 1–2 to pomysł, nie propozycja architektury.</p>
+<h2 id="katalog-podejść-i-poziomy">Katalog podejść i poziomy</h2>
+<p>Nazwy podejść: <a href="product-architecture-design/reference/architecture-catalog.html">reference/architecture-catalog.md</a>,
+realizacje: <a href="product-architecture-design/reference/technology-map.html">reference/technology-map.md</a> — spisy;
+wpis czytasz wprost z
+reference/architectures/<code>&lt;podejście&gt;.md</code> albo
+reference/technologies/<code>&lt;technologia&gt;.md</code>. Nowy wpis
+piszesz według „Pisanie zasad i przykładów” skilla
+<a href="knowledge-authoring.html">knowledge-authoring</a>.</p>
+<ul>
+<li><strong>Każdy komponent opisujesz na dwóch poziomach</strong>: z zewnątrz (kontrakt) i w
+środku (budowa), każdy z wpisem katalogu (np. rdzeń: z zewnątrz obserwowalny
+magazyn stanu, w środku model DDD). Poziomy: styl systemu, kontrakt, budowa,
+wzorzec, technologia.</li>
+<li><strong>Mechanizm sprawdzasz z warunkami koniecznymi wpisu.</strong> Złamany warunek to
+inne podejście — zmiana ramy z decyzją Tomasza albo błąd, nigdy cicha
+hybryda (zdarzenia z jednym wspólnym stanem czytanym przez wszystkich to już
+obserwowalny magazyn stanu).</li>
+<li><strong>Brak wpisu:</strong> dopisujesz go (źródła odczytane online) i pokazujesz
+Tomaszowi przed użyciem nazwy.</li>
+</ul>
+<h2 id="etapy-pracy">Etapy pracy</h2>
+<p>Etapy 1–12 kończą się rundą decyzji z Tomaszem (etap 0 to Twoja praca); lukę
+wymagań, od której zależy etap, zadajesz w jego rundzie. Mały produkt: za
+zgodą Tomasza łączysz sąsiednie etapy. Wymagania mają ID przed etapem 1.</p>
+<h3 id="część-koncepcyjna-bez-technologii">Część koncepcyjna (bez technologii)</h3>
+<p>Etapy 1, 3, 4: <a href="product-architecture-design/reference/conceptual-stages.html">reference/conceptual-stages.md</a>.</p>
+<ol start="0">
+<li><strong>Rozpoznanie.</strong> Wejścia, dokumenty i kod; Tomasza pytasz tylko o decyzje.</li>
+<li><strong>Natura produktu i cechy → sekcja 1.</strong></li>
+<li><strong>Scenariusze jakości → sekcja 1.</strong> Zestaw ze scenariuszem zmiany i
+<strong>scenariuszem
+wymiany</strong>: <a href="product-architecture-design/reference/quality-scenarios.html">reference/quality-scenarios.md</a>.
+Próg metryki proponujesz z uzasadnieniem.</li>
+<li><strong>Zasady bazowe i koncepcje → sekcja 2.</strong> Tabela zasad bazowych:
+<a href="product-architecture-design/reference/base-principles.html">reference/base-principles.md</a>; konflikt z
+przyjętą zasadą rozstrzyga Tomasz zmianą wiersza, nie cichym wyjątkiem.
+Potem koncepcje i jawne zależności komponentów.</li>
+<li><strong>Wspólny język → sekcja 3.</strong></li>
+<li><strong>Model domeny → sekcja 4:</strong> <a href="product-architecture-design/reference/domain-modeling.html">reference/domain-modeling.md</a>;
+pułapka: <a href="product-architecture-design/reference/architectures/anemic-domain-model.html">reference/architectures/anemic-domain-model.md</a>;
+przykład podziału: <a href="product-architecture-design/examples/sumlands.html">examples/sumlands.md</a>.</li>
+<li><strong>Stan i jego zmiana → sekcje 5–6:</strong>
+<a href="product-architecture-design/reference/state-and-change.html">reference/state-and-change.md</a>.</li>
+</ol>
+<p>Po etapie 6 luki i sprzeczności wymagań ujawnione przez model idą do Tomasza
+jako pytania z ID i rekomendacją.</p>
+<h3 id="część-techniczna-po-wyborze-technologii">Część techniczna (po wyborze technologii)</h3>
+<p>Etapy 7–12 i narzędzia modelu danych: <a href="product-architecture-design/reference/technical-stages.html">reference/technical-stages.md</a>.</p>
+<ol start="7">
+<li><strong>Typy w plikach technologii → sekcje 4–5.</strong></li>
+<li><strong>Komponenty → sekcje 7–8,</strong> komponenty domeny i backendu także w
+katalogu <code>architecture/components.json</code> (format: Etap 8).</li>
+<li><strong>Układ kodu i jednostki wdrożenia → sekcja 9;</strong> przykład:
+<a href="product-architecture-design/examples/sumlands.html">examples/sumlands.md</a>, „Układ folderów”.</li>
+<li><strong>Wzorce implementacji → sekcja 10.</strong></li>
+<li><strong>Zależności i zakazy → sekcja 11.</strong></li>
+<li><strong>Testy, projektowanie zmian, decyzje, sekcje warunkowe → sekcje 12–15.</strong>
+Rejestr: <a href="product-architecture-design/reference/decision-record.html">reference/decision-record.md</a>;
+sekcje warunkowe, z sekretami i kontami usług:
+<a href="product-architecture-design/reference/conditional-sections.html">reference/conditional-sections.md</a>;
+ich przykłady: <a href="product-architecture-design/examples/offline-data-ts-tauri.html">examples/offline-data-ts-tauri.md</a>,
+<a href="product-architecture-design/examples/llm-service-ts-cloudflare.html">examples/llm-service-ts-cloudflare.md</a>.</li>
+</ol>
+<h2 id="spis-treści-kanonicznego-dokumentu">Spis treści kanonicznego dokumentu</h2>
+<p>Produkt ma dokładnie jeden dokument ramy, <code>architecture/product-architecture.md</code>,
+i załącznik <code>architecture/implementation-decisions.md</code>. Numery sekcji są stałe:</p>
+<ol>
+<li>Cel, natura produktu i scenariusze jakości (ze źródłami porównania)</li>
+<li>Koncepcje architektury (tabela zasad bazowych, całość jednym zdaniem,
+bloki, wybrane i odrzucone)</li>
+<li>Wspólny język</li>
+<li>Model domeny</li>
+<li>Model stanu</li>
+<li>Zmiana stanu (zdarzenia lub akcje, błędy, punkty powrotu)</li>
+<li>Komponenty logiki</li>
+<li>Interfejs zewnętrzny i infrastruktura (UI, API, CLI, adaptery, punkt startowy)</li>
+<li>Układ kodu i jednostki wdrożenia</li>
+<li>Wzorce implementacji</li>
+<li>Reguły zależności i zakazy</li>
+<li>Strategia testów</li>
+<li>Projektowanie zmian (13.1 receptura, 13.2 przykłady, 13.3 zmiana ramy,
+13.4 typowe naruszenia)</li>
+<li>Rejestr decyzji</li>
+<li>Sekcje warunkowe (15.1–15.9)</li>
+</ol>
+<p>Dokument zawiera to, co specyficzne dla produktu. Ogólny mechanizm procesu
+tylko wspomina z odwołaniem. Wartości, które często się zmieniają (np. rewizja
+prototypu), zastępuje odesłaniem. W przykładach kodu pełne nazwy (<code>event</code>,
+<code>error</code>).</p>
+<h2 id="rama-decyzje-implementacyjne-i-kod">Rama, decyzje implementacyjne i kod</h2>
+<p>Rama wyznacza granice; jak produkt działa, mówią kod i testy. Na każdy
+wzorzec: zasada dla kategorii przypadków, jeden przykład, co wolno i czego
+nie. Zdanie, które nie obowiązuje w wielu miejscach albo nie przetrwa
+przepisania jednej funkcji, nie jest ramą. Szkielet na starcie, nazwy
+przyszłego kodu i cytaty z kodu:
+<a href="product-architecture-design/reference/frame-and-code.html">reference/frame-and-code.md</a>.</p>
+<h3 id="gdzie-trafia-decyzja">Gdzie trafia decyzja</h3>
+<table>
+<thead>
+<tr>
+<th>Rodzaj decyzji</th>
+<th>Miejsce</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>dotyczy kategorii problemów (obowiązuje w wielu miejscach, także przyszłych)</td>
+<td>rama albo wymagania — „Zmiana istniejącej ramy”, za zgodą Tomasza</td>
+</tr>
+<tr>
+<td>lokalna, którą pokazują kod i test</td>
+<td>nigdzie: kod jest przykładem do naśladowania, test chroni zachowanie</td>
+</tr>
+<tr>
+<td>lokalna, której kod nie tłumaczy, a ktoś mógłby ją „naprawić” (wariant wygląda na dowolny albo błędny)</td>
+<td><code>architecture/implementation-decisions.md</code></td>
+</tr>
+</tbody></table>
+<p>Lokalna decyzja powracająca w kilku miejscach to kandydat na wzorzec (zmiana
+ramy za zgodą Tomasza). Format pliku decyzji:
+<a href="product-architecture-design/reference/implementation-decisions.html">reference/implementation-decisions.md</a>.</p>
+<h2 id="rama-dla-projektu-zmiany">Rama dla projektu zmiany</h2>
+<p>Format projektu zmiany (klasy <strong>w ramie</strong>, <strong>zmiana ramy</strong>, <strong>sprzeczne z wymaganiami</strong>, scenariuszami jakości albo zakresem; pięć punktów) i granicę
+odstępstwa planu ustala jedynie <a href="change-design.html">change-design</a>;
+ten skill daje mu sekcję 13 i listę niżej.</p>
+<h2 id="zmiana-istniejącej-ramy">Zmiana istniejącej ramy</h2>
+<p>Zmiana ramy to: inne cechy napędzające albo scenariusze jakości; nowa albo
+odrzucona koncepcja; nowy byt, kategoria bytu albo niezmiennik (także
+zniesiony); nowa kategoria stanu; nowy rodzaj zdarzenia bez wzorca; nowa
+reguła zależności; nowa jednostka wdrożenia; nowy rodzaj komponentu bez wzorca
+w sekcji 10; przeniesienie, zmiana nazwy albo usunięcie cytowanego kodu. Nowe
+pole istniejącego bytu bez zmiany kategorii i niezmienników mieści się w
+ramie (zgoda Tomasza na pliki modelu w <code>task close --data-model-consent</code>).</p>
+<ol>
+<li>Opisz zmianę łańcuchem: który wymóg jej wymaga i dlaczego rama go nie
+spełnia.</li>
+<li>Powtórz etapy od najniższego dotkniętego, tylko dla dotkniętych elementów
+(<a href="product-architecture-design/reference/frame-and-code.html">reference/frame-and-code.md</a>).</li>
+<li>Po zgodzie Tomasza: zaktualizuj sekcje, dopisz wiersz rejestru (zastąpiony
+dostaje <code>zastąpiona przez …</code>), commituj model, wymaganie według
+<code>requirement-specification</code>.</li>
+<li>Dopiero potem zadania implementacji.</li>
+</ol>
+<h2 id="rozmowa-z-tomaszem">Rozmowa z Tomaszem</h2>
+<ul>
+<li><strong>Runda decyzji.</strong> Według metody rund skilla <code>requirement-elicitation</code>
+(sekcje „Runda decyzji” i „Zmęczenie i koniec”); przy architekturze
+dochodzi to, co niżej.</li>
+<li><strong>Od ogółu do szczegółu:</strong> całość jednym zdaniem, potem blok po bloku, jedna
+tabela albo typ na wiadomość; pełny materiał jest w szkicu dokumentu.</li>
+<li><strong>Pokazuj typy i dane:</strong> kod typu i instancja z prawdziwymi wartościami.
+Pole wyliczane oznaczasz „getter — wyliczane z …” i pokazujesz osobno od
+przechowywanych, bo bez dopisku wygląda jak kopia danych (np. <code>total</code> —
+getter, wyliczane z <code>lines</code>).</li>
+<li>Pojęcie najpierw wyjaśniasz, potem używasz. Na „po co?” odpowiadasz, a
+zmianę proponujesz osobno. Błędną wcześniejszą rekomendację nazywasz wprost i
+podajesz jedną poprawioną.</li>
+<li><strong>Decyzje zapisujesz od razu</strong> w specyfikacji (z numerem decyzji), po
+akceptacji sekcji — w rejestrze decyzji dokumentu.</li>
+</ul>
+<h2 id="sprawdzenie-świeżymi-agentami">Sprawdzenie świeżymi agentami</h2>
+<p>Przed akceptacją dokument sprawdzają dwa świeże subagenty, potem lista
+kontrolna: <a href="product-architecture-design/reference/result-checklist.html">reference/result-checklist.md</a>.
+Gotową implementację ocenia recenzent kandydata (<code>acceptance-review</code>).</p>
+<h2 id="przykłady">Przykłady</h2>
+<p>Zweryfikowany: <a href="product-architecture-design/examples/sumlands.html">examples/sumlands.md</a> (gra turowa
+offline). Syntetyczne: <a href="product-architecture-design/examples/offline-data-ts-tauri.html">examples/offline-data-ts-tauri.md</a>
+i <a href="product-architecture-design/examples/offline-data-flutter.html">examples/offline-data-flutter.md</a> (dane
+offline z synchronizacją), <a href="product-architecture-design/examples/llm-service-ts-cloudflare.html">examples/llm-service-ts-cloudflare.md</a>
+(długie wywołania modelu), <a href="product-architecture-design/examples/realtime-game-ts.html">examples/realtime-game-ts.md</a>
+(gra czasu rzeczywistego). Nowy przykład:
+<a href="product-architecture-design/reference/writing-examples.html">reference/writing-examples.md</a>.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/SKILL.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

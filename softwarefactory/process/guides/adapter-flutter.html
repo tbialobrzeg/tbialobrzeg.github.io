@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adapter technologii: Flutter (macOS)</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li class="current"><a href="adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../skills/acceptance-review.html">acceptance-review</a></li><li><a href="../skills/architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../skills/change-design.html">change-design</a></li><li><a href="../skills/designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../skills/knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../skills/lead-fork.html">lead-fork</a></li><li><a href="../skills/leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../skills/product-architecture-design.html">product-architecture-design</a></li><li><a href="../skills/product-publication.html">product-publication</a></li><li><a href="../skills/product-showcase.html">product-showcase</a></li><li><a href="../skills/product-start.html">product-start</a></li><li><a href="../skills/product-takeover.html">product-takeover</a></li><li><a href="../skills/prototype-design.html">prototype-design</a></li><li><a href="../skills/prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../skills/python-project-environment.html">python-project-environment</a></li><li><a href="../skills/requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../skills/requirement-specification.html">requirement-specification</a></li><li><a href="../skills/task-acceptance.html">task-acceptance</a></li><li><a href="../skills/task-authoring.html">task-authoring</a></li><li><a href="../skills/task-delegation.html">task-delegation</a></li><li><a href="../skills/task-execution.html">task-execution</a></li><li><a href="../skills/task-plan-review.html">task-plan-review</a></li><li><a href="../skills/task-planning.html">task-planning</a></li><li><a href="../skills/task-process-audit.html">task-process-audit</a></li><li><a href="../skills/user-communication.html">user-communication</a></li><li><a href="../skills/visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="adapter-technologii-flutter-macos">Adapter technologii: Flutter (macOS)</h1>
+<p>Opis adaptera dla zadań, w których produkt deklaruje <code>technology.adapter: flutter</code> w <code>process/technology-commands-adapters.json</code>. <code>process technology status</code>
+wskazuje ten plik w polu <code>guide</code>. Wymagania, manifest prototypu, scenariusze,
+dane testowe, stany i tolerancje należą do produktu; proces dostarcza ogólne,
+parametryzowane narzędzia. Ogólna metoda przeglądu wyglądu jest w skillu
+<code>visual-capture-comparison</code>, a reguły responsywnej implementacji w
+<a href="flutter-responsive-implementation.html"><code>flutter-responsive-implementation.md</code></a>.</p>
+<h2 id="porty-komend">Porty komend</h2>
+<p>Proces określa komendy, których potrzebuje od produktu Flutter (porty,
+decyzje Q424, Q702–Q706); produkt realizuje port operacją w <code>operations</code> o
+nazwie portu. Zasady pola <code>ports</code> w <code>technology status</code>, odmowy
+<code>task start</code> i odrzucenia dawnych pól są te same co w opisie adaptera
+TypeScript (<code>process/docs/adapters/typescript.md</code>, „Porty komend”).</p>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Rodzaj (<code>kind</code>)</th>
+<th>Obowiązkowy</th>
+<th>Kto woła</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>test</code></td>
+<td><code>test</code></td>
+<td>zawsze</td>
+<td>poziomy testów <code>unit</code> i <code>schema</code></td>
+</tr>
+<tr>
+<td><code>lint</code>, <code>dependencies</code></td>
+<td><code>analyze</code></td>
+<td>zawsze</td>
+<td>bramka <code>lint</code> w <code>task gates</code></td>
+</tr>
+<tr>
+<td><code>e2e</code></td>
+<td><code>test</code></td>
+<td>produkt z interfejsem (<code>layout.ui</code>)</td>
+<td>poziomy testów <code>visual</code> i <code>e2e</code></td>
+</tr>
+<tr>
+<td><code>build-&lt;platforma&gt;</code></td>
+<td><code>build</code> z <code>platform</code> równym <code>technology.platform</code></td>
+<td>zawsze</td>
+<td>budowa aplikacji platformy</td>
+</tr>
+<tr>
+<td><code>test-session-start</code>, <code>-stop</code></td>
+<td>dowolny</td>
+<td>sesja <code>{}</code></td>
+<td>sesja testowa</td>
+</tr>
+</tbody></table>
+<p>Adapter Flutter uruchamia operację <code>analyze</code> jako <code>flutter analyze</code> z
+argumentami, więc narzędzie reguł zależności spoza Fluttera nie zrealizuje
+dziś portu <code>dependencies</code>; <code>technology status</code> pokazuje wtedy brak, a
+<code>task start</code> go nie wymaga.</p>
+<p>Własna operacja produktu (nie port) może deklarować klucze <code>secrets</code> i
+<code>&quot;paid&quot;: true</code>; porty procesu ich nie mają (<a href="paid-services.html">płatne usługi</a>).</p>
+<h2 id="poziomy-testów">Poziomy testów</h2>
+<table>
+<thead>
+<tr>
+<th>Poziom</th>
+<th>Jak w Flutterze</th>
+<th>Koszt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>unit</code>, <code>schema</code></td>
+<td><code>flutter test test/...</code></td>
+<td><code>fast</code></td>
+</tr>
+<tr>
+<td><code>visual</code> (ochrona zatwierdzonego wyglądu)</td>
+<td>golden widżetu: <code>matchesGoldenFile</code> z fontem dołączonym do produktu; wzorzec zmienia się tylko, gdy wygląd zmienia zatwierdzone wymaganie</td>
+<td><code>fast</code></td>
+</tr>
+<tr>
+<td><code>visual</code> (zgodność z prototypem)</td>
+<td>capture i ręczny przegląd pary (<code>visual-capture-comparison</code>)</td>
+<td>ręczny</td>
+</tr>
+<tr>
+<td><code>e2e</code></td>
+<td><code>flutter test integration_test/&lt;plik&gt; -d macos</code>; elementy znajduje <code>find.bySemanticsIdentifier</code> po <code>Semantics(identifier: …)</code> z publicznym ID</td>
+<td><code>slow</code></td>
+</tr>
+<tr>
+<td>wymaganie platformy (uprawnienia, Ustawienia systemowe)</td>
+<td><code>process application e2e</code> ze scenariuszem produktu; to wyjątek opisany w wymaganiu</td>
+<td><code>slow</code></td>
+</tr>
+</tbody></table>
+<p>Testy w katalogu testów (<code>requirements/test-catalog.json</code>) są wpisami
+<code>commands</code>, zwykle jeden wpis na plik testów z polem <code>cases</code> (przypadki
+<code>test_design</code>, które plik pokrywa); nazwa testu zaczyna się od ID przypadku
+(<code>R-1.1-a …</code>). Test
+<code>integration_test</code> biegnie w procesie aplikacji, więc nie obsłuży dialogów
+systemowych, menu ani uprawnień. Golden porównuje dokładnie (zerowa tolerancja).</p>
+<h2 id="uruchamianie-aplikacji">Uruchamianie aplikacji</h2>
+<ul>
+<li><code>process application manual --config-file CONFIG --target TARGET</code> otwiera
+widoczną sesję dla Tomka i jako jedyna z tych operacji kolejkuje stały
+komunikat. Tylko Lider.</li>
+<li><code>process application e2e --config-file CONFIG --target TARGET --scenario ID</code>
+uruchamia zadeklarowany scenariusz w tle, bez przejęcia pierwszego planu.</li>
+<li><code>process capture full|crop|compare</code> uruchamiają tylko kontrolowane sesje
+potrzebne do dowodu wizualnego, bez komunikatu głosowego.</li>
+</ul>
+<p>Model nie przekazuje ścieżek manifestów, katalogów wyjściowych, współrzędnych,
+URL-i, nazw adapterów ani prywatnych receiptów. Nie twórz osobnego croppera w
+skrypcie prototypu, aplikacji, HTML, Flutter Web ani macOS.</p>
+<p>Jeden zadeklarowany target ma jeden standardowy artefakt i jedną bramę buildu w
+adapterze. Ręczny start, E2E i capture wskazują ten sam target i nigdy nie
+wykonują własnego <code>flutter build</code>, nie podpisują artefaktu ponownie ani nie
+kopiują go do osobnego bundle&#39;a. Zmiana źródeł albo deklaracji targetu
+uruchamia wyłącznie deklarowane <code>build.argv</code>; nie ma fallbacku do starego
+artefaktu ani drugiego launchera.</p>
+<p>Ręczny start jest transakcją, nie samym otwarciem okna. Przed startem launcher
+potwierdza tożsamość standardowego artefaktu i gotowość wymaganych lokalnych
+usług. Po starcie potwierdza niezależnie: wyrenderowane interaktywne okno,
+nadal działającą usługę oraz rzeczywisty probe transportu z aplikacji do tej
+usługi. Nie wymagaj konkretnego ekranu produktu. PID, samo okno albo pojedynczy
+health nie są dowodem kompletnego startu. Awaria dowolnego potwierdzenia musi
+zamknąć całą sesję i zostawić receipt.</p>
+<p>Przejście E2E do Ustawień systemowych obsługuje wspólny helper z uprzedzeniem,
+sprawdzeniem panelu i jego zamknięciem. Nie publikuj własnego komunikatu ani
+nie używaj fixture&#39;a zamiast koniecznej operacji platformy.</p>
+<p>Przed interakcją z UI czekaj na dostępność elementu przez mechanizm
+Accessibility aplikacji albo testu, nie przez stały <code>sleep</code>: najpierw sprawdź
+stan bieżący, potem czekaj na zdarzenie platformy i zgłoś timeout z dowodem.
+Po każdym przebiegu E2E pipeline zamyka aplikację w <code>finally</code>, także po błędzie,
+i sprawdza brak aktywnej sesji.</p>
+<h2 id="capture-prototypu-html">Capture prototypu HTML</h2>
+<p>Prototyp HTML nie jest uruchamiany przez Flutter. Użyj <code>process capture full --source prototype</code> albo <code>process capture crop --source prototype</code>, nigdy
+<code>open</code>, ręcznego launchera ani przeglądarki na pierwszym planie. Renderer
+uruchamia izolowaną przeglądarkę, zapisuje PNG, geometrię publicznych ID i
+receipt, a potem ją sprząta. Crop wymaga dokładnego publicznego <code>element_id</code>;
+brakujący lub niejednoznaczny element jest błędem, nie powodem do wyboru
+rodzica, selektora albo współrzędnych. Dla <code>--source active-application</code> nie
+podaje się <code>--state</code>; operacja tylko odczytuje istniejącą ręczną sesję.</p>
+<p>Desktop macOS nie ma zrzutu platformy w IntegrationTest, więc obraz aplikacji
+pochodzi z <code>RepaintBoundary</code> powierzchni produktu
+(<code>element.product-work-surface</code>) w teście produktu.</p>
+<h2 id="funkcje-zależne-od-llm">Funkcje zależne od LLM</h2>
+<p>Kontrolowany provider służy wyłącznie stabilnym, deterministycznym testom i nie
+jest realnym E2E. Dowód integracji uruchamia prawdziwą aplikację przez
+rzeczywisty gateway i skonfigurowanego dostawcę, wykonuje typową akcję
+użytkownika oraz potwierdza widoczny wynik i trwałość, jeśli występuje.
+Niedostępny dostawca daje receipt awarii, nie sukces.</p>
+<p>Nie przenoś do procesu portów, bundle ID, stanów, danych, publicznych ID ani
+przypadków produktu.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>process/docs/adapters/flutter.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

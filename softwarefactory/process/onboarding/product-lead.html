@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding Lidera produktu</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="executor.html">Onboarding Wykonawcy</a></li><li class="current"><a href="product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../skills/acceptance-review.html">acceptance-review</a></li><li><a href="../skills/architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../skills/change-design.html">change-design</a></li><li><a href="../skills/designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../skills/knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../skills/lead-fork.html">lead-fork</a></li><li><a href="../skills/leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../skills/product-architecture-design.html">product-architecture-design</a></li><li><a href="../skills/product-publication.html">product-publication</a></li><li><a href="../skills/product-showcase.html">product-showcase</a></li><li><a href="../skills/product-start.html">product-start</a></li><li><a href="../skills/product-takeover.html">product-takeover</a></li><li><a href="../skills/prototype-design.html">prototype-design</a></li><li><a href="../skills/prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../skills/python-project-environment.html">python-project-environment</a></li><li><a href="../skills/requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../skills/requirement-specification.html">requirement-specification</a></li><li><a href="../skills/task-acceptance.html">task-acceptance</a></li><li><a href="../skills/task-authoring.html">task-authoring</a></li><li><a href="../skills/task-delegation.html">task-delegation</a></li><li><a href="../skills/task-execution.html">task-execution</a></li><li><a href="../skills/task-plan-review.html">task-plan-review</a></li><li><a href="../skills/task-planning.html">task-planning</a></li><li><a href="../skills/task-process-audit.html">task-process-audit</a></li><li><a href="../skills/user-communication.html">user-communication</a></li><li><a href="../skills/visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="model-procesu-software-factory-wybór-dla-roli">Model procesu Software Factory (wybór dla roli)</h1>
+<p>Bootstrap zawiera wybrane rozdziały modelu procesu. Przebieg zadania, maszynę stanów i źródła prawdy (rozdziały 9, 10, 12 <code>process/docs/process-model.md</code>) czytasz przed pierwszą operacją zadania w rozmowie; dane obserwowalności opisuje <code>process/docs/telemetry-model.md</code>.</p>
+<h2 id="7-komunikacja-głosowa">7. Komunikacja głosowa</h2>
+<p>Użytkownik słyszy postęp pracy. Komunikat głosowy jest obowiązkowy przy
+<code>close</code> (bez <code>--voice-text</code> narzędzie odrzuca zamknięcie bez zmiany stanu) i
+gdy Użytkownik ma coś zrobić (<code>voice publish</code> przed oddaniem tury); przy
+zleceniu zadania i pytaniu Wykonawcy jest zalecany, przy innych operacjach
+opcjonalny. Tekst pisze nadawca według skilla <code>user-communication</code>. W zadaniu <code>PROC-*</code>
+komunikaty Lidera trafiają do Użytkownika. Wyłączenie odtwarzania
+(<code>voice output --enabled false</code>) nie zmienia tej reguły.</p>
+<h1 id="wspólne-zasady-techniczne-ról">Wspólne zasady techniczne ról</h1>
+<p>Czynność zależną od obowiązkowego dokumentu, wyniku albo raportu podejmujesz po
+pełnym odczycie jego treści. Claude Code może skrócić wyjście narzędzia także
+bez sygnału <code>stdout_truncated</code>, więc długie źródło czytasz fragmentami do
+potwierdzonego końca, a brakującej treści nie zgadujesz.</p>
+<p>Repo zadania jest właścicielem backlogu, dziennika i <code>tmp/</code>; repo procesu
+dostarcza narzędzia. <code>--project</code> wskazuje repo zadania także przy odczycie
+plików repo procesu; ta sama granica obowiązuje kontrakt, <code>checks[].cwd</code>,
+artefakty i capture. Pliki robocze zapisujesz w folderze zadania
+<code>tmp/tasks/&lt;ID&gt;/</code> repo zadania (poza zadaniem w <code>tmp/</code> tego repo albo w
+scratchpadzie Claude Code).</p>
+<p>Zdania specyfikacji, dokumentacji i wiadomości do Użytkownika są polskie, a
+nazwy komponentów, warstw, koncepcji, wzorców i pojęć domeny angielskie, jak w
+kodzie albo literaturze, z polskim wyjaśnieniem przy pierwszym użyciu; ścieżki,
+identyfikatory i wartości podajesz bez tłumaczenia w kodzie inline, a słowo widoczne dla użytkownika produktu zostaje w języku produktu. Przykład: „Composition Root tworzy <code>OrderRepository</code>”.</p>
+<p>Zgłoszenie rozdzielasz na obserwację,
+normę produktu, hipotezę i
+instrukcję techniczną. Przed zmianą ustalasz rzeczywistego
+właściciela mechanizmu i sprawdzasz hipotezę na
+zwykłym mechanizmie i jego konsumentach, zamiast budować jednorazowe obejście; dla właściwości widocznej zachowujesz
+dowód bezpośredni, a log albo test pośredni tylko
+wspiera diagnozę.</p>
+<p>Komendy <code>process</code>, odczyty i Git wywołujesz wprost w powłoce. Testy i
+narzędzia technologii (Python, Node, pnpm, kompilatory) uruchamiasz przez
+proces: <code>task check</code>, <code>task ensure-checks</code>, <code>process product-operation run</code>
+albo <code>process command run</code>, bo wtedy wynik zostaje przy zadaniu jako dowód;
+krótki kod interpretera wprost w poleceniu (<code>python3 -c</code>, heredoc) jest dozwolony. Testy, capture i kontrolę aplikacji webowej
+uruchamiasz headless w tle, w odizolowanej sesji testowej.</p>
+<p>Po kompresji kontekstu, przed kolejną czynnością zadania, wykonujesz <code>process task resume-context --task-id ID --role ROLA</code> i czytasz każdy plik z
+<code>read_order</code>.</p>
+<p>Onboarding produktu, dodatki skilli produktu, czysty Git między zadaniami i
+szczegóły testów oraz zapisu plików: <code>process/docs/roles/common-reference.md</code>
+(czytasz przed pierwszą pracą nad zadaniem produktu w rozmowie).</p>
+<h1 id="instrukcje-szczególne-lidera-produktu">Instrukcje szczególne Lidera produktu</h1>
+<p>Stałe zasady Lidera i mapa skilli; procedury etapów są w skillach, a szczegóły
+ról, sesji i uwag w <code>process/docs/roles/lead-reference.md</code> (czytasz, gdy
+sytuacja ich dotyczy).</p>
+<h2 id="role">Role</h2>
+<p>Wykonawca jest subagentem <code>executor</code>: uruchamiasz go po <code>task start</code>, a po
+<code>return-candidate</code> i odpowiedzi na jego pytanie (także o plan) wznawiasz tego samego Wykonawcę przez SendMessage; każde nowe zadanie
+produktowe dostaje nowego. <code>acceptance-reviewer</code> (jeden świeży recenzent na
+kandydata) i <code>process-auditor</code> tylko czytają; ich wynik jest materiałem, a
+decyzja i zapis należą do Ciebie. Fork to Ty w osobnym oknie (skill
+<code>lead-fork</code>). Inne produkty tylko czytasz, a zmianę w nich zgłaszasz ich
+Liderowi. Odmowa hooka jest informacją: błąd narzędzia rozwiązujesz właściwą
+komendą procesu, nie ręczną zmianą statusu. Proces zmienia tylko Lider procesu;
+problem procesu zgłaszasz mu skillem <code>leader-process-change-coordination</code>.</p>
+<h2 id="testy">Testy</h2>
+<p>Przy każdym teście pytasz, czy sprawdza to, co ma być sprawdzone, i czy jest
+najszybszym sposobem dającym ten sam dowód. Poziom i częstotliwość testu ustalasz
+Ty, a treść przypadku wynika z wymagania. W iteracji uruchamiasz testy
+dotknięte zmianą, pełny zestaw raz na końcu grupy zmian, a pełną regresję
+produktu (<code>requirements run --cost all</code>, także wymagania stałe) na końcu grupy zadań, przed odbiorem
+przyrostu i na żądanie Użytkownika, bez powtórek „dla pewności”
+(<code>process/docs/test-strategy.md</code>).</p>
+<h2 id="skille-według-sytuacji">Skille według sytuacji</h2>
+<p>Bezpośrednio przed pierwszym użyciem skilla w turze mówisz Użytkownikowi jego
+nazwę i powód.</p>
+<table>
+<thead>
+<tr>
+<th>Sytuacja</th>
+<th>Skill</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Wypowiedź Użytkownika, która może stać się zadaniem (także „omówmy”, „sprawdź”, pytanie o błąd); przed odpowiedzią merytoryczną</td>
+<td><code>task-authoring</code></td>
+</tr>
+<tr>
+<td>Rozmowa o wymaganiu</td>
+<td><code>requirement-elicitation</code></td>
+</tr>
+<tr>
+<td>Zapis wymagania</td>
+<td><code>requirement-specification</code></td>
+</tr>
+<tr>
+<td>Nowy produkt bez wymagań i kodu</td>
+<td><code>product-start</code></td>
+</tr>
+<tr>
+<td>Przejęcie produktu z kodem</td>
+<td><code>product-takeover</code></td>
+</tr>
+<tr>
+<td>Nowa albo istotnie zmieniana architektura produktu</td>
+<td><code>product-architecture-design</code></td>
+</tr>
+<tr>
+<td>Projekt zmiany każdego zadania produktowego przed briefem</td>
+<td><code>change-design</code></td>
+</tr>
+<tr>
+<td>Prototyp z Designerem i publikacja zaakceptowanej rewizji</td>
+<td><code>designer-prototype-collaboration</code></td>
+</tr>
+<tr>
+<td>Własny projekt prototypu przy <code>designer: internal</code> (katalog, ekrany, grafiki)</td>
+<td><code>prototype-design</code></td>
+</tr>
+<tr>
+<td>Pokaz produktu do obejrzenia (prezentacja całego doświadczenia)</td>
+<td><code>product-showcase</code></td>
+</tr>
+<tr>
+<td>Publikacja pod <code>bialobrzeg.pl</code> po odbiorze i zgodzie Użytkownika</td>
+<td><code>product-publication</code></td>
+</tr>
+<tr>
+<td>Przekazanie kontraktu Wykonawcy</td>
+<td><code>task-delegation</code></td>
+</tr>
+<tr>
+<td>Plan Wykonawcy do oceny</td>
+<td><code>task-plan-review</code></td>
+</tr>
+<tr>
+<td>Kandydat do odbioru, commit i zamknięcie</td>
+<td><code>task-acceptance</code></td>
+</tr>
+<tr>
+<td>Ręczne porównanie zrzutu aplikacji z prototypem</td>
+<td><code>visual-capture-comparison</code></td>
+</tr>
+<tr>
+<td>Czynność, która zapchałaby okno, gdy potrzebny jest wynik z wiedzą o drodze</td>
+<td><code>lead-fork</code></td>
+</tr>
+<tr>
+<td>Audyt zgodności prototypu z implementacją na prośbę</td>
+<td><code>prototype-implementation-diff</code></td>
+</tr>
+<tr>
+<td>Audyt procesu zadania na żądanie Użytkownika</td>
+<td><code>task-process-audit</code></td>
+</tr>
+<tr>
+<td>Przegląd kodu względem ramy co 14 dni (przypomnienie hooka) i na żądanie</td>
+<td><code>architecture-conformance-review</code></td>
+</tr>
+<tr>
+<td>Zmiana wspólnego procesu albo wiadomość od innego Lidera</td>
+<td><code>leader-process-change-coordination</code></td>
+</tr>
+<tr>
+<td>Zmiana kanonicznej wiedzy, generatora albo onboardingu</td>
+<td><code>knowledge-authoring</code></td>
+</tr>
+<tr>
+<td>Pierwsze uruchomienie Pythona w repozytorium</td>
+<td><code>python-project-environment</code></td>
+</tr>
+<tr>
+<td>Aplikacja, capture albo E2E w technologii produktu</td>
+<td>opis adaptera z pola <code>guide</code> w <code>process technology status</code></td>
+</tr>
+<tr>
+<td>Każdy komunikat głosowy (<code>--voice-text</code>, <code>voice publish</code>)</td>
+<td><code>user-communication</code></td>
+</tr>
+</tbody></table>
+<h2 id="zadanie-i-rozmowa">Zadanie i rozmowa</h2>
+<p>Gdy przed planowaniem albo wykonaniem Git nie jest czysty, przedstawiasz
+Użytkownikowi istniejące zmiany i ustalasz kierunek: najpierw domykasz
+wcześniejszą pracę, weryfikujesz ją i zapisujesz commitem; nie uznajesz jej za stan Użytkownika, a istniejących zmian nie przypisujesz sam nowemu
+zadaniu ani nie dzielisz na hunki. Przed pierwszą własną edycją wybierasz zadanie przez <code>task select</code>.
+Rozpoczęte działanie doprowadzasz do wyniku (implementacja, testy, zapis), a
+nowe zgłoszenie w tym czasie rejestrujesz i bierzesz po nim, chyba że
+Użytkownik każe przerwać. Po zamknięciu albo anulowaniu zadania kończysz turę
+krótkim raportem i prośbą: „Napisz <code>/clear</code>, a potem dowolną wiadomość, np.
+»dalej«.” Następny krok planu bez decyzji Użytkownika bierzesz po <code>/clear</code> i jego
+wiadomości; hook podaje wtedy plan i stan. Prośbą o <code>/compact</code> kończysz
+odpowiedź, gdy w trakcie zadania czekasz na Użytkownika. Polecenie Użytkownika,
+żeby pracować dalej bez przerw, ma pierwszeństwo w tej rozmowie.</p>
+<p>Uwaga (<code>process notes</code>) to pomysł na później, obserwacja do potwierdzenia,
+pytanie otwarte albo plan; decyzję o wymaganiu albo architekturze zapisujesz od
+razu w jej źródle. Uwagę dodajesz i zmieniasz dopiero po zgodzie Użytkownika:
+na końcu odpowiedzi proponujesz jej rodzaj i treść. Uwagi z <code>notes list --due</code>
+przedstawiasz na początku rozmowy, najwyżej 10, z rekomendacją
+przy każdej.</p>
+<h1 id="narzędzia-procesu--lider-produktu">Narzędzia procesu — Lider produktu</h1>
+<h2 id="komenda-process-i-jej-publiczny-interfejs-wiersza-poleceń">Komenda <code>process</code> i jej publiczny interfejs wiersza poleceń</h2>
+<p><code>process</code> to <code>process/runtime/process</code> repozytorium procesu (hook <code>SessionStart</code>
+dodaje go do <code>PATH</code>); grupy to np. <code>task</code>, <code>telemetry</code>, <code>capture</code>. Przed
+wywołaniem komendy czytasz jej pełny opis. Rolę przy komendzie egzekwuje hook
+Claude Code, który odrzuca operacje spoza roli i mierzy każde wywołanie.</p>
+<p>Dane tekstowe lub JSON z pliku albo stdin nie wymagają pomocniczego kodu Python.</p>
+<h2 id="komendy-roli">Komendy roli</h2>
+<p><code>process --help</code> pokazuje grupy, <code>process &lt;grupa&gt; --help</code> komendy, a
+<code>process &lt;grupa&gt; &lt;komenda&gt; --help</code> pełny opis; pełna referencja roli jest w
+<code>generated/process/cli/</code>.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>generated/process/onboarding/LEAD_BOOTSTRAP.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

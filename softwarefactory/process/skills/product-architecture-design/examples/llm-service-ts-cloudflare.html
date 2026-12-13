@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: examples/llm-service-ts-cloudflare</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="przykład-syntetyczny-produkt-z-zewnętrzną-usługą-o-długich-wywołaniach-tutor-językowy-na-modelu-językowym">Przykład syntetyczny: produkt z zewnętrzną usługą o długich wywołaniach (tutor językowy na modelu językowym)</h1>
+<p><strong>Spis treści</strong></p>
+<ul>
+<li><a href="#1-natura-produktu-cechy-i-scenariusze-jako%C5%9Bci">1. Natura produktu, cechy i scenariusze jakości</a></li>
+<li><a href="#2-koncepcje-i-odrzucone-warianty">2. Koncepcje i odrzucone warianty</a></li>
+<li><a href="#3-wsp%C3%B3lny-j%C4%99zyk">3. Wspólny język</a></li>
+<li><a href="#4-model-domeny">4. Model domeny</a></li>
+<li><a href="#5-model-stanu">5. Model stanu</a></li>
+<li><a href="#6-zmiana-stanu">6. Zmiana stanu</a></li>
+<li><a href="#technologia-product-start-krok-3">Technologia (product-start, krok 3)</a></li>
+<li><a href="#7-komponenty-z-testem-usuni%C4%99cia">7. Komponenty (z testem usunięcia)</a></li>
+<li><a href="#9-uk%C5%82ad-kodu-i-jednostki-wdro%C5%BCenia">9. Układ kodu i jednostki wdrożenia</a></li>
+<li><a href="#11-regu%C5%82y-zale%C5%BCno%C5%9Bci-i-zakazy">11. Reguły zależności i zakazy</a></li>
+<li><a href="#13-projekt-zmiany-zatrzymaj-odpowied%C5%BA">13. Projekt zmiany: „Zatrzymaj odpowiedź”</a></li>
+<li><a href="#158-sekrety-per-produkt">15.8 Sekrety per produkt</a></li>
+<li><a href="#%C5%BAr%C3%B3d%C5%82a-sprawdzone-2026-10-27">Źródła (sprawdzone 2026-10-27)</a></li>
+<li><a href="#punkty-niezweryfikowane">Punkty niezweryfikowane</a></li>
+</ul>
+<p>Przykład <strong>metody</strong>, nie szablon: z natury produktu (zawodne, płatne, długie
+wywołania) wychodzą inne koncepcje niż w przykładzie gry offline (<a href="sumlands.html">sumlands.md</a>). Odnośniki
+<code>[S1]</code>… prowadzą do „Źródeł”. <strong>Wejście:</strong> wymagania MVP; logowanie poza
+zakresem — serwer dostaje uwierzytelniony <code>learnerId</code>. <strong>Pominięte sekcje</strong>
+(8, 10, 12, 14, 15.1–15.7, 15.9) nie pokazują nic ponad inne przykłady.</p>
+<h2 id="1-natura-produktu-cechy-i-scenariusze-jakości">1. Natura produktu, cechy i scenariusze jakości</h2>
+<p><strong>Tutor</strong> prowadzi z uczniem rozmowy w języku obcym (lista rozmów, powrót do
+każdej); odpowiedź generuje model zewnętrznego dostawcy. Platformy: web, macOS, iOS, Android.</p>
+<ul>
+<li><strong>Długie wywołanie, strumieniowane:</strong> sekundy–dziesiątki sekund; tekst widać od pierwszego fragmentu.</li>
+<li><strong>Zawodne:</strong> dostawca odmawia z powodu limitu albo zwraca błąd serwera, przekracza czas, zrywa strumień; telefon gubi sieć.</li>
+<li><strong>Płatne per token, z sekretem:</strong> klucz dostawcy daje dostęp do konta płatnika.</li>
+<li><strong>Historia per uczeń:</strong> dane ucznia nie są potrzebne innym; brak zapytań przekrojowych w MVP.</li>
+</ul>
+<p><strong>Trzy najważniejsze:</strong> zawodność dostawcy, koszt z sekretem, długie
+strumieniowane wywołanie. Nieistotne: współpraca w czasie rzeczywistym, duże
+wolumeny, offline (bez sieci tutor nie działa).</p>
+<p>Porównanie z produktami o podobnej naturze:</p>
+<ul>
+<li>Nygard [S1] — wzorce stabilności systemów wołających zawodne usługi
+(Timeouts, Bulkheads, Fail Fast); uzasadnia cechę „zawodne” i jej taktyki.</li>
+<li>Cockburn [S3] — aplikacja rozwijana i testowana w izolacji od urządzeń i
+usług zewnętrznych; uzasadnia oddzielenie rdzenia od dostawcy i sieci (QA5).</li>
+<li>Dokumentacja AI Gateway [S4], [S5], [S6] — gateway modelu przed dostawcą
+oferuje limit czasu liczony do pierwszej części odpowiedzi, limit szybkości
+i budżet kosztów; uzasadnia cechy „długie wywołanie” i „koszt z sekretem”
+kontrolowane po stronie serwera, przed dostawcą.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kontekst</th>
+<th>Bodziec</th>
+<th>Reakcja</th>
+<th>Metryka</th>
+<th>Priorytet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>QA1</td>
+<td>rozmowa otwarta</td>
+<td>uczeń wysyła wiadomość</td>
+<td>pierwszy fragment widoczny</td>
+<td>p95 czasu do pierwszego fragmentu &lt; 2 s; narzut serwera &lt; 100 ms</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>QA2</td>
+<td>dostawca zwraca błąd serwera albo milczy</td>
+<td>brak pierwszego fragmentu w 10 s</td>
+<td>ponowienie/model zapasowy; po wyczerpaniu — błąd z „Spróbuj ponownie”</td>
+<td>≤ 15 s do komunikatu; 0 utraconych wiadomości ucznia; 0 wskaźników „pisze…” dłużej niż limit</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>QA3</td>
+<td>uczeń (albo skrypt z jego tokenem)</td>
+<td>wysyła setki żądań</td>
+<td>odmowa przed dostawcą</td>
+<td>0 wywołań dostawcy ponad limit (np. 30 / 10 min na ucznia) i budżet miesięczny; 0 wystąpień klucza dostawcy w paczce klienta</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>QA4</td>
+<td>telefon traci sieć w trakcie odpowiedzi</td>
+<td>ponowne otwarcie rozmowy</td>
+<td>historia spójna: <code>completed</code> albo <code>interrupted</code> z częściowym tekstem</td>
+<td>0 odpowiedzi w stanie <code>streaming</code> starszych niż 60 s bez aktywnego wywołania dostawcy</td>
+<td>średni</td>
+</tr>
+<tr>
+<td>QA5 (zmiana)</td>
+<td>właściciel produktu</td>
+<td>zmiana dostawcy albo modelu</td>
+<td>zmiana tylko w adapterze modelu na serwerze i jego konfiguracji</td>
+<td>0 zmian w kliencie</td>
+<td>średni</td>
+</tr>
+</tbody></table>
+<h2 id="2-koncepcje-i-odrzucone-warianty">2. Koncepcje i odrzucone warianty</h2>
+<p><strong>Całość jednym zdaniem:</strong> cienki klient ze strumieniem od magazynu historii
+per uczeń, który woła serwerowy gateway modelu. Klient rozmawia tylko z
+serwerem; gateway jest jedynym rozmówcą dostawcy.</p>
+<table>
+<thead>
+<tr>
+<th>Koncepcja (poziom)</th>
+<th>Pytanie</th>
+<th>Wymóg</th>
+<th>Źródło</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>gateway po stronie serwera z limitem czasu, ponowieniem i modelem zapasowym</strong> (wzorzec)</td>
+<td>gdzie żyje klucz; co robi wywołanie, gdy dostawca zawodzi</td>
+<td>QA2, QA3, QA5</td>
+<td>[S2]; Timeouts [S1]</td>
+</tr>
+<tr>
+<td><strong>limit szybkości i budżet przed dostawcą</strong> (taktyka)</td>
+<td>kto zatrzymuje koszt</td>
+<td>QA3</td>
+<td>rozumowanie z QA3</td>
+</tr>
+<tr>
+<td><strong>Ports and Adapters</strong> (wzorzec): port modelu na serwerze</td>
+<td>jak oddzielić rdzeń od dostawcy</td>
+<td>QA5; testy bez dostawcy</td>
+<td>[S3]</td>
+</tr>
+<tr>
+<td><strong>Bulkhead + Fail Fast per uczeń</strong> (wzorce): jedna aktywna generacja, kolejna odrzucana od razu</td>
+<td>izolacja ucznia, brak równoległych płatnych wywołań</td>
+<td>QA3, QA4</td>
+<td>[S1]</td>
+</tr>
+<tr>
+<td><strong>magazyn historii per uczeń z jedną generacją naraz</strong> (nazwa opisowa, nie uznana)</td>
+<td>gdzie stan i koordynacja</td>
+<td>QA3, QA4</td>
+<td>cecha „historia per uczeń”</td>
+</tr>
+<tr>
+<td><strong>strumieniowanie bez buforowania</strong> (taktyka)</td>
+<td>jak dowieźć QA1</td>
+<td>QA1</td>
+<td>realizacja w sekcji 7 [S8]</td>
+</tr>
+<tr>
+<td><strong>zewnętrzny magazyn stanu rozmowy w kliencie</strong> (wzorzec)</td>
+<td>skąd widok czyta stan</td>
+<td>QA1, QA4</td>
+<td>mechanizm frameworka w sekcji 7</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Odrzucone</th>
+<th>Dlaczego nie</th>
+<th>Źródło / warunek powrotu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>klient woła dostawcę bezpośrednio (klucz w aplikacji)</td>
+<td>klucz z paczki da się wydobyć; brak miejsca na limit i budżet (QA3)</td>
+<td>[S2]; nigdy: klucz w paczce klienta łamie QA3 niezależnie od skali i platformy</td>
+</tr>
+<tr>
+<td>pamięć podręczna odpowiedzi</td>
+<td>rozmowa spersonalizowana — powtórki promptu praktycznie nie występują; ryzyko podania cudzej odpowiedzi</td>
+<td>z rozumowania; gdy pojawią się odpowiedzi niezależne od ucznia i historii (np. stałe objaśnienia gramatyki)</td>
+</tr>
+<tr>
+<td>własny wyłącznik (circuit breaker)</td>
+<td>QA2 pokrywa ponowienie + model zapasowy; stan wyłącznika wymagałby wspólnego miejsca</td>
+<td>[S1]; gdy model zapasowy nie wystarczy</td>
+</tr>
+</tbody></table>
+<h2 id="3-wspólny-język">3. Wspólny język</h2>
+<table>
+<thead>
+<tr>
+<th>Pojęcie</th>
+<th>W kodzie</th>
+<th>Znaczenie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>uczeń</td>
+<td><code>learner</code></td>
+<td>uwierzytelniona osoba; jednostka izolacji (bulkhead)</td>
+</tr>
+<tr>
+<td>rozmowa</td>
+<td><code>Conversation</code></td>
+<td>wiadomości ucznia i tutora w jednym języku docelowym</td>
+</tr>
+<tr>
+<td>wiadomość</td>
+<td><code>Message</code></td>
+<td>zakończona wypowiedź ucznia albo tutora; po zapisie niezmienna</td>
+</tr>
+<tr>
+<td>generacja</td>
+<td><code>Generation</code></td>
+<td>jedno wywołanie modelu dające odpowiedź tutora, z cyklem życia</td>
+</tr>
+<tr>
+<td>fragment</td>
+<td><code>TokenDelta</code></td>
+<td>kawałek tekstu odpowiedzi doklejany do <code>partial</code></td>
+</tr>
+<tr>
+<td>częściowy tekst</td>
+<td><code>partial</code></td>
+<td>tekst odebrany do chwili zatrzymania albo błędu</td>
+</tr>
+<tr>
+<td>anulowana / nieudana / przerwana</td>
+<td><code>cancelled</code> / <code>failed</code> / <code>interrupted</code></td>
+<td>zatrzymał uczeń / błąd dostawcy / utrata połączenia albo porzucenie wykryte przy odczycie</td>
+</tr>
+<tr>
+<td>dostawca</td>
+<td><code>provider</code></td>
+<td>zewnętrzna usługa modelu; płatna, zawodna</td>
+</tr>
+</tbody></table>
+<h2 id="4-model-domeny">4. Model domeny</h2>
+<table>
+<thead>
+<tr>
+<th>Byt (właściciel: magazyn historii ucznia)</th>
+<th>Kategoria (DDD [S13])</th>
+<th>Dowód</th>
+<th>Przypadek brzegowy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Conversation</code></td>
+<td>encja</td>
+<td>tożsamość trwa mimo nowych wiadomości</td>
+<td>bez wiadomości i bez generacji (<code>generation: null</code>)</td>
+</tr>
+<tr>
+<td><code>Message</code></td>
+<td>Value Object ze stałym <code>id</code></td>
+<td>po zakończeniu się nie zmienia</td>
+<td>odpowiedź tutora powstaje dopiero przy <code>completed</code></td>
+</tr>
+<tr>
+<td><code>Generation</code></td>
+<td>encja z jawną maszyną stanów</td>
+<td>cykl życia od wysłania do końca</td>
+<td><code>failed</code> przed pierwszym fragmentem ma pusty <code>partial</code></td>
+</tr>
+</tbody></table>
+<pre><code class="language-ts">type ConversationId = string; type GenerationId = string;   // np. &#39;conv_01J9Z…&#39;
+interface Message { readonly id: string; readonly role: &#39;learner&#39; | &#39;tutor&#39;; readonly text: string; readonly createdAt: string } // ISO 8601
+interface Conversation { readonly id: ConversationId; readonly title: string; readonly targetLanguage: &#39;es&#39; | &#39;de&#39; | &#39;en&#39;;
+  readonly messages: readonly Message[]; readonly generation: Generation | null } // najwyżej jedna aktywna albo ostatnia
+type FailureReason = &#39;provider_unavailable&#39; | &#39;rate_limited&#39; | &#39;budget_exceeded&#39; | &#39;timeout&#39;;
+type Generation =                        // maszyna stanów jako unia rozróżniana [S14]
+  | { readonly id: GenerationId; readonly state: &#39;pending&#39;; readonly startedAt: string }
+  | { readonly id: GenerationId; readonly state: &#39;streaming&#39;; readonly startedAt: string; readonly partial: string }
+  | { readonly id: GenerationId; readonly state: &#39;completed&#39;; readonly messageId: string }
+  | { readonly id: GenerationId; readonly state: &#39;failed&#39;; readonly reason: FailureReason; readonly partial: string }
+  | { readonly id: GenerationId; readonly state: &#39;cancelled&#39; | &#39;interrupted&#39;; readonly partial: string };
+
+const conversation: Conversation = {
+  id: &#39;conv_01&#39;, title: &#39;En el café&#39;, targetLanguage: &#39;es&#39;,
+  messages: [{ id: &#39;m1&#39;, role: &#39;learner&#39;, text: &#39;Quiero un café, por favor&#39;, createdAt: &#39;2026-10-27T09:00:00Z&#39; }],
+  generation: { id: &#39;g1&#39;, state: &#39;streaming&#39;, startedAt: &#39;2026-10-27T09:00:00Z&#39;, partial: &#39;¡Claro! ¿Con leche&#39; },
+};
+</code></pre>
+<h2 id="5-model-stanu">5. Model stanu</h2>
+<table>
+<thead>
+<tr>
+<th>Stan</th>
+<th>Właściciel</th>
+<th>Trwałość</th>
+<th>Rodzaj magazynu</th>
+<th>Po restarcie / zerwaniu</th>
+<th>Współbieżność</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Conversation</code>, <code>Message</code></td>
+<td>magazyn historii ucznia</td>
+<td>trwały; wiadomość ucznia zapisana <strong>przed</strong> wywołaniem dostawcy (QA2)</td>
+<td>magazyn historii, jeden na ucznia</td>
+<td>bez zmian</td>
+<td>jedna generacja naraz per uczeń</td>
+</tr>
+<tr>
+<td><code>Generation</code></td>
+<td>magazyn historii ucznia</td>
+<td>trwały (zapis przy każdym przejściu; <code>partial</code> co ~1 s)</td>
+<td>j.w.</td>
+<td><code>streaming</code> starsze niż 60 s → <code>interrupted</code> przy następnym odczycie, <strong>tylko gdy w obiekcie nie trwa aktywne wywołanie tej generacji</strong> (<code>this.active</code> puste albo dla innej generacji, sekcja 7); długa, poprawna generacja trwa dalej (QA4)</td>
+<td>j.w.</td>
+</tr>
+<tr>
+<td>stan widoku rozmowy</td>
+<td>magazyn stanu w kliencie</td>
+<td>pamięć</td>
+<td>proces klienta</td>
+<td>pobrany ponownie z serwera</td>
+<td>nie dotyczy: jeden widok</td>
+</tr>
+<tr>
+<td>klucz dostawcy</td>
+<td>serwer</td>
+<td>trwały</td>
+<td>magazyn sekretów, poza kodem</td>
+<td>nie dotyczy</td>
+<td>nie dotyczy</td>
+</tr>
+</tbody></table>
+<p><strong>Uszkodzony zapis.</strong> Wiersz rozmowy, który przy odczycie nie przechodzi walidacji typów z <code>packages/contract</code> (np.
+nieznany <code>state</code> generacji), nie blokuje ucznia: rozmowa jest na liście oznaczona jako nieczytelna, z wpisem w
+dzienniku (<code>learnerId</code>, <code>conversationId</code>), a pozostałe rozmowy działają. Nieczytelna sama <code>Generation</code> przy czytelnych
+wiadomościach → <code>interrupted</code> z pustym <code>partial</code>; wiadomości zostają. Punkt powrotu: lista rozmów, z której uczeń otwiera
+inną albo zaczyna nową. Stan widoku w kliencie nie ma zapisu — pobierany ponownie z serwera.</p>
+<p><strong>Wersja formatu historii.</strong> Magazyn historii ucznia trzyma <code>schema_version</code>; numerowane migracje wykonuje
+<code>LearnerHistory</code> przy pierwszym dostępie po wdrożeniu, przed obsługą żądania. Nowe pole opcjonalne nie podnosi wersji;
+zmiana kształtu albo znaczenia pola (np. nowy wariant <code>Generation</code>) — nowa wersja i migracja. Zapisana wersja wyższa niż
+zna kod (cofnięte wdrożenie) → odmowa obsługi z wpisem w dzienniku, bez zapisu, żeby nie zniszczyć danych nowszej wersji.</p>
+<h2 id="6-zmiana-stanu">6. Zmiana stanu</h2>
+<table>
+<thead>
+<tr>
+<th>Zdarzenie</th>
+<th>Kto wytwarza</th>
+<th>Kto reaguje</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>MessageSubmitted</code> (<code>conversationId</code>, <code>text</code>)</td>
+<td>uczeń w widoku rozmowy</td>
+<td>magazyn historii: zapis, nowa generacja albo odmowa (Fail Fast)</td>
+</tr>
+<tr>
+<td><code>GenerationCancelRequested</code> (<code>generationId</code>)</td>
+<td>uczeń w widoku rozmowy</td>
+<td>magazyn historii: <code>cancelled</code>, przerwanie wywołania dostawcy</td>
+</tr>
+<tr>
+<td><code>ConversationOpened</code> (<code>conversationId</code>)</td>
+<td>widok rozmowy</td>
+<td>magazyn historii: zwraca stan; tu uzgodnienie <code>interrupted</code></td>
+</tr>
+<tr>
+<td><code>GenerationStarted</code>, <code>TokenDelta</code>, <code>GenerationCompleted</code>, <code>GenerationFailed</code></td>
+<td>magazyn historii</td>
+<td>magazyn stanu w kliencie → widok</td>
+</tr>
+</tbody></table>
+<p>Klient <strong>nie wysyła</strong> nazwy modelu, limitu długości odpowiedzi ani promptu systemowego — to
+decyzje gatewaya (QA3, QA5). Przejścia <code>Generation</code> (każde inne odrzucone):</p>
+<table>
+<thead>
+<tr>
+<th>Z</th>
+<th>Zdarzenie</th>
+<th>Do</th>
+<th>Punkt powrotu dla ucznia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>—</td>
+<td><code>MessageSubmitted</code> (brak aktywnej generacji)</td>
+<td><code>pending</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>pending</code></td>
+<td>pierwszy fragment od dostawcy</td>
+<td><code>streaming</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>pending</code>, <code>streaming</code></td>
+<td>koniec strumienia</td>
+<td><code>completed</code> (+ <code>Message</code> tutora)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>pending</code></td>
+<td>błąd gatewaya po wyczerpaniu ponowień / odmowa z powodu limitu</td>
+<td><code>failed(reason, partial: &#39;&#39;)</code></td>
+<td>wiadomość ucznia zapisana; „Spróbuj ponownie”</td>
+</tr>
+<tr>
+<td><code>streaming</code></td>
+<td><strong>błąd dostawcy w trakcie strumienia</strong> (błąd serwera dostawcy, zerwany strumień dostawcy)</td>
+<td><code>failed(&#39;provider_unavailable&#39;, partial)</code></td>
+<td>zachowany <code>partial</code> jako niedokończona odpowiedź; „Spróbuj ponownie” tworzy nową generację</td>
+</tr>
+<tr>
+<td><code>pending</code>, <code>streaming</code></td>
+<td><code>GenerationCancelRequested</code></td>
+<td><code>cancelled</code></td>
+<td>zachowany <code>partial</code>; pole wiadomości aktywne</td>
+</tr>
+<tr>
+<td><code>pending</code>, <code>streaming</code></td>
+<td>zerwane połączenie z klientem albo — przy odczycie, gdy nie trwa aktywne wywołanie tej generacji — <code>startedAt</code> starsze niż 60 s</td>
+<td><code>interrupted</code></td>
+<td>zachowany <code>partial</code> (pusty w <code>pending</code>) po ponownym otwarciu</td>
+</tr>
+</tbody></table>
+<p><code>streaming → failed</code> wynika z QA2 (0 wskaźników „pisze…” ponad limit); bez
+ponowienia, bo powtórzyłoby pokazany tekst — decyduje uczeń.</p>
+<h2 id="technologia-product-start-krok-3">Technologia (product-start, krok 3)</h2>
+<table>
+<thead>
+<tr>
+<th>Kryterium</th>
+<th>Wybór</th>
+<th>Uzasadnienie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>jedna baza kodu klienta</td>
+<td>TypeScript + React, powłoka Tauri 2</td>
+<td>jeden kod React: na web jako strona, na macOS, iOS i Android w powłoce Tauri 2 (Tauri nie buduje wersji web)</td>
+</tr>
+<tr>
+<td>generowanie przez AI</td>
+<td>TypeScript</td>
+<td>niesprawdzone (zob. „Punkty niezweryfikowane”)</td>
+</tr>
+<tr>
+<td>dojrzałe narzędzia</td>
+<td>dependency-cruiser dla reguł zależności</td>
+<td>[S17]</td>
+</tr>
+<tr>
+<td>jedno rozwiązanie na podejście</td>
+<td>Cloudflare: Workers (serwer), AI Gateway (gateway modelu), Durable Objects (magazyn historii)</td>
+<td>gateway: limit czasu, ponowienie, fallback [S4], limit szybkości [S5], budżet [S6]; Durable Object per uczeń z SQLite [S7]; jednowątkowość daje „jedną generację naraz” bez blokad [S15]</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Odrzucone</th>
+<th>Dlaczego nie</th>
+<th>Źródło / warunek powrotu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D1 jako magazyn historii</td>
+<td>dane per uczeń bez zapytań przekrojowych; serializację „jedna generacja naraz” per uczeń DO daje z natury</td>
+<td>[S10]; gdy pojawią się raporty przekrojowe (np. postęp klasy)</td>
+</tr>
+<tr>
+<td>jeden globalny Durable Object</td>
+<td>wąskie gardło i pojedynczy punkt awarii</td>
+<td>[S7]</td>
+</tr>
+<tr>
+<td>Agents SDK, <code>AIChatAgent</code></td>
+<td>daje trwałe wiadomości, wznawianie strumienia i anulowanie; ale instancja trzyma <strong>jedną</strong> historię (<code>this.messages</code>), więc lista rozmów wymaga osobnego indeksu, a klient wiąże się z protokołem WebSocket SDK (<code>useAgentChat</code>) — QA5 przesuwa się na klienta; QA4 spełniamy prościej (<code>interrupted</code>)</td>
+<td>[S11]; przy wymaganiu „odpowiedź dokończa się i wraca po odzyskaniu sieci”</td>
+</tr>
+<tr>
+<td>cache odpowiedzi w AI Gateway</td>
+<td>jak „pamięć podręczna odpowiedzi” w sekcji 2</td>
+<td>[S12]</td>
+</tr>
+</tbody></table>
+<h2 id="7-komponenty-z-testem-usunięcia">7. Komponenty (z testem usunięcia)</h2>
+<table>
+<thead>
+<tr>
+<th>Komponent</th>
+<th>Gdzie</th>
+<th>Rola</th>
+<th>Test usunięcia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ChatStore</code></td>
+<td>klient</td>
+<td>zewnętrzny magazyn stanu rozmowy; składa <code>TokenDelta</code> w <code>partial</code></td>
+<td>bez niego każdy ekran sam składałby strumień i stan generacji</td>
+</tr>
+<tr>
+<td><code>HttpTutorApi</code></td>
+<td>klient</td>
+<td>jedyny kontakt klienta z siecią: żądania i odczyt strumienia NDJSON</td>
+<td>bez niego <code>fetch</code> i parsowanie strumienia rozlałyby się po <code>ChatStore</code> i UI; bez portu — jeden adapter (Worker to własna jednostka wdrożenia, nie usługa zewnętrzna), testy klienta na lokalnym Workerze z <code>FakeModelGateway</code></td>
+</tr>
+<tr>
+<td>UI (React)</td>
+<td>klient</td>
+<td>rysuje stan z <code>useSyncExternalStore</code> [S9], wysyła akcje</td>
+<td>— (konieczny)</td>
+</tr>
+<tr>
+<td><code>router</code> (Worker <code>fetch</code>)</td>
+<td>Worker</td>
+<td>uwierzytelnienie, wybór DO po <code>learnerId</code> (<code>getByName</code>)</td>
+<td>bez niego klient musiałby znać adresowanie DO</td>
+</tr>
+<tr>
+<td><code>LearnerHistory</code> (DO)</td>
+<td>Worker</td>
+<td>rozmowy, maszyna stanów <code>Generation</code>, bulkhead „jedna generacja”</td>
+<td>bez niego równoległe generacje i niespójna historia przy zerwaniach</td>
+</tr>
+<tr>
+<td><code>ModelGateway</code> (port) + <code>AiGatewayModel</code></td>
+<td>Worker</td>
+<td>jedyne wywołanie dostawcy przez AI Gateway; nagłówki timeout/retry, <code>max_tokens</code>, model</td>
+<td>bez niego wiedza o dostawcy rozlałaby się po DO (QA5); drugi adapter: dostawca z QA5, w testach <code>FakeModelGateway</code></td>
+</tr>
+</tbody></table>
+<p>Transport: POST <code>MessageSubmitted</code>, DELETE <code>GenerationCancelRequested</code>, GET
+<code>ConversationOpened</code>; do klienta strumień NDJSON bez buforowania [S8]. Zapis
+przed wywołaniem dostawcy w DO [S15]; rozłączenie klienta: <code>request.signal</code> [S16].</p>
+<p>Interfejs <code>ModelGateway</code> (<code>workers/tutor-gateway/src/model-gateway/model-gateway.ts</code>;
+woła go tylko <code>LearnerHistory</code>, adapter tworzy <code>router</code>):</p>
+<pre><code class="language-ts">export interface ModelTurn { readonly role: &#39;learner&#39; | &#39;tutor&#39;; readonly text: string }
+export type ModelChunk = { readonly kind: &#39;delta&#39;; readonly text: string } | { readonly kind: &#39;done&#39; };
+export class ModelGatewayError extends Error {
+  constructor(readonly reason: FailureReason, readonly afterFirstChunk: boolean) { super(reason); }
+}
+export interface ModelGateway {
+  // model, max_tokens, prompt systemowy i limit czasu ustala adapter z konfiguracji (QA3, QA5)
+  stream(history: readonly ModelTurn[], signal: AbortSignal): AsyncIterable&lt;ModelChunk&gt;;
+}
+</code></pre>
+<p>Tryby błędów: przed pierwszym fragmentem <code>ModelGatewayError</code> z <code>timeout</code>,
+<code>provider_unavailable</code> (po ponowieniach i modelu zapasowym), <code>rate_limited</code> (429
+[S5]) albo <code>budget_exceeded</code>; po pierwszym — <code>provider_unavailable</code>,
+<code>afterFirstChunk: true</code>; po <code>abort()</code> iteracja się kończy. <code>abort()</code> woła
+<code>cancelGeneration</code> (po zapisaniu <code>cancelled</code>) albo rozłączenie klienta
+(<code>request.signal</code> [S16]). Wywołanie w <code>learner-history.ts</code>:</p>
+<pre><code class="language-ts">const controller = new AbortController();
+this.active = { generationId, controller };                // bulkhead: drugi submit → odmowa
+try {
+  for await (const chunk of this.model.stream(turns, controller.signal))
+    if (chunk.kind === &#39;delta&#39;) this.appendPartial(generationId, chunk.text);   // zapis co ~1 s
+  if (!controller.signal.aborted) this.complete(generationId);  // + Message tutora; tylko z pending/streaming,
+                                                                 // w innym stanie (np. interrupted) bez zmian — tabela w sekcji 6
+  else if (this.stateOf(generationId) !== &#39;cancelled&#39;)    // cancelled zapisał już cancelGeneration
+    this.interrupt(generationId);                          // rozłączenie klienta → interrupted, partial zostaje
+} catch (error) {
+  if (!(error instanceof ModelGatewayError)) throw error;
+  this.fail(generationId, error.reason);                    // partial zostaje (też streaming → failed)
+} finally { this.active = null; }
+</code></pre>
+<p><code>complete</code>, <code>appendPartial</code>, <code>interrupt</code> i <code>fail</code> sprawdzają bieżący stan generacji i wykonują tylko przejścia z
+tabeli w sekcji 6; uzgadnianie przy odczycie (<code>ConversationOpened</code>) pomija generację, dla której <code>this.active</code> jest
+ustawione, więc długa generacja nie przechodzi w <code>interrupted</code> w trakcie strumienia.</p>
+<h2 id="9-układ-kodu-i-jednostki-wdrożenia">9. Układ kodu i jednostki wdrożenia</h2>
+<pre><code>apps/client/            React + Tauri 2: src/ui, src/chat-store, src/tutor-api
+packages/contract/      typy domeny (domain.ts) i protokołu (protocol.ts), bez zależności runtime
+workers/tutor-gateway/  src/router.ts, src/learner-history.ts, src/model-gateway/
+</code></pre>
+<p>Jednostki wdrożenia: klient (Tauri) i Worker, łączy je <code>packages/contract</code>.
+Reguła miejsca: typ wspólny → <code>packages/contract</code>; wywołanie dostawcy →
+adapter w <code>model-gateway/</code>; akcja ucznia → <code>HttpTutorApi</code> + <code>ChatStore</code> + <code>LearnerHistory</code>.</p>
+<h2 id="11-reguły-zależności-i-zakazy">11. Reguły zależności i zakazy</h2>
+<table>
+<thead>
+<tr>
+<th>Z</th>
+<th>Do</th>
+<th></th>
+<th>Sprawdzenie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>apps/client/**</code></td>
+<td><code>workers/**</code>, SDK dostawców (<code>openai</code>, <code>@anthropic-ai/sdk</code>, …)</td>
+<td>zakazane</td>
+<td>dependency-cruiser, reguła <code>forbidden</code></td>
+</tr>
+<tr>
+<td><code>apps/client/**</code>, <code>workers/**</code></td>
+<td><code>packages/contract</code></td>
+<td>dozwolone</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>workers/**/learner-history.ts</code></td>
+<td>SDK dostawców</td>
+<td>zakazane (tylko przez <code>ModelGateway</code>)</td>
+<td>dependency-cruiser</td>
+</tr>
+</tbody></table>
+<p><strong>Reguła „klient nie zna dostawcy”:</strong> klucz, model i limit tokenów tylko w
+<code>model-gateway/</code> i konfiguracji AI Gateway. Bramka: dependency-cruiser oraz
+przeszukanie paczki klienta (<code>dist/</code>, pakiety Tauri) pod kątem
+<code>cf-aig-authorization</code>, <code>max_tokens</code>, prefiksu klucza — 0 trafień.</p>
+<pre><code class="language-js">// .dependency-cruiser.cjs, forbidden (fragment)
+{ name: &#39;client-knows-no-provider&#39;, severity: &#39;error&#39;,
+  comment: &#39;klient nie zna dostawcy: model woła tylko Worker (QA3, QA5)&#39;,
+  from: { path: &#39;^apps/client&#39; }, to: { path: &#39;^(workers/|node_modules/(openai|@anthropic-ai/sdk)/)&#39; } }
+</code></pre>
+<p>Naruszenie: <code>apps/client/src/chat-store/chat-store.ts</code> importuje <code>openai</code>;
+dependency-cruiser zgłasza błąd <code>client-knows-no-provider</code> dla krawędzi
+<code>chat-store.ts → node_modules/openai/…</code>. Poprawnie: <code>HttpTutorApi.submit</code> → Worker.</p>
+<h2 id="13-projekt-zmiany-zatrzymaj-odpowiedź">13. Projekt zmiany: „Zatrzymaj odpowiedź”</h2>
+<ol>
+<li><p><strong>Klasyfikacja: w ramie.</strong> Wymóg: przejście <code>pending, streaming → cancelled</code> z sekcji 6 oraz Bulkhead „jedna generacja naraz” z sekcji 2
+(QA3) — anulowanie przerywa wywołanie dostawcy i zwalnia miejsce na
+następną generację. Rozumowanie: brak nowego bytu, kategorii stanu,
+reguły zależności i jednostki wdrożenia. (Dokończenie odpowiedzi po
+zerwaniu sieci byłoby zmianą ramy — warunek powrotu Agents SDK.)</p>
+<p><strong>Już w ramie (sekcje 6–7), zadanie tego nie dodaje:</strong> zdarzenie
+<code>GenerationCancelRequested</code>, przejście <code>pending, streaming → cancelled</code>,
+transport DELETE (<code>router</code> przekazuje je do <code>LearnerHistory</code> jak każde
+żądanie ucznia), <code>LearnerHistory.cancelGeneration</code> z <code>controller.abort()</code>
+i obsługa przerwanej iteracji w pętli z sekcji 7. <strong>Dochodzi:</strong> zdarzenie
+wyjściowe <code>GenerationCancelled</code> w strumieniu (sekcja 6 ma tylko
+<code>GenerationStarted</code>, <code>TokenDelta</code>, <code>GenerationCompleted</code>,
+<code>GenerationFailed</code>), jego wysłanie z <code>cancelGeneration</code>, wywołanie DELETE
+po stronie klienta i przycisk w UI.</p>
+</li>
+<li><p><strong>Domena:</strong> typy bez zmian. <code>{ id: &#39;g1&#39;, state: &#39;streaming&#39;, startedAt: &#39;2026-10-27T09:00:00Z&#39;, partial: &#39;¡Claro! ¿Con leche&#39; }</code> → <code>{ id: &#39;g1&#39;, state: &#39;cancelled&#39;, partial: &#39;¡Claro! ¿Con leche&#39; }</code>.</p>
+</li>
+<li><p><strong>Zdarzenia i przepływ:</strong> przycisk (nowy) → <code>ChatStore.cancel()</code> (nowe) →
+<code>HttpTutorApi.cancel(&#39;g1&#39;)</code> (nowe; istniejący DELETE) → <code>router</code> →
+<code>LearnerHistory.cancelGeneration</code> (istniejące: stan <code>cancelled</code> i
+<code>controller.abort()</code>, wzorzec z sekcji 7; „Request cancellation” [S11]) →
+nowe <code>GenerationCancelled</code> w strumieniu → <code>ChatStore</code>. Generacja w stanie
+końcowym: ignorowane. Punkt powrotu: zatrzymany <code>partial</code>, pole aktywne.</p>
+</li>
+<li><p><strong>Pliki i interfejsy:</strong> <code>packages/contract/src/protocol.ts</code>
+(<code>GenerationCancelled { generationId }</code>); <code>learner-history.ts</code> — tylko
+wysłanie <code>GenerationCancelled</code> w istniejącym <code>cancelGeneration</code>;
+<code>tutor-api/http-tutor-api.ts</code> (<code>cancel(id: GenerationId): Promise&lt;void&gt;</code>);
+<code>chat-store/</code> (<code>cancel(): void</code>); <code>ui/StopGenerationButton.tsx</code>.
+<code>router.ts</code>, <code>model-gateway/</code> i reguły z sekcji 11 bez zmian.</p>
+</li>
+<li><p><strong>Testy:</strong> <code>LearnerHistory</code> z <code>FakeModelGateway</code>: anulowanie w <code>streaming</code>
+→ <code>cancelled</code>, ten sam <code>partial</code>, <code>signal.aborted === true</code>, w strumieniu
+<code>GenerationCancelled</code>; po <code>completed</code> → bez zmian. <code>ChatStore</code> z
+<code>HttpTutorApi</code> na lokalnym Workerze z <code>FakeModelGateway</code>:
+<code>GenerationCancelled</code> → przycisk znika, <code>partial</code> zostaje.</p>
+</li>
+</ol>
+<h2 id="158-sekrety-per-produkt">15.8 Sekrety per produkt</h2>
+<ul>
+<li><strong>Produkcja:</strong> każdy Worker ma własne sekrety (<code>wrangler secret put</code>), nigdy w konfiguracji Wranglera ani w kodzie [S8]; niewidoczne w Wranglerze i panelu [S18]; osobno dla każdego środowiska [S19].</li>
+<li><strong>BYOK:</strong> klucz dostawcy w AI Gateway (Secrets Store), Worker ma tylko token gatewaya [S20].</li>
+<li><strong>Lokalnie:</strong> <code>.dev.vars</code> albo <code>.env</code>, poza gitem [S19]; źródłowa kopia sekretu może leżeć np. w macOS Keychain [S21]; konwencję nazw ustala produkt.</li>
+<li><strong>Klient (Tauri):</strong> nie przechowuje sekretów dostawcy w ogóle [S2].</li>
+</ul>
+<h2 id="źródła-sprawdzone-2026-10-27">Źródła (sprawdzone 2026-10-27)</h2>
+<ul>
+<li>[S1] M. Nygard, „Release It!” 2nd ed., „Stability Patterns” (Timeouts, Circuit Breaker, Bulkheads, Fail Fast) — <a href="https://pragprog.com/titles/mnee2/release-it-second-edition/">https://pragprog.com/titles/mnee2/release-it-second-edition/</a> — spis treści.</li>
+<li>[S2] OWASP Mobile Top 10 2023, M1 — <a href="https://owasp.github.io/www-project-mobile-top-10/2023-risks/m1-improper-credential-usage">https://owasp.github.io/www-project-mobile-top-10/2023-risks/m1-improper-credential-usage</a> — „Always avoid using hardcoded credentials in your mobile app’s code”; „An attacker discovers hardcoded credentials within the mobile app’s source code.”</li>
+<li>[S3] A. Cockburn — <a href="https://alistair.cockburn.us/hexagonal-architecture/">https://alistair.cockburn.us/hexagonal-architecture/</a> — Intent — „developed and tested in isolation from its eventual run-time devices and databases”.</li>
+<li>[S4] <a href="https://developers.cloudflare.com/ai-gateway/configuration/request-handling/">https://developers.cloudflare.com/ai-gateway/configuration/request-handling/</a> — Request timeouts — „The timeout is based on when the first part of the response comes back.” [S5] <a href="https://developers.cloudflare.com/ai-gateway/features/rate-limiting/">https://developers.cloudflare.com/ai-gateway/features/rate-limiting/</a> — „the server will respond with a 429 Too Many Requests status code”. [S6] <a href="https://developers.cloudflare.com/ai-gateway/features/dynamic-routing/">https://developers.cloudflare.com/ai-gateway/features/dynamic-routing/</a> — Budget Limit node — „Enforces cost quotas”.</li>
+<li>[S7] <a href="https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/">https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/</a> — Design and sharding — „The most important design decision is choosing what each Durable Object represents.”; Storage — „SQLite storage is the recommended storage backend for new Durable Objects.”; „Do not create a single &quot;global&quot; Durable Object that handles all requests”.</li>
+<li>[S8] <a href="https://developers.cloudflare.com/workers/best-practices/workers-best-practices/">https://developers.cloudflare.com/workers/best-practices/workers-best-practices/</a> — Stream request and response bodies — „It reduces peak memory usage and improves time-to-first-byte.”; sekrety — „must never appear in your Wrangler configuration or source code.”</li>
+<li>[S9] <a href="https://react.dev/reference/react/useSyncExternalStore">https://react.dev/reference/react/useSyncExternalStore</a> — „lets you subscribe to an external store”.</li>
+<li>[S10] <a href="https://developers.cloudflare.com/workers/platform/storage-options/">https://developers.cloudflare.com/workers/platform/storage-options/</a> — D1: „Persistent, relational storage for user data…”; Durable Objects: „Consistent storage”.</li>
+<li>[S11] <a href="https://developers.cloudflare.com/agents/communication-channels/chat/chat-agents/">https://developers.cloudflare.com/agents/communication-channels/chat/chat-agents/</a> — Resumable streaming — „Streams automatically resume when a client disconnects and reconnects.”; <code>this.messages</code> — „The current conversation history, loaded from SQLite.”; „React hook that connects to an AIChatAgent over WebSocket.”; Request cancellation — „Always forward it when possible.”</li>
+<li>[S12] <a href="https://developers.cloudflare.com/ai-gateway/">https://developers.cloudflare.com/ai-gateway/</a> — Caching (funkcja istnieje; odrzucenie z rozumowania).</li>
+<li>[S13] <a href="https://martinfowler.com/bliki/ValueObject.html">https://martinfowler.com/bliki/ValueObject.html</a> — „the Evans Classification contrasts value objects with entities”.</li>
+<li>[S14] TypeScript Handbook, Narrowing — Discriminated unions / Exhaustiveness checking — <a href="https://www.typescriptlang.org/docs/handbook/2/narrowing.html">https://www.typescriptlang.org/docs/handbook/2/narrowing.html</a> — „Adding a new member to the <code>Shape</code> union, will cause a TypeScript error”.</li>
+<li>[S15] <a href="https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/">https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/</a> — „Storage colocated with compute”; „Durable Objects are single-threaded and cooperatively multi-tasked”.</li>
+<li>[S16] <a href="https://developers.cloudflare.com/workers/runtime-apis/request/">https://developers.cloudflare.com/workers/runtime-apis/request/</a> — przykład kodu — „called if the client disconnects” (flaga <code>enable_request_signal</code>).</li>
+<li>[S17] <a href="https://github.com/sverweij/dependency-cruiser">https://github.com/sverweij/dependency-cruiser</a> — README — „Validate and visualize dependencies. Your rules.”</li>
+<li>[S18] <a href="https://developers.cloudflare.com/workers/configuration/secrets/">https://developers.cloudflare.com/workers/configuration/secrets/</a> — „secret values are not visible within Wrangler or Cloudflare dashboard”. [S19] <a href="https://developers.cloudflare.com/workers/development-testing/environment-variables/">https://developers.cloudflare.com/workers/development-testing/environment-variables/</a> — „all secrets must be defined per environment.”; „The <code>.dev.vars</code> and <code>.env</code> files should not be committed to git.”</li>
+<li>[S20] <a href="https://developers.cloudflare.com/ai-gateway/configuration/bring-your-own-keys/">https://developers.cloudflare.com/ai-gateway/configuration/bring-your-own-keys/</a> — „The keys are stored securely with Secrets Store”.</li>
+<li>[S21] Apple, Keychain Services — <a href="https://developer.apple.com/documentation/security/keychain-services">https://developer.apple.com/documentation/security/keychain-services</a> — „Securely store small chunks of data on behalf of the user.”</li>
+</ul>
+<h2 id="punkty-niezweryfikowane">Punkty niezweryfikowane</h2>
+<ul>
+<li>Nygard [S1]: sprawdzony tylko spis treści, bez cytatu z treści; Evans, „Domain-Driven Design”: tylko pośrednio przez [S13].</li>
+<li>„Jedna instancja <code>AIChatAgent</code> = jedna rozmowa”: wniosek z <code>this.messages</code> [S11], nie reguła zapisana wprost.</li>
+<li><code>request.signal</code> przy rozłączeniu klienta [S16]: z komentarza w przykładzie kodu; wymaga flagi.</li>
+<li>Durable Object wyrzucony z pamięci w trakcie strumienia: brak dokumentacji; <code>streaming</code> &gt; 60 s bez aktywnego wywołania (<code>this.active</code>) → <code>interrupted</code> to projekt defensywny.</li>
+<li>Budżet AI Gateway per uczeń: koncepcja potwierdzona [S6], konfiguracja i odpowiedź przy przekroczeniu (<code>budget_exceeded</code>) nie.</li>
+<li>TypeScript i Tauri 2 względem kryteriów „generowanie przez AI” i „jedna baza kodu”: bez źródła i bez próby na telefonach, której wymaga <code>product-start</code>, krok 3.</li>
+<li>Komunikat dependency-cruiser w sekcji 11: opisany, nie skopiowany z uruchomienia.</li>
+<li>Liczby w scenariuszach (2 s, 10 s, 15 s, 60 s, 30 żądań / 10 min) i priorytety są przykładowe, nie ze źródeł.</li>
+</ul>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/examples/llm-service-ts-cloudflare.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

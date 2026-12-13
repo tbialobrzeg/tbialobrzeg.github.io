@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: reference/conceptual-stages</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="etapy-części-koncepcyjnej-natura-koncepcje-wspólny-język">Etapy części koncepcyjnej: natura, koncepcje, wspólny język</h1>
+<p><strong>Spis treści</strong></p>
+<ul>
+<li><a href="#wej%C5%9Bcia">Wejścia</a></li>
+<li><a href="#etap-1-natura-produktu-i-cechy">Etap 1: natura produktu i cechy</a></li>
+<li><a href="#etap-3-koncepcje-architektury">Etap 3: koncepcje architektury</a></li>
+<li><a href="#etap-3-zale%C5%BCno%C5%9Bci-mi%C4%99dzy-komponentami">Etap 3: zależności między komponentami</a></li>
+<li><a href="#etap-4-wsp%C3%B3lny-j%C4%99zyk">Etap 4: wspólny język</a></li>
+</ul>
+<p>Plik pomocniczy etapów 1, 3 i 4 skilla <code>product-architecture-design</code>. Scenariusze
+jakości (etap 2) opisuje <code>reference/quality-scenarios.md</code>, zasady bazowe (etap 3)
+<code>reference/base-principles.md</code>, model domeny (etap 5) <code>reference/domain-modeling.md</code>,
+stan i jego zmianę (etap 6) <code>reference/state-and-change.md</code>.</p>
+<h2 id="wejścia">Wejścia</h2>
+<p>Ścieżki są względem repozytorium produktu (<code>process --project &lt;repo&gt;</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Wejście</th>
+<th>Gdzie</th>
+<th>Potrzebne od</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>szkic wymagań MVP (albo zmieniane wymaganie)</td>
+<td><code>requirements/requirements.json</code></td>
+<td>etapu 0</td>
+</tr>
+<tr>
+<td>technologia: język, framework, platformy</td>
+<td><code>process/technology-commands-adapters.json</code> (<code>product-start</code>, krok 3)</td>
+<td>etapu 7; część koncepcyjna jej nie używa</td>
+</tr>
+<tr>
+<td>prototyp, gdy produkt ma interfejs graficzny</td>
+<td>katalog komponentów prototypu (<code>product_ui: true</code>)</td>
+<td>etapu 8 (komponenty widoku); wcześniej „do uzupełnienia po prototypie”</td>
+</tr>
+<tr>
+<td>istniejąca architektura i kod (przy zmianie)</td>
+<td><code>architecture/</code>, kod produktu</td>
+<td>etapu 0</td>
+</tr>
+</tbody></table>
+<h2 id="etap-1-natura-produktu-i-cechy">Etap 1: natura produktu i cechy</h2>
+<p>Wynik trafia do sekcji 1: czym produkt jest, dla kogo, co jest poza zakresem.</p>
+<p>Rozważ wymiary: wsad czy interakcja; dyskretne kroki czy czas rzeczywisty;
+wolumen danych; błąd w połowie przetwarzania; współbieżność; praca bez sieci;
+jednostki wdrożenia; co jest trwałe; zmiany wyzwalane czasem; integracje i ich
+zawodność; koszt wywołań; uprawnienia; czas i strefy czasowe; dane wrażliwe;
+platformy. Zapisz te, które różnicują produkt, i te rozważone, ale nieistotne.</p>
+<p>Wybierz najwyżej 7 cech napędzających, z nich 3 najważniejsze. Cechę domyślną
+(np. „bezpieczeństwo”) liczysz tylko wtedy, gdy jest krytyczna dla tego
+produktu.</p>
+<p>Sprawdź, jak budowane są produkty o podobnej naturze: 2–4 uznane źródła, każde
+z tym, co uzasadnia. Źródło podane z pamięci oznaczasz „niesprawdzone” i
+sprawdzasz przed akceptacją.</p>
+<p>Technologia nie jest cechą produktu, bo jest wyborem; platformy, na których
+produkt działa, są cechą — wynikają z wymagań. Przykład: „cecha: działa na
+telefonie i komputerze bez sieci”; framework interfejsu wybierasz dopiero
+potem, z tych cech.</p>
+<h2 id="etap-3-koncepcje-architektury">Etap 3: koncepcje architektury</h2>
+<p>Wynik trafia do sekcji 2, po tabeli zasad bazowych. To jedna spójna decyzja:
+każda wybrana koncepcja powołuje się na scenariusze albo wymagania, każda
+odrzucona ma powód i — gdy to możliwe — warunek, przy którym do niej wrócisz.</p>
+<p>Nazwy i poziomy bierzesz z katalogu (sekcja „Katalog podejść i poziomy”
+skilla). Dla każdej koncepcji podajesz, na jakie pytanie odpowiada (przykłady:
+„DDD: co modelujemy”, „porty i adaptery: jak rdzeń nie zna platformy”).</p>
+<p>Opisz całość jednym zdaniem (przykład: „obserwowalny magazyn stanu z
+obserwatorami”), potem tabelę komponentów: każdy z zewnątrz i w środku, z
+wpisem katalogu, oraz to, z kim rozmawia.</p>
+<p>Przykład wyprowadzenia: „QA1: plik 10 GB → raport w &lt; 10 min przy &lt; 4 GB
+pamięci. Dlatego Pipes and Filters z przetwarzaniem leniwym; odrzucony model
+obiektowy wiersz po wierszu, bo łamie QA1.” Powód: koncepcja wynika z
+mierzalnej cechy, a odrzucenie ma powód, więc nie wróci.</p>
+<h2 id="etap-3-zależności-między-komponentami">Etap 3: zależności między komponentami</h2>
+<p>Zależności między komponentami są jawne. Każdy komponent definiuje swoje API
+(stan, wywołania, zdarzenia), a inni używają go przez to API; graf zależności
+nie ma cykli, a kierunek importu wyznacza kierunek użycia.</p>
+<p>Przy każdej zależności zadaj pytanie: kto kogo musi znać i po co? Komponent
+nie zna tych, którzy go używają: wystarcza im jego stan albo zdarzenie. Przykład: komponent zapisu pokazuje porażkę przez swój status
+(„ostatni zapis się nie udał”), który obserwuje interfejs, więc nie zna
+interfejsu.</p>
+<p>Wspólnego pośrednika zdarzeń (szyny) używasz tylko wtedy, gdy komponenty
+naprawdę się nie znają; gdy któryś i tak czyta stan innego wprost, szyna nie
+ukrywa komponentu, tylko zależność. Przykład: interfejs sklepu i tak czyta stan
+magazynu zamówień, więc szyna zdarzeń między nimi ukrywałaby tylko to, że
+interfejs zależy od magazynu.</p>
+<p>Kierunek przepływu danych nie musi być kierunkiem zależności: obserwator sam
+zapisuje się na zdarzenie magazynu, którego magazyn nie adresuje.</p>
+<p>Wspólny komponent ogólnego użytku (np. logi, pomiar czasu) jest biblioteką
+podawaną komponentom przez punkt startowy, nie obserwatorem ani singletonem.</p>
+<p>Gdy produkt działa na kilku platformach, to, co od nich zależy (przykłady:
+zapis, dźwięk, powiadomienia, okno), idzie przez port z adapterem na platformę
+(przykład: produkt na urządzenia według kryterium jednej bazy kodu z
+<code>product-start</code>, krok 3). Gdy natura produktu albo decyzja Tomasza wymaga
+serwera, zapisz go jako osobną jednostkę wdrożenia z kontraktem o jednym
+źródle; jej konkretną postać ustala etap 9.</p>
+<h2 id="etap-4-wspólny-język">Etap 4: wspólny język</h2>
+<p>Wynik trafia do sekcji 3: jedna nazwa i jedno znaczenie każdego pojęcia.</p>
+<p>Nazwy komponentów, warstw, koncepcji, wzorców i pojęć domeny są w całym
+dokumencie angielskie, jak w kodzie albo literaturze, z polskim wyjaśnieniem
+przy pierwszym użyciu; zdania są polskie (zasada języka opisów we wspólnych
+zasadach ról, <code>process/docs/roles/common.md</code>). Słowo, które widzi użytkownik
+produktu, stoi w tabeli wspólnego języka obok nazwy z kodu.</p>
+<p>Pojęcie zapisujesz od razu, gdy zostanie ustalone, nie na końcu etapu.</p>
+<p>Nazwa mówi, czym byt jest, i nie da się jej pomylić z sąsiednim pojęciem;
+jedna rzecz ma jedną nazwę w rozmowie, w dokumencie i w folderze. Przykład:
+fakty o powodzeniu zapisu to „status zapisu”, bo „stan zapisu” brzmi jak
+zapisane dane.</p>
+<p>W części technicznej sekcja 3 dostaje konwencję nazw w kodzie: reguły z
+przykładem dobrym, złym i powodem (np. funkcja zwracająca wartość nazywa się
+tym, co zwraca; działanie — czasownikiem z dopełnieniem; bez nazw
+jednoliterowych), a regułę, którą da się sprawdzić narzędziem, sprawdza lint.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/reference/conceptual-stages.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

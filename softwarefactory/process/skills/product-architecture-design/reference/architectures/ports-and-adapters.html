@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: reference/architectures/ports-and-adapters</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../../acceptance-review.html">acceptance-review</a></li><li><a href="../../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../../change-design.html">change-design</a></li><li><a href="../../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../../lead-fork.html">lead-fork</a></li><li><a href="../../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../../product-publication.html">product-publication</a></li><li><a href="../../../product-showcase.html">product-showcase</a></li><li><a href="../../../product-start.html">product-start</a></li><li><a href="../../../product-takeover.html">product-takeover</a></li><li><a href="../../../prototype-design.html">prototype-design</a></li><li><a href="../../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../../python-project-environment.html">python-project-environment</a></li><li><a href="../../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../../requirement-specification.html">requirement-specification</a></li><li><a href="../../../task-acceptance.html">task-acceptance</a></li><li><a href="../../../task-authoring.html">task-authoring</a></li><li><a href="../../../task-delegation.html">task-delegation</a></li><li><a href="../../../task-execution.html">task-execution</a></li><li><a href="../../../task-plan-review.html">task-plan-review</a></li><li><a href="../../../task-planning.html">task-planning</a></li><li><a href="../../../task-process-audit.html">task-process-audit</a></li><li><a href="../../../user-communication.html">user-communication</a></li><li><a href="../../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="ports-and-adapters-porty-i-adaptery-architektura-heksagonalna">Ports and adapters (porty i adaptery, architektura heksagonalna)</h1>
+<p><strong>Poziom:</strong> kontrakt komponentu — granica między aplikacją a technologiami
+zewnętrznymi (interfejs użytkownika, baza danych, usługa zewnętrzna, test).</p>
+<p><strong>Czym jest z zewnątrz:</strong> aplikacja rozmawia ze światem tylko przez <strong>porty</strong>.
+Port to interfejs nazwany celem rozmowy (purpose of conversation), wyrażony w
+języku aplikacji (przykłady: „zapis zamówień”, „powiadamianie klienta”). Do
+portu podłącza się <strong>adapter</strong>, który tłumaczy go na konkretną technologię
+(przykłady: HTTP, SQL, ekran, plik). Porty wejściowe (<em>driving</em>) służą temu,
+kto uruchamia aplikację; porty wyjściowe (<em>driven</em>) temu, czego aplikacja
+używa. Przykłady: użytkownik, inny program i test uruchamiają aplikację;
+aplikacja używa bazy i usługi zewnętrznej. Cel: aplikację da się uruchomić i przetestować bez
+interfejsu i bez bazy, a technologię wymienić bez zmiany środka.</p>
+<p><strong>Warunki konieczne:</strong></p>
+<ul>
+<li>Aplikacja nie wie, jaka technologia stoi za adapterem; kod środka nie
+importuje adapterów.</li>
+<li>Port definiuje aplikacja, w swoim języku, według celu rozmowy — nie według
+technologii. Przykład: <code>OrderStore</code>, nie <code>PostgresClient</code>.</li>
+<li>Zależność biegnie do środka (dependency inversion): port jest zdefiniowany w
+środku, każdy adapter implementuje ten sam port dla innej technologii, więc
+importuje definicję ze środka; środek używa portu, nie wiedząc, który adapter
+podłączono. Logika biznesowa nie przecieka do adaptera.</li>
+</ul>
+<p><strong>Co jest dowolne:</strong> liczba portów (autor zwykle widzi dwa do czterech); budowa
+środka (DDD, czyste funkcje, magazyn stanu); czy port jest interfejsem, typem
+funkcji czy modułem; ile adapterów ma jeden port (np. produkcyjny i testowy).</p>
+<p><strong>Podobne podejścia i co je odróżnia:</strong></p>
+<ul>
+<li><p><a href="layered-architecture.html">Layered architecture</a> — porównanie na wspólnym
+scenariuszu.</p>
+<p><strong>Zasada — kto określa kontrakt.</strong> W warstwach kontrakt określa warstwa
+niższa, a wyższa się do niego dopasowuje i mówi jej pojęciami. W portach i
+adapterach kontrakt określa aplikacja według swojej potrzeby, bez związku z
+technologią, a adapter dopasowuje do niego technologię. Przykład: gdy
+warstwą niższą jest baza SQL, w warstwach logika mówi pojęciami SQL
+(tabele, wiersze, zapytania); w portach i adapterach aplikacja ma port
+„zapisz notatkę”, a adapter używa SQL-a w środku.</p>
+<p><strong>Przykład — wspólny scenariusz:</strong> aplikacja notatek zapisuje notatkę; na
+iPhonie do pliku, w przeglądarce do pamięci przeglądarki; logikę testujemy
+bez urządzenia.</p>
+<p><strong>Warstwy:</strong></p>
+<pre><code class="language-text">ui/     NoteScreen   ── importuje ──▶ logic/
+logic/  NoteService  ── importuje ──▶ data/
+data/   NoteStorage  (API zapisu określa warstwa danych; w środku wybiera iPhone albo przeglądarkę)
+</code></pre>
+<p>Kontrakt zapisu należy do warstwy danych, a logika go importuje. API zwykle
+odbija sposób zapisu (np. wiersz, klucz i wartość, plik); gdy zmienia się
+magazyn, zmiana API przechodzi w górę do logiki. Jeden moduł <code>data/</code> musi
+umieć zapisać na obu urządzeniach, więc wersja przeglądarkowa ciągnie kod
+iPhone&#39;a i odwrotnie. Test logiki potrzebuje warstwy danych albo podmiany
+jej modułu.</p>
+<p><strong>Porty i adaptery:</strong></p>
+<pre><code class="language-text">core/      NoteService, NoteStore { save(note), load(id) }   ── nie importuje niczego z adapters/
+adapters/  IosFileNoteStore, BrowserNoteStore, InMemoryNoteStore ── importują core/NoteStore i go implementują
+start      wybiera adapter dla urządzenia i podaje go do core
+</code></pre>
+<p>Kontrakt zapisu należy do aplikacji i mówi jej językiem („zapisz
+notatkę”); każde urządzenie dostarcza adapter, który musi się do niego
+dopasować. Wersja na iPhone&#39;a to core i <code>IosFileNoteStore</code>, przeglądarkowa
+— core i <code>BrowserNoteStore</code>, test — core i <code>InMemoryNoteStore</code>. To samo dotyczy wejścia: ekran iPhone&#39;a, strona w przeglądarce i
+test uruchamiają ten sam core przez ten sam port wejściowy.</p>
+<p><strong>Różnica sprawdzalna w kodzie:</strong> gdzie leży plik z definicją interfejsu
+zapisu i w którą stronę biegnie import. W warstwach <code>logic/</code> importuje
+<code>data/</code>. W portach i adapterach <code>adapters/</code> importuje <code>core/</code>, a <code>core/</code>
+nie importuje niczego z <code>adapters/</code>. Jeśli w warstwach przeniesiesz
+interfejs zapisu do warstwy logiki, a warstwa danych zacznie go
+implementować (dependency inversion), to już porty i adaptery.</p>
+</li>
+<li><p>Interfejs przy każdej klasie albo abstrakcja zalecana przez framework to nie
+porty: port powstaje na granicy z technologią, którą chcemy móc wymienić albo
+zastąpić w teście.</p>
+</li>
+<li><p>Porty i adaptery mówią, <strong>jak</strong> aplikacja sięga do technologii, a nie <strong>kto</strong>
+inicjuje reakcję. Jeśli komponent ma tylko ogłaszać zmianę, a zapis ma być
+reakcją obserwatora, kierunek wywołania rozstrzyga
+<a href="observable-state-store.html">observable state store</a> albo
+<a href="event-driven-architecture.html">event-driven architecture</a>; port tego nie
+zmienia.</p>
+</li>
+</ul>
+<p><strong>Typowe realizacje:</strong> sam kod aplikacji — interfejsy albo typy w środku i
+moduły adapterów na zewnątrz; reguła zależności sprawdzana narzędziem reguł
+importów.</p>
+<p><strong>Źródła:</strong> Alistair Cockburn, <em>Hexagonal architecture</em> (2005),
+<a href="https://alistair.cockburn.us/hexagonal-architecture/">https://alistair.cockburn.us/hexagonal-architecture/</a> — cel („Allow an
+application to equally be driven by users, programs, automated test or batch
+scripts”), port jako „purposeful conversation”, adapter na każde urządzenie,
+aktorzy wejściowi i wyjściowi, środek nie wie o technologii, aplikacja bez UI
+i bazy, zwykle dwa do czterech portów.</p>
+<p><strong>Punkty niezweryfikowane:</strong> brak (źródło odczytane online 2026-10-27).</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/reference/architectures/ports-and-adapters.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

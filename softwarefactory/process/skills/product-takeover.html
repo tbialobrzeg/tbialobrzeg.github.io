@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill: product-takeover</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="acceptance-review.html">acceptance-review</a></li><li><a href="architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="change-design.html">change-design</a></li><li><a href="designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="knowledge-authoring.html">knowledge-authoring</a></li><li><a href="lead-fork.html">lead-fork</a></li><li><a href="leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="product-architecture-design.html">product-architecture-design</a></li><li><a href="product-publication.html">product-publication</a></li><li><a href="product-showcase.html">product-showcase</a></li><li><a href="product-start.html">product-start</a></li><li class="current"><a href="product-takeover.html">product-takeover</a></li><li><a href="prototype-design.html">prototype-design</a></li><li><a href="prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="python-project-environment.html">python-project-environment</a></li><li><a href="requirement-elicitation.html">requirement-elicitation</a></li><li><a href="requirement-specification.html">requirement-specification</a></li><li><a href="task-acceptance.html">task-acceptance</a></li><li><a href="task-authoring.html">task-authoring</a></li><li><a href="task-delegation.html">task-delegation</a></li><li><a href="task-execution.html">task-execution</a></li><li><a href="task-plan-review.html">task-plan-review</a></li><li><a href="task-planning.html">task-planning</a></li><li><a href="task-process-audit.html">task-process-audit</a></li><li><a href="user-communication.html">user-communication</a></li><li><a href="visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="przejęcie-istniejącego-produktu">Przejęcie istniejącego produktu</h1>
+<p>Przenosisz kod i wiedzę do miejsc procesu według mapy zatwierdzonej przez Tomasza (albo
+Reprezentanta produktu; o pieniądzach decyduje zawsze Tomasz). Dawnego procesu nie
+kopiujesz. Dane przenosisz, nie kopiujesz, i trzymasz poza Gitem.</p>
+<p>Najpierw import kodu bez zmiany zachowania, potem rama i wymagania — bo <code>architecture check</code>
+sprawdza odwołania dokumentu do kodu, który już jest w repozytorium.</p>
+<p><strong>Warunek wejścia.</strong> Katalog <code>Projects/&lt;produkt&gt;</code> zakłada Lider procesu; onboarding wskazuje
+źródła przejęcia, które czytasz tylko do odczytu do zatwierdzenia planu.</p>
+<h2 id="kroki">Kroki</h2>
+<ol>
+<li><strong>Inwentarz.</strong> Kod (aktywny i porzucony), testy, zależności, dokumenty, dane z rozmiarem,
+jednostki wdrożenia; dla każdej pozycji miejsce w procesie albo powód, by jej nie przenosić.</li>
+<li><strong>Plan przeniesienia</strong> dla Tomasza: co do Gita (końcowa wersja kodu i dokumenty), co do
+<code>data/</code> poza Gitem, co do archiwum, lista kasowania, kolejność przeniesienia danych bez
+drugiej kopii (<code>mv</code> na tym samym wolumenie — sprawdź <code>stat -f %d</code> obu ścieżek; <code>mv</code> i
+kasowanie wykonuje Tomasz). Druga jednostka wdrożenia trafia jako osobny folder do
+repozytorium produktu; tamto repozytorium zostaje miejscem wdrożenia.</li>
+<li><strong>Technologia przejęta.</strong> Bez ponownego wyboru: adapter i operacje portów w
+<code>process/technology-commands-adapters.json</code> (opis adaptera z pola <code>guide</code> w
+<code>process technology status</code>). <code>technology status</code> pokazuje poziomy testów używane przez
+istniejące testy i pusty <code>ports.missing</code>. Bez interfejsu: <code>&quot;designer&quot;: &quot;none&quot;</code>.</li>
+<li><strong>Zadanie importu kodu</strong> (pierwsze zadanie produktowe):<ul>
+<li><code>requirement_refs: []</code>; projekt zmiany klasy <strong>„import bez zmiany zachowania”</strong> z
+normą zastępczą = commit źródła (skill <code>change-design</code>, „Klasa importu”); start zadania
+odrzuca tę klasę, gdy <code>architecture/product-architecture.md</code> już istnieje;</li>
+<li>istniejące testy biegną jako port <code>test</code> (kontrola przez <code>process product-operation run</code>)
+i przechodzą jak w źródle; test, który w źródle padał (albo pada przez wyłączenia
+zakresu Tomasza), to znana porażka: pomijasz go z nazwy w <code>argv</code> i wymieniasz w
+specyfikacji (<code>task-authoring</code>, „Znana porażka testu”), decyzja o nim w osobnym zadaniu;</li>
+<li>kontrole mają <code>cwd</code> i ścieżki istniejące już przy <code>task create</code> (np. <code>cwd: &quot;.&quot;</code>);</li>
+<li>dane, absolutne ścieżki i inne zmiany zachowania to osobne zadania po ramie.</li>
+</ul>
+</li>
+<li><strong>Wymagania i rama z kodu.</strong> <code>product-architecture-design</code> od etapu 0 i rundy
+<code>requirement-elicitation</code>: wymagania opisują dzisiejsze zachowanie, które ma zostać; rama
+opisuje koncepcje, komponenty i wzorce obecnego kodu; naruszenia zasad bazowych i
+rozbieżności z ramą to zadania albo uwagi, nie wyjątki. <code>layout.data_model</code> może wskazać
+folder albo plik. Tomasz zatwierdza razem wymagania, ramę i pliki modelu.</li>
+<li><strong>Katalog testów.</strong> Wiążesz istniejące testy z kryteriami i projektujesz brakujące
+przypadki (<code>requirement-specification</code>); powstaje <code>requirements/test-catalog.json</code>.
+Kryterium bez testu wskazuje zadanie w <code>process/planned-gaps.json</code>.</li>
+<li><strong>Przeniesienie danych.</strong> Zadanie kodu usuwa zależność od starego położenia, z dowodem
+przebiegiem bez płatnych wywołań przed i po; <code>mv</code> robi Tomasz, Ty powtarzasz przebieg.
+Płatne przebiegi według <code>process/docs/paid-services.md</code> repozytorium procesu.</li>
+<li><strong>Onboarding i backlog</strong> jak w <code>product-start</code> (kroki 7–8), bez dawnego procesu.</li>
+</ol>
+<h2 id="odbiór-produktu-bez-interfejsu">Odbiór produktu bez interfejsu</h2>
+<p>„Dowód” w specyfikacji: lokalnie. Przejście to przebieg komendy przez proces na wskazanym
+wejściu z obserwowanym wynikiem, opisany w <code>close --text</code>. Przykład: jedna sprawa z korpusu bez kluczy API; <code>process product-operation run --operation plan</code>;
+planer wypisuje 12 etapów z artefaktami, 0 wywołań API.</p>
+<h2 id="kiedy-krok-jest-skończony">Kiedy krok jest skończony</h2>
+<table>
+<thead>
+<tr>
+<th>Krok</th>
+<th>Dowód</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inwentarz</td>
+<td>każda pozycja ma miejsce albo powód, by jej nie przenosić</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>Tomasz zatwierdził plan i listę kasowania; wolumen sprawdzony przed <code>mv</code></td>
+</tr>
+<tr>
+<td>Technologia</td>
+<td>poziomy istniejących testów dostępne, <code>ports.missing</code> puste</td>
+</tr>
+<tr>
+<td>Import</td>
+<td>zamknięty z zielonymi bramkami; testy jak w źródle; recenzent potwierdził zgodność z commitem źródła</td>
+</tr>
+<tr>
+<td>Wymagania i rama</td>
+<td>zatwierdzone kryteria, rama i pliki modelu; <code>architecture check</code> zielone</td>
+</tr>
+<tr>
+<td>Katalog testów</td>
+<td><code>requirements design-check</code> kompletny; <code>requirements trace</code> bez luk niezaplanowanych</td>
+</tr>
+<tr>
+<td>Dane</td>
+<td>ten sam przebieg bez płatnych wywołań daje ten sam wynik przed i po <code>mv</code></td>
+</tr>
+<tr>
+<td>Onboarding i backlog</td>
+<td><code>executor.md</code> istnieje; zadania z <code>requirement_refs</code> i projektem zmiany</td>
+</tr>
+</tbody></table>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-takeover/SKILL.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

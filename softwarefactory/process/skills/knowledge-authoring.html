@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill: knowledge-authoring</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="acceptance-review.html">acceptance-review</a></li><li><a href="architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="change-design.html">change-design</a></li><li><a href="designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li class="current"><a href="knowledge-authoring.html">knowledge-authoring</a></li><li><a href="lead-fork.html">lead-fork</a></li><li><a href="leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="product-architecture-design.html">product-architecture-design</a></li><li><a href="product-publication.html">product-publication</a></li><li><a href="product-showcase.html">product-showcase</a></li><li><a href="product-start.html">product-start</a></li><li><a href="product-takeover.html">product-takeover</a></li><li><a href="prototype-design.html">prototype-design</a></li><li><a href="prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="python-project-environment.html">python-project-environment</a></li><li><a href="requirement-elicitation.html">requirement-elicitation</a></li><li><a href="requirement-specification.html">requirement-specification</a></li><li><a href="task-acceptance.html">task-acceptance</a></li><li><a href="task-authoring.html">task-authoring</a></li><li><a href="task-delegation.html">task-delegation</a></li><li><a href="task-execution.html">task-execution</a></li><li><a href="task-plan-review.html">task-plan-review</a></li><li><a href="task-planning.html">task-planning</a></li><li><a href="task-process-audit.html">task-process-audit</a></li><li><a href="user-communication.html">user-communication</a></li><li><a href="visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="tworzenie-wiedzy-software-factory">Tworzenie wiedzy Software Factory</h1>
+<p>Skill stosujesz wyłącznie w repozytorium procesu (katalogu z tym <code>CLAUDE.md</code>), nie w repozytorium produktu.</p>
+<h2 id="źródła-i-wyniki">Źródła i wyniki</h2>
+<p>Przy przenosinach źródła w tym samym zadaniu zmieniasz generator i wszystkie odwołania do starego położenia; nie
+zostawiasz kopii pod dawną ścieżką.</p>
+<table>
+<thead>
+<tr>
+<th>Źródło (jedyne)</th>
+<th>Wynik generatora</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>process/docs/process-model.md</code>, <code>process/docs/telemetry-model.md</code>, <code>TERM_SPECS</code> komend <code>process</code></td>
+<td><code>generated/process/terminology/process-terminology.md</code>; końcowa sekcja <code>## Terminy procesu</code> skilla <code>user-communication</code></td>
+</tr>
+<tr>
+<td><code>PUBLIC_COMMANDS</code>, <code>TERM_SPECS</code>, <code>configure_cli()</code> modułów <code>process/runtime/task_process/</code></td>
+<td><code>generated/process/cli/tools-*.md</code>, <code>generated/process/cli/glossary.md</code></td>
+</tr>
+<tr>
+<td>rozdziały modelu procesu (lista w <code>process/runtime/task_process/bootstrap.py</code>) + <code>process/docs/roles/common.md</code> + Markdown roli + wstęp <code>process/docs/cli/</code> roli</td>
+<td><code>generated/process/onboarding/LEAD_BOOTSTRAP.md</code>, <code>EXECUTOR_BOOTSTRAP.md</code></td>
+</tr>
+<tr>
+<td><code>EXECUTOR_BOOTSTRAP.md</code> + <code>process/config/executor.agent.md.template</code></td>
+<td><code>.claude/agents/executor.md</code></td>
+</tr>
+</tbody></table>
+<p>Wygenerowane pliki leżą w <code>generated/</code> (wyjątki: <code>.claude/agents/executor.md</code>, bo Claude Code czyta subagentów z
+<code>.claude/agents/</code>, oraz sekcja <code>## Terminy procesu</code> w <code>user-communication</code>). Nie edytujesz ich ręcznie: zmieniasz
+źródło i odtwarzasz wynik. Generator tylko czyta, waliduje i renderuje; nie ma własnych opisów procesu, narzędzi ani
+terminów.</p>
+<ul>
+<li>Markdown pod <code>process/docs/</code> jest kanonicznym źródłem wiedzy procesu. Plik poza <code>cli/</code> i <code>roles/</code> ma nagłówek
+<code># ...</code> i znacznik <code>&lt;!-- page: ŚCIEŻKA --&gt;</code> (strona widoku HTML) albo <code>&lt;!-- page-skip: powód --&gt;</code>; <code>docs validate</code>
+odrzuca plik bez znacznika i powtórzoną ścieżkę strony. Markery strony głównej, tabeli skilli, listy produktów i
+wstępu słownika: <a href="knowledge-authoring/reference/page-markers.html">page-markers.md</a> (czytasz przy zmianie tych źródeł).</li>
+<li>Skill ma jedno źródło: <code>.claude/skills/&lt;nazwa&gt;/SKILL.md</code>. Jego <code>description</code> decyduje, kiedy Claude go użyje, i
+ten sam tekst trafia bez zmian do tabeli skilli widoku HTML.</li>
+<li>Komendy <code>process</code> opisują deklaracje przy kodzie modułu; kod i deklaracje zmieniasz razem.</li>
+<li>Termin ma jednego właściciela: model procesu, model telemetrii albo <code>TERM_SPECS</code>. Ręczna tabela terminów ogólnych
+(<code>reference/general-terms.md</code> skilla <code>user-communication</code>) nie należy do katalogu terminów.</li>
+</ul>
+<p><code>process</code> to publiczna komenda interfejsu wiersza poleceń narzędzi procesu („interfejs wiersza poleceń komendy
+<code>process</code>”, nie samo „CLI”); <code>knowledge/cli</code> to osobna komenda obsługi wiedzy.</p>
+<h2 id="odtworzenie-i-kontrola">Odtworzenie i kontrola</h2>
+<p>Po zmianie wejścia, w tej kolejności:</p>
+<ol>
+<li>deklaracje komend, źródła ról albo <code>process/docs/cli/</code>: <code>process/runtime/process tools-docs generate</code>, potem
+<code>tools-docs generate --check</code>;</li>
+<li>definicja terminu: <code>knowledge/cli docs terminology-generate --source-root .</code>;</li>
+<li><code>knowledge/cli docs skill-process-terms-generate --source-root .</code>, potem <code>skill-process-terms-check</code>;</li>
+<li>po każdej zmianie wiedzy: <code>knowledge/cli docs validate --source-root .</code>;</li>
+<li>widok HTML (<code>knowledge/cli docs html</code>, domyślnie <code>tmp/view/index.html</code>) generujesz na prośbę Użytkownika;
+podgląd w przeglądarce aplikacji przez serwer <code>widok-wiedzy</code> z <code>.claude/launch.json</code>. Wersję publiczną (sam
+proces, bez stron produktów i ścieżek dysku) buduje <code>docs html --public --out &lt;katalog&gt;</code>; publikujesz ją w katalogu
+<code>softwarefactory/</code> repozytorium <code>tbialobrzeg/tbialobrzeg.github.io</code> (<code>https://bialobrzeg.pl/softwarefactory/</code>).</li>
+</ol>
+<p>Walidacja musi odrzucać nieznane <code>term:&lt;id&gt;</code>, pustą etykietę, nieznane <code>term-card:&lt;id&gt;</code> i powtórzone ID definicji
+(z Markdownu i z <code>TERM_SPECS</code>). Dokument, który ma stać się wejściem planowanego wyszukiwania wiedzy, oznaczasz
+według <a href="knowledge-authoring/reference/read-boundaries.html">read-boundaries.md</a>.</p>
+<h2 id="pisanie-zasad-i-przykładów">Pisanie zasad i przykładów</h2>
+<p>Dotyczy każdego skilla, jego <code>reference/</code> i <code>examples/</code> oraz Markdownu pod <code>process/docs/</code>:</p>
+<ul>
+<li>Ogólną zasadę zapisujesz ogólnie, a przykład osobno i jawnie („Przykład: …”). Przykład nie zastępuje zasady i jej
+nie zawęża.</li>
+<li>Skill i jego materiały nie używają konkretnego produktu jako przykładu ani punktu porównania. Produkt może
+wystąpić tylko w wydzielonym pliku przykładu (np. <code>examples/&lt;produkt&gt;.md</code>), do którego inne pliki odsyłają.</li>
+<li>W przykładach kodu argumenty i zmienne mają pełne nazwy (<code>event</code>, <code>error</code>), nie skróty (<code>e</code>, <code>err</code>); wyjątkiem są
+nazwy pojęć dziedziny, np. <code>x</code> i <code>y</code>.</li>
+</ul>
+<p>Przykład: zasada „kontrakt portu określa warstwa niższa”, a osobno przykład „gdy warstwą niższą jest baza SQL,
+kontrakt mówi pojęciami SQL”. Zapis „kontrakt określa warstwa danych” zawęża zasadę do jednego przypadku.</p>
+<h2 id="terminy-i-ścieżki">Terminy i ścieżki</h2>
+<p>Właściciel definiuje termin dokładnie tak, pod jednym nagłówkiem kategorii <code>###</code>:</p>
+<pre><code class="language-md">&lt;a id=&quot;task-contract&quot;&gt;&lt;/a&gt;
+#### Kontrakt zadania
+
+Zapis rezultatu, zakresu, wyłączeń, źródeł prawdy, kryteriów odbioru i wymaganych kontroli jednego zadania.
+</code></pre>
+<p>ID jest unikalne we wszystkich trzech wkładach i ma tylko małe litery, cyfry i łączniki. Na stronie widoku użycie
+terminu zapisujesz jako <code>[[term:&lt;id&gt;]]</code> albo <code>[[term:&lt;id&gt;|tekst odmieniony]]</code>, a przytoczenie definicji jako
+<code>{{term-card:&lt;id&gt;}}</code>; drugiej definicji nie tworzysz. Nazwa w backtickach nie jest terminem procesu: piszesz jej
+rodzaj wprost („pole <code>candidate</code>”).</p>
+<p>Ścieżkę w tekście podajesz w kodzie inline z jej bazą. Foldery produktu (<code>requirements/</code>, <code>prototype/</code>,
+<code>architecture/</code>, <code>tmp/</code>, <code>process/onboarding/</code>, <code>process/skills/</code>, <code>process/backlog/</code>, <code>process/*.json</code>) są względem
+repozytorium z <code>--project</code>; pozostałe <code>process/...</code>, <code>knowledge/...</code>, <code>generated/...</code> i <code>.claude/skills/...</code> —
+względem repozytorium procesu.</p>
+<h2 id="onboarding">Onboarding</h2>
+<p>Generator scala źródła bootstrapu dosłownie, w kolejności z tabeli, i oddziela je dwiema pustymi liniami; brak
+wejścia jest błędem, a konfliktów treści nie rozstrzyga. Limit rozmiaru bootstrapu (<code>test_bootstrap.py</code>) jest
+sygnałem przeglądu, nie celem skracania. Gdy zmiana go przekracza, każdy fragment trafia w jedno miejsce: reguła
+potrzebna w każdej rozmowie roli zostaje (i proponujesz Użytkownikowi wyższy limit), procedura etapu idzie do
+skilla etapu, a szczegół roli czytany na żądanie do <code>process/docs/roles/&lt;rola&gt;-reference.md</code> z jednym zdaniem
+odnośnika w Markdownie roli. Rozdziały modelu poza bootstrapem wskazuje <code>ON_DEMAND_CHAPTERS</code> w <code>bootstrap.py</code>.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/knowledge-authoring/SKILL.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: reference/architectures/pipes-and-filters</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../../acceptance-review.html">acceptance-review</a></li><li><a href="../../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../../change-design.html">change-design</a></li><li><a href="../../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../../lead-fork.html">lead-fork</a></li><li><a href="../../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../../product-publication.html">product-publication</a></li><li><a href="../../../product-showcase.html">product-showcase</a></li><li><a href="../../../product-start.html">product-start</a></li><li><a href="../../../product-takeover.html">product-takeover</a></li><li><a href="../../../prototype-design.html">prototype-design</a></li><li><a href="../../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../../python-project-environment.html">python-project-environment</a></li><li><a href="../../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../../requirement-specification.html">requirement-specification</a></li><li><a href="../../../task-acceptance.html">task-acceptance</a></li><li><a href="../../../task-authoring.html">task-authoring</a></li><li><a href="../../../task-delegation.html">task-delegation</a></li><li><a href="../../../task-execution.html">task-execution</a></li><li><a href="../../../task-plan-review.html">task-plan-review</a></li><li><a href="../../../task-planning.html">task-planning</a></li><li><a href="../../../task-process-audit.html">task-process-audit</a></li><li><a href="../../../user-communication.html">user-communication</a></li><li><a href="../../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="pipes-and-filters-potok-i-filtry">Pipes and Filters (potok i filtry)</h1>
+<p><strong>Spis treści</strong> (pola wpisu, w tej kolejności): Poziom; Czym jest z zewnątrz;
+Warunki konieczne; Co jest dowolne; Wariant wsadowy; Realizacja dla pipeline&#39;u
+z modelem językowym (LLM); Podobne podejścia i co je odróżnia; Typowe
+realizacje; Źródła; Punkty niezweryfikowane.</p>
+<p><strong>Poziom:</strong> styl systemu albo budowa środka komponentu — jak podzielić
+przetwarzanie danych na kroki.</p>
+<p><strong>Czym jest z zewnątrz:</strong> przetwarzanie podzielone na ciąg niezależnych kroków
+— <strong>filtrów</strong> (filters) — połączonych <strong>łączami</strong> (pipes). Filtr wykonuje jedno
+zadanie: odbiera dane z łącza wejściowego, przetwarza je (przekształca albo
+sprawdza warunek) i oddaje wynik na łącze wyjściowe. Filtr zna tylko schemat
+swojego wejścia i wyjścia, nie zna innych filtrów; dzięki temu filtry można
+dodawać, usuwać i przestawiać bez zmiany pozostałych, o ile schematy pasują.</p>
+<p><strong>Warunki konieczne:</strong></p>
+<ul>
+<li>Filtr czyta wyłącznie swoje zadeklarowane wejścia i zapisuje wyłącznie swój
+wynik; każdy wynik ma jednego pisarza (single writer).</li>
+<li>Filtry nie mają wspólnego stanu zmiennego (shared mutable state); kontekst
+potrzebny filtrowi przychodzi na jego wejściu.</li>
+<li>Łącze tylko przekazuje dane: nie wybiera drogi i nie ma logiki (routing
+należy do potoku albo koordynatora).</li>
+<li>Kolejność filtrów i stan przebiegu (co już zrobiono, co ponowić) należą do
+potoku albo do koordynatora, nie do filtrów.</li>
+<li>Zasoby przekrojowe (cross-cutting), np. limit kosztu, logi i pomiar czasu,
+filtr dostaje przez port podany przy starcie, a nie przez łącza ani przez
+cudze wyniki; zasób przekrojowy nie przenosi danych przepływu.</li>
+</ul>
+<p><strong>Co jest dowolne:</strong></p>
+<ul>
+<li>łącze: kolejka komunikatów, strumień w pamięci albo <strong>plik</strong> (wariant
+wsadowy, niżej);</li>
+<li>liczba filtrów, ich rozproszenie (jeden proces albo osobne usługi) i
+równoległe instancje jednego filtra;</li>
+<li>czy filtr jest bezstanowy w obrębie jednego wejścia (zwykle tak).</li>
+</ul>
+<p><strong>Wariant wsadowy (batch sequential, łącza jako pliki).</strong> Każdy filtr kończy
+pracę na całym wejściu, zanim zacznie następny; łączem jest plik (artefakt) w
+ustalonym miejscu. Przy artefakcie leży <strong>manifest</strong> (np. wersja filtra i
+skróty wejść), z którego potok rozstrzyga, czy wynik można użyć ponownie
+(reuse), czy filtr trzeba uruchomić znowu. Wariant pasuje do przetwarzania
+partiami (dokument po dokumencie, partia po partii), gdy ważniejsza jest
+możliwość wznowienia i sprawdzenia każdego kroku niż opóźnienie. Z warunków
+wynika: po awarii filtr uruchamia się ponownie na tym samym wejściu, więc musi
+być idempotentny (ten sam wynik, bez podwójnego skutku ubocznego).</p>
+<p><strong>Realizacja dla pipeline&#39;u z modelem językowym (LLM).</strong></p>
+<ul>
+<li>Rodzaj workflow: <strong>łańcuch promptów</strong> (prompt chaining, wpis
+<a href="llm-workflow.html">Workflow (LLM)</a>) — ścieżkę kroków wyznacza kod, model
+wykonuje wybrane kroki, a między krokami są kontrole programowe (gates).
+Pipes and Filters mówi, jak te kroki są zbudowane i połączone; workflow
+mówi, kto wybiera ścieżkę.</li>
+<li><strong>Filtr z modelem</strong> = prompt (wersjonowany, część manifestu) + <strong>port
+modelu</strong> (jedyna droga do dostawcy; tam limit kosztu i ponowienia) +
+<strong>adapter odpowiedzi</strong> (parsowanie i walidacja odpowiedzi modelu do schematu
+wyniku; odpowiedź niezgodna albo ucięta jest błędem technicznym filtra, nie
+wynikiem). Filtr bez modelu (np. przygotowanie źródła) ma ten sam kontrakt
+wejście–wynik.</li>
+<li><strong>Koordynator</strong> jako graf (<a href="../technologies/langgraph.html">LangGraph</a>):
+węzeł grafu wywołuje jeden filtr, krawędzie wyznaczają kolejność, <code>Send</code>
+uruchamia ten sam filtr równolegle dla wielu elementów (map-reduce), podgraf
+grupuje filtry jednego etapu, a checkpointer zapisuje postęp przebiegu.
+<strong>Stan grafu jest stanem koordynatora</strong>, nie wspólnym stanem filtrów: węzeł
+przekazuje filtrowi tylko jego zadeklarowane wejścia (np. ścieżki
+artefaktów) i zapisuje w stanie tylko odnośnik do jego wyniku i status.
+Filtr, który czyta ze stanu grafu cudze pola spoza swoich wejść, łamie
+warunek braku wspólnego stanu.</li>
+</ul>
+<p>Przykład (ogólny): potok streszczania dokumentów ma filtry „przygotowanie
+tekstu” → „klasyfikacja” (model) → „streszczenie” (model) → „kontrola
+cytatów”. Każdy zapisuje jeden plik wyniku z manifestem; koordynator-graf
+uruchamia filtry dla każdego dokumentu, a po przerwaniu wznawia od pierwszego
+filtra, którego manifest nie pasuje do wejść. Dobrze: „streszczenie” czyta
+tylko wynik „przygotowania” i „klasyfikacji”. Źle: „streszczenie” czyta z
+licznika kosztu, ile wydały inne filtry, i skraca odpowiedź — decyzję o
+koszcie podejmuje port modelu, nie filtr na podstawie cudzego stanu.</p>
+<p><strong>Podobne podejścia i co je odróżnia:</strong></p>
+<ul>
+<li><a href="llm-workflow.html">Workflow (LLM)</a> — inny poziom: workflow mówi, że ścieżkę
+wyznacza kod, a nie model; Pipes and Filters mówi, jak kroki są zbudowane
+(niezależne filtry, łącza bez logiki). Łańcuch promptów zbudowany z filtrów
+jest jednym i drugim.</li>
+<li><a href="orchestration.html">Orchestration</a> — koordynator zna cały przebieg i wydaje
+polecenia uczestnikom. W Pipes and Filters koordynator jest dozwolony
+(kolejność i stan przebiegu), ale filtry nie wymieniają poleceń ani nie
+znają się nawzajem; uczestnicy orkiestracji mogą mieć własny stan i
+wzajemne zależności.</li>
+<li><a href="etl.html">ETL</a> — przypadek szczególny dla danych: ekstrakcja, przekształcenie
+i ładowanie do magazynu docelowego. Pipes and Filters nie wymaga magazynu
+docelowego ani podziału na te trzy fazy.</li>
+<li><a href="../technologies/pipeline-orchestrator.html">Pipeline orchestrator</a> (przykład:
+Airflow) — technologia, która może uruchamiać potok wsadowy według
+harmonogramu; nie jest podejściem i nie gwarantuje warunków filtrów.</li>
+<li><a href="event-streaming.html">Event streaming</a> — trwały dziennik zdarzeń, który
+czyta wielu niezależnych odbiorców; w potoku wynik filtra jest wejściem
+następnego filtra, a nie zdarzeniem dla dowolnych odbiorców.</li>
+</ul>
+<p>Wspólny scenariusz (Workflow wobec Pipes and Filters): trzy wywołania modelu
+po kolei dla jednego dokumentu. Jako sam workflow: jedna funkcja woła model
+trzy razy i trzyma wyniki w zmiennych — ścieżkę wyznacza kod, ale kroków nie
+da się wznowić osobno ani podmienić. Jako Pipes and Filters: trzy filtry z
+własnymi wynikami i manifestami — ta sama ścieżka, a do tego wznowienie od
+nieważnego kroku, test każdego filtra osobno i wymiana promptu jednego filtra
+bez dotykania pozostałych.</p>
+<p><strong>Typowe realizacje:</strong> potok w kodzie aplikacji (funkcje kroków i pętla
+koordynatora); <a href="../technologies/langgraph.html">LangGraph</a> jako koordynator
+grafu z checkpointem; <a href="../technologies/pipeline-orchestrator.html">pipeline orchestrator</a>
+dla potoków uruchamianych harmonogramem; kolejki komunikatów dla filtrów
+rozproszonych.</p>
+<p><strong>Źródła:</strong></p>
+<ul>
+<li>Microsoft, Azure Architecture Center, <em>Pipes and Filters pattern</em>,
+<a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/pipes-and-filters">https://learn.microsoft.com/en-us/azure/architecture/patterns/pipes-and-filters</a>
+— filtry niezależne, zwykle bezstanowe, znają tylko schemat wejścia i
+wyjścia; łącze bez logiki („Pipes don&#39;t perform routing or any other
+logic”); idempotencja po ponowieniu, kontekst na wejściu, kiedy nie używać
+(kroki zależne albo w jednej transakcji, request–response).</li>
+<li>Enterprise Integration Patterns, <em>Pipes and Filters</em>,
+<a href="https://www.enterpriseintegrationpatterns.com/patterns/messaging/PipesAndFilters.html">https://www.enterpriseintegrationpatterns.com/patterns/messaging/PipesAndFilters.html</a>
+— sekwencja niezależnych kroków połączonych kanałami, jeden port wejściowy i
+wyjściowy, filtry można dodawać i przestawiać.</li>
+<li>Anthropic, <em>Building effective agents</em>,
+<a href="https://www.anthropic.com/engineering/building-effective-agents">https://www.anthropic.com/engineering/building-effective-agents</a> — prompt
+chaining jako workflow: sekwencja kroków, każdy na wyniku poprzedniego, z
+kontrolami programowymi między nimi.</li>
+<li>LangGraph, dokumentacja (overview, Graph API, persistence),
+<a href="https://docs.langchain.com/oss/python/langgraph/overview">https://docs.langchain.com/oss/python/langgraph/overview</a> — StateGraph,
+węzły i krawędzie, <code>Send</code> dla map-reduce, podgrafy, checkpointery na wątek;
+węzeł jest granicą checkpointu i ponowienia, więc skutki uboczne muszą być
+idempotentne.</li>
+</ul>
+<p><strong>Punkty niezweryfikowane:</strong> nazwę „batch sequential” dla wariantu wsadowego
+podaję za literaturą stylów architektury (Shaw i Garlan) z pamięci, bez
+odczytanego tekstu; sam opis wariantu wynika z warunków ze źródeł. Szczegółów
+API podgrafów LangGraph nie czytałem.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/reference/architectures/pipes-and-filters.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

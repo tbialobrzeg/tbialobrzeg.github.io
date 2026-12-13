@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adapter technologii: Python (uv)</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li class="current"><a href="adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../skills/acceptance-review.html">acceptance-review</a></li><li><a href="../skills/architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../skills/change-design.html">change-design</a></li><li><a href="../skills/designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../skills/knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../skills/lead-fork.html">lead-fork</a></li><li><a href="../skills/leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../skills/product-architecture-design.html">product-architecture-design</a></li><li><a href="../skills/product-publication.html">product-publication</a></li><li><a href="../skills/product-showcase.html">product-showcase</a></li><li><a href="../skills/product-start.html">product-start</a></li><li><a href="../skills/product-takeover.html">product-takeover</a></li><li><a href="../skills/prototype-design.html">prototype-design</a></li><li><a href="../skills/prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../skills/python-project-environment.html">python-project-environment</a></li><li><a href="../skills/requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../skills/requirement-specification.html">requirement-specification</a></li><li><a href="../skills/task-acceptance.html">task-acceptance</a></li><li><a href="../skills/task-authoring.html">task-authoring</a></li><li><a href="../skills/task-delegation.html">task-delegation</a></li><li><a href="../skills/task-execution.html">task-execution</a></li><li><a href="../skills/task-plan-review.html">task-plan-review</a></li><li><a href="../skills/task-planning.html">task-planning</a></li><li><a href="../skills/task-process-audit.html">task-process-audit</a></li><li><a href="../skills/user-communication.html">user-communication</a></li><li><a href="../skills/visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="adapter-technologii-python-uv">Adapter technologii: Python (uv)</h1>
+<p>Opis adaptera dla produktów, które deklarują <code>technology.adapter: python</code> w
+<code>process/technology-commands-adapters.json</code> (ścieżka względem repozytorium
+produktu). <code>process technology status</code> wskazuje ten plik w polu <code>guide</code>.
+Adapter jest dla produktu bez interfejsu użytkownika, np. pipeline&#39;u
+przetwarzania danych (pierwszy produkt: KIO). Środowisko i zależności
+produktu prowadzi <code>uv</code> z <code>pyproject.toml</code>; proces niczego nie instaluje.</p>
+<h2 id="operacja-produktu">Operacja produktu</h2>
+<p>Operacja ma <code>kind</code> (<code>test</code> albo <code>analyze</code>), <code>cwd</code> (katalog z
+<code>pyproject.toml</code>, względem repozytorium produktu) i <code>command</code>: program i jego
+argumenty, które adapter uruchamia jako <code>uv run &lt;uv_arguments&gt; &lt;command&gt;</code>.
+Opcje samego <code>uv</code> (np. <code>--offline</code>, <code>--frozen</code>) podaje tylko produkt w
+<code>uv_arguments</code>; proces ich nie dodaje. Agent nie przekazuje argumentów: każdy
+wariant (np. jeden plik testów) jest osobną operacją.</p>
+<pre><code class="language-json">{
+  &quot;schema_version&quot;: 1,
+  &quot;technology&quot;: {&quot;adapter&quot;: &quot;python&quot;, &quot;app_dir&quot;: &quot;.&quot;},
+  &quot;operations&quot;: {
+    &quot;test&quot;: {&quot;kind&quot;: &quot;test&quot;, &quot;cwd&quot;: &quot;.&quot;, &quot;command&quot;: [&quot;pytest&quot;, &quot;-q&quot;], &quot;uv_arguments&quot;: [&quot;--offline&quot;]},
+    &quot;lint&quot;: {&quot;kind&quot;: &quot;analyze&quot;, &quot;cwd&quot;: &quot;.&quot;, &quot;command&quot;: [&quot;ruff&quot;, &quot;check&quot;, &quot;.&quot;]}
+  }
+}
+</code></pre>
+<p>Limit czasu (Q860) jest taki sam jak w adapterze TypeScript: <code>timeout_seconds</code>
+(domyślnie 600 s) albo <code>silence_timeout_seconds</code> dla długiej komendy, której
+zawieszenie widać po ciszy wyjścia; nie oba naraz. Katalog <code>cwd</code> bez
+<code>pyproject.toml</code>, pusty <code>command</code> albo inny rodzaj operacji są błędem
+deklaracji z nazwą pola; nieistniejący katalog daje wynik <code>unavailable</code>.</p>
+<p>Operacja, która wywołuje płatną usługę, ma <code>&quot;paid&quot;: true</code>, a klucze deklaruje w
+<code>&quot;secrets&quot;: {&quot;ZMIENNA&quot;: &quot;tbialobrzeg.&lt;dostawca&gt;.&lt;nazwa&gt;&quot;}</code>; biegnie wtedy tylko
+na jawne <code>product-operation run</code> w limicie kosztu i zgłasza koszt do pliku z
+<code>SF_COST_FILE</code> (<a href="paid-services.html">płatne usługi</a>).</p>
+<h2 id="porty-komend">Porty komend</h2>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Rodzaj (<code>kind</code>)</th>
+<th>Obowiązkowy</th>
+<th>Kto woła</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>test</code></td>
+<td><code>test</code></td>
+<td>zawsze</td>
+<td>poziomy testów <code>unit</code> i <code>schema</code></td>
+</tr>
+<tr>
+<td><code>typecheck</code>, <code>lint</code>, <code>dependencies</code></td>
+<td><code>analyze</code></td>
+<td>nie</td>
+<td>bramka <code>lint</code> w <code>task gates</code></td>
+</tr>
+</tbody></table>
+<p>Portów <code>e2e</code>, <code>capture</code>, <code>build-&lt;platforma&gt;</code> ani sesji testowej nie ma, bo
+produkt nie ma interfejsu (Q858). Narzędzia lint i typów (np. ruff, mypy)
+produkt dodaje własnym zadaniem; wtedy deklaruje operację o nazwie portu.</p>
+<h2 id="poziomy-testów-i-warunki-zdolności">Poziomy testów i warunki zdolności</h2>
+<p><code>unit</code> i <code>schema</code> wymagają <code>uv</code> w <code>PATH</code>, <code>pyproject.toml</code> w
+<code>technology.app_dir</code> i operacji portu <code>test</code> (zwykle pytest). <code>visual</code> i
+<code>e2e</code> są zawsze niedostępne z warunkiem <code>user_interface</code>: projekt testów
+produktu Pythona używa poziomów <code>unit</code>, <code>schema</code> i <code>measurement</code>.</p>
+<h2 id="wpisy-katalogu-testów-i-wsad">Wpisy katalogu testów i wsad</h2>
+<p>Testy wymagań są wpisami <code>commands</code> w <code>requirements/test-catalog.json</code>, np.
+<code>[&quot;uv&quot;, &quot;run&quot;, &quot;--offline&quot;, &quot;--with&quot;, &quot;pytest&quot;, &quot;pytest&quot;, &quot;-q&quot;, &quot;tests/test_x.py&quot;]</code>.
+Wpisy pytest o tym samym <code>cwd</code> i tym samym argv poza ostatnim argumentem biegną
+jednym wywołaniem z wszystkimi plikami (Q913), więc <code>uv</code>, pytest i importy
+startują raz. Ostatni argument może wskazywać plik albo węzeł testu
+(<code>tests/test_x.py::Klasa</code>, <code>tests/test_x.py::test_a</code>; Q929): po nieudanym
+wywołaniu osobno biegnie tylko wpis, którego plik albo węzeł raport pytest
+pokazuje jako nieudany, także przy <code>-q</code>. Gdy raport ma porażkę bez przypisania
+(np. <code>ERROR</code> kolekcji) albo nie ma końcowego podsumowania, osobno biegną
+wszystkie wpisy wsadu. Do wsadu nie wchodzą: wpis z <code>&quot;batch&quot;: false</code>, pytest z <code>-x</code> albo
+<code>--maxfail</code> i skrypt <code>python skrypt.py</code>.</p>
+<p>Pomiar czasu (np. „cały pakiet poniżej 60 s”) jest osobnym wpisem
+<code>&quot;cost&quot;: &quot;slow&quot;</code> i mierzy czas z raportu pytest albo czas procesora, nie czas
+ściany: biegnie w pełnej regresji, nie w każdej iteracji, a pod obciążeniem
+komputera nie daje fałszywej porażki (<code>process/docs/test-strategy.md</code>).</p>
+<h2 id="bramka-lint">Bramka lint</h2>
+<p>Bramka <code>lint</code> uruchamia zadeklarowane porty <code>typecheck</code>, <code>lint</code> i
+<code>dependencies</code> w tej kolejności; bez żadnego z nich bramki nie ma (Q704).</p>
+<h2 id="dane-poza-gitem">Dane poza Gitem</h2>
+<p>Plik ignorowany przez Git produktu nie jest kodem (Q859): <code>architecture check</code>
+bierze pliki źródłowe z listy Gita (śledzone i nowe nieignorowane). Dane
+produktu (np. <code>data/</code>) i środowisko <code>.venv</code> wpisuje się do <code>.gitignore</code>
+produktu; to jedyne miejsce, które mówi, co nie jest kodem.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>process/docs/adapters/python.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

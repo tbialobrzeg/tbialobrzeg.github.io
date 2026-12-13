@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: reference/architectures/elt</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../../acceptance-review.html">acceptance-review</a></li><li><a href="../../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../../change-design.html">change-design</a></li><li><a href="../../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../../lead-fork.html">lead-fork</a></li><li><a href="../../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../../product-publication.html">product-publication</a></li><li><a href="../../../product-showcase.html">product-showcase</a></li><li><a href="../../../product-start.html">product-start</a></li><li><a href="../../../product-takeover.html">product-takeover</a></li><li><a href="../../../prototype-design.html">prototype-design</a></li><li><a href="../../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../../python-project-environment.html">python-project-environment</a></li><li><a href="../../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../../requirement-specification.html">requirement-specification</a></li><li><a href="../../../task-acceptance.html">task-acceptance</a></li><li><a href="../../../task-authoring.html">task-authoring</a></li><li><a href="../../../task-delegation.html">task-delegation</a></li><li><a href="../../../task-execution.html">task-execution</a></li><li><a href="../../../task-plan-review.html">task-plan-review</a></li><li><a href="../../../task-planning.html">task-planning</a></li><li><a href="../../../task-process-audit.html">task-process-audit</a></li><li><a href="../../../user-communication.html">user-communication</a></li><li><a href="../../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="elt--extract-load-transform-wyodrębnij-załaduj-przekształć">ELT — extract, load, transform (wyodrębnij, załaduj, przekształć)</h1>
+<p><strong>Poziom:</strong> dane — jak dane przechodzą ze źródeł do magazynu docelowego.</p>
+<p><strong>Czym jest z zewnątrz:</strong> dane pobiera się ze źródeł (extract) i <strong>ładuje w
+surowej postaci</strong> do magazynu docelowego (load), a przekształca je dopiero
+tam, <strong>mocą obliczeniową magazynu docelowego</strong> (transform). Magazyn, w którym
+dane się przekształca, jest tym samym, w którym się je później czyta. Typowo
+ostatni krok zapisuje dane w postaci wydajnej dla zapytań (przykłady:
+partycje według często filtrowanych kluczy, kolumnowy format Parquet).</p>
+<p><strong>Warunki konieczne:</strong></p>
+<ul>
+<li>Przekształcenie odbywa się <strong>po</strong> załadowaniu, mocą obliczeniową platformy
+docelowej, na danych już w niej leżących — bez osobnego silnika, do którego
+dane trzeba skopiować i z którego trzeba je załadować z powrotem. Przykład:
+w lakehouse silnik przetwarzania rozproszonego czyta dane wprost z magazynu
+lakehouse i tam zapisuje wynik — jest mocą obliczeniową platformy
+docelowej, nie osobnym silnikiem ETL.</li>
+<li>Surowe dane trafiają do magazynu docelowego i mogą tam zostać.</li>
+</ul>
+<p><strong>Co jest dowolne:</strong> czy przekształcone wyniki są zapisywane jako tabele, czy
+liczone przy zapytaniu (widoki); format plików; narzędzie sterujące kolejnością
+kroków.</p>
+<p><strong>Podobne podejścia i co je odróżnia:</strong></p>
+<ul>
+<li><p><a href="etl.html">ETL</a> — porównanie na wspólnym scenariuszu.</p>
+<p><strong>Zasada:</strong> różnica jest wyłącznie w miejscu przekształcenia. ETL
+przekształca w osobnym silniku przed załadowaniem; ELT ładuje surowe dane i
+przekształca je w magazynie docelowym. ELT upraszcza potok (nie ma osobnego
+silnika) i skaluje się razem z magazynem, ale wymaga magazynu dość mocnego,
+by przekształcać wydajnie. ETL wybiera się, gdy trzeba odciążyć słaby
+magazyn docelowy, gdy reguły wymagają wyspecjalizowanego silnika albo gdy
+przepisy wymagają audytu danych przed załadowaniem.</p>
+<p><strong>Przykład — wspólny scenariusz:</strong> codziennie dane zamówień z bazy sklepu i
+z systemu płatności mają trafić do raportu sprzedaży.</p>
+<p><strong>ETL:</strong> narzędzie integracji pobiera dane, w swoim silniku łączy zamówienia
+z płatnościami, usuwa duplikaty i liczy sumy dzienne, a do hurtowni ładuje
+tylko gotową tabelę sprzedaży.</p>
+<p><strong>ELT:</strong> surowe zamówienia i płatności trafiają do warstwy brąz lakehouse;
+zapytania SQL uruchamiane w lakehouse łączą je i czyszczą do srebra, a
+sumy dzienne zapisują w złocie. Surowe dane zostają do przyszłych analiz.</p>
+</li>
+<li><p>ELT pasuje do <a href="lakehouse.html">lakehouse</a> i nowoczesnej
+<a href="data-warehouse.html">hurtowni</a> z elastyczną mocą obliczeniową; warstwy
+medalionowe są typowym wynikiem kolejnych kroków „T”.</p>
+</li>
+</ul>
+<p><strong>Typowe realizacje:</strong> magazyn docelowy z silnikiem SQL albo rozproszonym
+silnikiem przetwarzania, który czyta dane bezpośrednio z magazynu plików;
+kolejność kroków steruje
+<a href="../technologies/pipeline-orchestrator.html">orkiestrator potoków</a>.</p>
+<p><strong>Źródła:</strong> Microsoft Azure Architecture Center, <em>Extract, transform, load
+(ETL)</em>,
+<a href="https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl">https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl</a>
+— ELT „differs from ETL solely in where the transformation takes place”,
+przekształcenie w magazynie docelowym jego mocą obliczeniową, ten sam
+magazyn do przekształcania i odczytu, skalowanie razem z magazynem,
+warunek dość mocnego magazynu, partycje i Parquet; kiedy wybrać ETL, a kiedy
+ELT (lakehouse i nowoczesna hurtownia, zachowanie surowych danych).</p>
+<p><strong>Punkty niezweryfikowane:</strong> scenariusz porównawczy jest mój, zbudowany na
+kryteriach ze źródła.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/reference/architectures/elt.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

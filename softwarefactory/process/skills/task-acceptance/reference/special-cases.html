@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>task-acceptance: reference/special-cases</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="rzadkie-sytuacje-odbioru">Rzadkie sytuacje odbioru</h1>
+<p>Czytasz sekcję, której sytuacja zachodzi w bieżącym kandydacie; odnośnik w
+<code>SKILL.md</code> wskazuje, kiedy.</p>
+<h2 id="spis-treści">Spis treści</h2>
+<ul>
+<li>Funkcja zależna od zewnętrznego modelu</li>
+<li>Start aplikacji i lokalna usługa</li>
+<li>Liczbowa granica i limit odpowiedzi LLM</li>
+<li>Usunięcie elementu</li>
+<li>Test przez macOS Accessibility</li>
+<li>Kluczowa zmiana modelu danych</li>
+<li>Zadanie PROC z plikami produktu</li>
+<li>Audyt po zamknięciu</li>
+</ul>
+<h2 id="funkcja-zależna-od-zewnętrznego-modelu">Funkcja zależna od zewnętrznego modelu</h2>
+<p>Sprawdź receipt realnego E2E na aktualnym kandydacie. Obejmuje prawdziwą
+aplikację, gateway i dostawcę, akcję użytkownika, wynik w UI i wymagany zapis
+trwały; fake lub fixture nie wystarcza. Gdy dostawca był niedostępny,
+integracja pozostaje niezweryfikowana. Sprawdź też, że nieudane próby nie są
+połykane: istnieje kontekstowy stan UI, akcja dalsza i diagnostyka każdej
+próby.</p>
+<h2 id="start-aplikacji-i-lokalna-usługa">Start aplikacji i lokalna usługa</h2>
+<p>Gdy kandydat zmienia skrypt uruchamiający aplikację, jej start albo lokalną
+usługę wymaganą przez aplikację, odbiór wymaga osobnych dowodów: właściwego
+buildu, zdrowej usługi przed i po renderze, wyrenderowanego interaktywnego
+okna oraz rzeczywistego probe&#39;u transportu aplikacja–usługa. PID, samo okno lub
+pojedynczy health nie wystarczają. Sprawdź też wymuszony brak każdego
+składnika i receipt potwierdzający cleanup całej sesji.</p>
+<h2 id="liczbowa-granica-i-limit-odpowiedzi-llm">Liczbowa granica i limit odpowiedzi LLM</h2>
+<p>Gdy kandydat wprowadza liczbową granicę sterującą zachowaniem produktu,
+sprawdź, czy nie jest magiczną liczbą: ma mieć nazwę, komentarz z
+oszacowaniem najgorszego dozwolonego przypadku, dowód wartości w planie albo
+źródłach zadania oraz co najmniej dwukrotny zapas względem tego oszacowania.
+Jedyny wyjątek to brak skończonego maksimum w kontrakcie przy twardym niższym
+suficie dostawcy: wtedy kandydat używa sufitu dostawcy i jawnie opisuje
+ograniczenie, bez wymyślania lokalnej granicy.</p>
+<p>Niezależna kontrola obejmuje przekroczenie granicy oraz poprawną klasyfikację
+błędu. Przykład: odpowiedź modelu uciętą przez limit produkt pokazuje jako
+ucięcie odpowiedzi, a nie jako brak lub błąd danych wpisanych przez
+Użytkownika.</p>
+<p>Dla limitu odpowiedzi LLM sprawdź dodatkowo jedną granicę gatewaya: klient i
+wszystkie jego konkretne calle nie wysyłają <code>max_tokens</code> ani lokalnej stałej,
+a przechwycony request do dostawcy ma dokładną wartość gatewaya także przy
+próbie przekazania innej wartości przez klienta.</p>
+<h2 id="usunięcie-elementu">Usunięcie elementu</h2>
+<p>Gdy zakres polega na usunięciu renderera, komponentu, identyfikatora, klasy
+lub importu, potwierdź jego brak przez diff i końcowy kod. Nowej asercji
+testującej wyłącznie nieistnienie usuniętej implementacji nie wymagasz i nie
+przyjmujesz; wyjątkiem jest nadal istniejący element, który ma być ukryty
+albo niedostępny w określonym stanie produktu.</p>
+<h2 id="test-przez-macos-accessibility">Test przez macOS Accessibility</h2>
+<p>Test jest proporcjonalny do wątpliwości. Działa bez aktywowania okna na
+pierwszym planie i bez przerywania ręcznej sesji użytkownika; Lider zapisuje
+wykonaną akcję, obserwację oraz granicę dowodu.</p>
+<h2 id="kluczowa-zmiana-modelu-danych">Kluczowa zmiana modelu danych</h2>
+<p>Zmianę kluczową z <code>process data-model diff --task-id ID</code> pokaż Użytkownikowi
+jako różnicę realnych plików modelu (<code>text_diff</code>) z objaśnieniem pojęć. Jego
+słowa zgody podajesz przy
+zamknięciu (<code>task close --data-model-consent &quot;…&quot;</code>); bez nich close odmawia,
+gdy zadanie od swojego startu zmienia model w sposób kluczowy. Zgodą są słowa
+Użytkownika po zobaczeniu tej różnicy albo decyzja Reprezentanta produktu;
+ogólne przekazanie pracy („dokończ sam”, „decyduj”) nią nie jest. Gdy
+Użytkownik nie może odpowiedzieć, zadanie ze zmianą kluczową czeka na jego
+zgodę.</p>
+<h2 id="zadanie-proc-z-plikami-produktu">Zadanie PROC z plikami produktu</h2>
+<p>Zadanie procesu (<code>PROC-*</code>), którego kandydat wymienia też pliki repozytorium
+produktu (ścieżką względem repozytorium procesu, np.
+<code>Projects/&lt;produkt&gt;/README.md</code>), ma dwa commity: repozytorium procesu w
+<code>--commit</code> i repozytorium produktu w <code>--product-commit</code>; kandydat tylko z
+plikami produktu zamyka się commitem produktu w <code>--commit</code>. <code>close</code> sprawdza
+pliki kandydata każdego repozytorium bez niezacommitowanych zmian, a zmiany
+względem stanu sprzed zadania tylko w commicie procesu (stan sprzed zadania
+pochodzi z repozytorium procesu).</p>
+<h2 id="audyt-po-zamknięciu">Audyt po zamknięciu</h2>
+<p>Audyt wykonuje wyłącznie Lider (produktu, a dla zadania <code>PROC-*</code> Lider
+procesu). Audytor procesu może przygotować materiał RCA, ale nie zastępuje
+tego audytu ani nie zapisuje jego wyniku. Lider odczytuje JSON raportu i
+sprawdza podział czasu, luki i ograniczenia. Raport kilku ostatnich zadań
+tworzysz przez <code>telemetry report --last-tasks N</code>, a widok przez <code>telemetry render</code> z tego samego raportu.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/task-acceptance/reference/special-cases.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

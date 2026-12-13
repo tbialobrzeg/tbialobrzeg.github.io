@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill: task-execution</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="acceptance-review.html">acceptance-review</a></li><li><a href="architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="change-design.html">change-design</a></li><li><a href="designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="knowledge-authoring.html">knowledge-authoring</a></li><li><a href="lead-fork.html">lead-fork</a></li><li><a href="leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="product-architecture-design.html">product-architecture-design</a></li><li><a href="product-publication.html">product-publication</a></li><li><a href="product-showcase.html">product-showcase</a></li><li><a href="product-start.html">product-start</a></li><li><a href="product-takeover.html">product-takeover</a></li><li><a href="prototype-design.html">prototype-design</a></li><li><a href="prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="python-project-environment.html">python-project-environment</a></li><li><a href="requirement-elicitation.html">requirement-elicitation</a></li><li><a href="requirement-specification.html">requirement-specification</a></li><li><a href="task-acceptance.html">task-acceptance</a></li><li><a href="task-authoring.html">task-authoring</a></li><li><a href="task-delegation.html">task-delegation</a></li><li class="current"><a href="task-execution.html">task-execution</a></li><li><a href="task-plan-review.html">task-plan-review</a></li><li><a href="task-planning.html">task-planning</a></li><li><a href="task-process-audit.html">task-process-audit</a></li><li><a href="user-communication.html">user-communication</a></li><li><a href="visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="wykonanie-zadania">Wykonanie zadania</h1>
+<p>Wykonawca implementuje i testuje według planu (<code>tmp/tasks/&lt;ID&gt;/plan.md</code>) i bieżącego kontraktu; odbiór, zamknięcie i nowe decyzje produktu albo architektury należą do Lidera. Po zmianie kontraktu popraw plan według <code>task-planning</code> i pracuj dalej.</p>
+<p>Pliki obok czytasz w ich sytuacji:</p>
+<ul>
+<li><a href="task-execution/reference/visual-review.html">reference/visual-review.md</a> — gdy <code>execution_protocol.visual_review.required=true</code> albo kontrakt UI odwołuje się do katalogu komponentów prototypu.</li>
+<li><a href="task-execution/reference/special-cases.html">reference/special-cases.md</a> — <code>test_design</code>, zewnętrzny system lub model, mapa kompletności, kontrola pada z przyczyny spoza zadania, długi log, zmiana startu aplikacji, usuwany element, liczbowa granica, świadomy skrót, procesy w tle.</li>
+<li><a href="task-execution/reference/gates.html">reference/gates.md</a> — przed długą komendą testów, przed raportem o testach i gdy bramka oznaczy test jako niestabilny, pominie go, padnie drugi raz z rzędu albo ostrzega <code>visual</code>.</li>
+<li><a href="task-execution/reference/examples.html">reference/examples.md</a> — przykłady do E0–E7.</li>
+</ul>
+<h2 id="e0-checklista">E0. Checklista</h2>
+<ol>
+<li>Przed pierwszą zmianą produktu utwórz <code>tmp/tasks/&lt;TASK_ID&gt;/execution-goal.md</code> (<code>- [ ]</code> / <code>- [x]</code>): każdy zakres implementacji, kryterium, wymagany test i E2E, artefakt, pakiet kandydata i wiersz mapy kompletności, z planowanym dowodem przy każdym punkcie.</li>
+<li>Punkt odhaczasz po wykonaniu i zapisaniu dowodu; po ostatniej zmianie sprawdzasz całą listę. Kandydat (E6) dopiero, gdy każdy punkt jest odhaczony.</li>
+<li>Tura nie jest granicą zadania. Hook <code>SubagentStop</code> nie kończy pracy, dopóki zadanie nie czeka na Lidera albo nie zarejestrujesz pytania lub przeszkody (E7); podaje pierwszy nieodhaczony punkt — kontynuuj od niego. Po kompresji kontekstu: <code>task resume-context</code>, pełny <code>read_order</code>, <code>execution-goal.md</code>.</li>
+<li>Błąd własnego testu, fixture, kompilacji lub E2E to nieukończony punkt, nie powód końca tury.</li>
+</ol>
+<h2 id="e1-wejście-i-zakres">E1. Wejście i zakres</h2>
+<ol>
+<li>Zadanie weszło w wykonanie przez bramkę czystego Gita (<code>process/docs/roles/common-reference.md</code>); diff od tej chwili należy tylko do tego zadania.</li>
+<li>Gdy plan opisuje inną wersję wymagania albo brakuje decyzji, zgłoś dokładną sprzeczność zamiast implementować najbardziej prawdopodobną interpretację.</li>
+<li>Tylko zmiany potrzebne do rezultatu. Nowy widok, ścieżka użytkownika, polityka błędów albo niezależna decyzja architektury to nie drobna implementacja planu.</li>
+</ol>
+<h2 id="e2-problemy-w-trakcie">E2. Problemy w trakcie</h2>
+<p>Zanim zgłosisz problem, zaklasyfikuj go:</p>
+<ul>
+<li><strong>decyzja produktu</strong> (kontrakt nie określa widocznego zachowania, tekstu, wyglądu, trwałości, retry, stanu końcowego) — wstrzymaj tylko zależną część i zgłoś brak;</li>
+<li><strong>problem techniczny w granicach kontraktu</strong>, także błąd własnej zmiany — zbadaj <a href="../../process.html#mechanism-owner">właściciela mechanizmu</a>, testy i podobny działający przepływ, popraw zgodnie z architekturą i sprawdź właściwym testem;</li>
+<li><strong>istniejący test przeczy kontraktowi</strong> — najpierw sprawdź, do którego wymagania należy (<code>tests/&lt;ID&gt;/</code>). Test wymagania spoza <code>requirement_refs</code> zostaje <strong>mimo zapowiedzi zmiany w kryterium</strong>, a kodu objętego tym testem nie zmieniasz tak, żeby padł. Inny test poprawiasz sam tylko, gdy kryterium albo projekt zmiany zapowiada zmianę dotychczasowego zachowania albo wskazuje ten test (w kandydacie wskazujesz to kryterium; samo kryterium wyniku zmiany nie zapowiada). Inaczej testu nie zmieniasz ani nie usuwasz; rozstrzyga Lider: <code>task request-lead-decision</code> z plikiem, linią, wymaganiem, kryterium i dwiema poprawkami, po niezależnej części zadania;</li>
+<li><strong>test własności</strong> (<code>property</code>) — w bibliotece, którą produkt ma (fast-check, Hypothesis), z szybkim i pełnym wpisem katalogu; bez niej nie instalujesz pakietu ani nie piszesz zastępczej pętli losowej — dodanie zależności rozstrzyga Lider. Przy porażce podaj ziarno i minimalny kontrprzykład i oceń, czy błędny jest kod, czy własność;</li>
+<li><strong>zewnętrzna przeszkoda</strong> (system albo narzędzie procesu uniemożliwia dowód mimo rozsądnych prób) — zapisz działanie, wejście, pełny wynik i wpływ na kryterium, zgłoś <code>task request-lead-decision --cause external</code>, punkt zostaje niezweryfikowany; o wstrzymaniu decyduje Lider;</li>
+<li><strong>niepowiązana awaria kontroli kontraktu</strong> (baseline, cudzy moduł) — <a href="task-execution/reference/special-cases.html">reference/special-cases.md</a>;</li>
+<li><strong>symptom albo hipoteza</strong> ze zgłoszenia — materiał do zbadania, nie polecenie lokalnej poprawki. Zmieniasz komponent tylko, gdy jest właścicielem mechanizmu; gdy rezultat nie wynika z kontraktu, przekaż Liderowi fakty i wpływ.</li>
+</ul>
+<p>O sposób techniczny pytasz dopiero po rozpoznaniu: sprawdzone pliki i fakty, próba z wynikiem, dlaczego problem nie mieści się w kontrakcie, 1–2 propozycje z konsekwencjami.</p>
+<p><strong>Najmniejsza pełna zmiana</strong> (za Ponytail, Dietrich Gebert, MIT, <a href="https://github.com/DietrichGebert/ponytail">https://github.com/DietrichGebert/ponytail</a>): leniwy w rozwiązaniu, nie w zmianie — dokończ wywołujących, testy i fixture&#39;y, które zmiana psuje. Bez abstrakcji, opcji i kodu „na później”; usunięcie wygrywa z dodaniem; przed edycją znajdź wszystkich wywołujących i popraw przyczynę raz, we wspólnym kodzie. Przenoszony kod zachowuje obsługę błędów i walidację; walidacji na granicy zaufania, ochrony przed utratą danych i bezpieczeństwa nie upraszczasz.</p>
+<h2 id="e3-dowód-pełną-drogą-użytkownika">E3. Dowód pełną drogą użytkownika</h2>
+<ol>
+<li>Dla każdej zmienionej widocznej podróży wykonaj E2E prawdziwej aplikacji, gdy produkt jest uruchamialny, według scenariusza planu (działanie, zmiana ekranu, stan końcowy, uruchomienie, artefakt). Unit, widget ani test adaptera jej nie zastępują.</li>
+<li>Potwierdź wynik widoczny i skutek trwały; niespodziewany błąd obsłuż jawnie, bez pustego handlera.</li>
+<li>Asercja sprawdza efekt kryterium, nie pośredni sygnał; gdy nie wiadomo, czy wykryje wadę, sprawdź ją kontrolowaną wadą. Dla kryterium widocznego dla Użytkownika zachowaj <a href="../../process.html#direct-evidence">dowód bezpośredni</a>; log, status, selector albo metryka to dowód pośredni.</li>
+</ol>
+<h2 id="e4-integralność-testów-i-dowodów">E4. Integralność testów i dowodów</h2>
+<ol>
+<li>Testy i narzędzia technologii uruchamiasz przez proces (<code>task check</code>, <code>task gates</code>, <code>process command run</code>), bo wtedy wynik zostaje przy zadaniu jako dowód. Formalny dowód kontroli daje <code>task check --check-id &lt;id&gt;</code>, przed kandydatem <code>task ensure-checks</code>; dowód wskazuje receipt (<code>tmp/tasks/&lt;ID&gt;/commands/&lt;n&gt;</code>), nie liczbę testów.</li>
+<li>Po ostatniej zmianie wpływającej na kryterium uruchom wszystkie kontrole kontraktu; dowodem końcowym jest wynik po ostatniej edycji. Czerwoną komendę ponawiasz dopiero po zmianie albo diagnozie, która może zmienić wynik; kontrole częściowo pokrywające się uruchamiasz tylko z zapisaną hipotezą diagnostyczną.</li>
+<li>Gdy kontrola nie startuje przez fixture albo konfigurację, napraw to minimalnie i ponów tę samą kontrolę; zastępczy podzbiór nie jest dowodem.</li>
+<li>Test sam tworzy swoje zasoby; katalogi tymczasowe w <code>tmp/</code> projektu.</li>
+<li>Końcowy diff, z plikami nieśledzonymi, to jeden zakres bieżącego zadania, łącznie z hunkami rzekomo cudzymi.</li>
+</ol>
+<h2 id="e5-status-każdego-kryterium">E5. Status każdego kryterium</h2>
+<ol>
+<li>W <code>tmp/tasks/&lt;TASK_ID&gt;/verification.md</code> dla każdego kryterium: status (<code>passed</code>, <code>failed</code>, <code>unverified_external</code>), komenda, katalog, odcisk wejścia, receipt, ograniczenie. <code>passed</code> wymaga udanego receiptu <code>commands/N</code>, inaczej <code>submit-candidate</code> odmawia; nieudany przebieg opisujesz słowami.</li>
+<li>Obowiązkowe kryterium <code>failed</code> albo <code>unverified_external</code> → zamiast kandydata przekaż Liderowi stan, dowody i wpływ.</li>
+<li>Narzędzie bez wiarygodnego wyniku to <code>failed</code>, dopóki receipt nie potwierdzi przeszkody zewnętrznej. Kod niezerowy jest porażką, nieznany wynik nie jest „brakiem regresji”.</li>
+</ol>
+<h2 id="e6-przekazanie-wyniku">E6. Przekazanie wyniku</h2>
+<ol>
+<li>Przejrzyj diff i <code>verification.md</code>, zapisz raz <code>tmp/tasks/&lt;TASK_ID&gt;/candidate.json</code> według <a href="task-execution/reference/candidate.html">reference/candidate.md</a> (<code>visual_reviews</code> według <a href="task-execution/reference/visual-review.html">reference/visual-review.md</a>).</li>
+<li><code>task submit-candidate --actor &lt;id&gt;</code> rejestruje wynik do odbioru; odbiór, commit i <code>close</code> należą do Lidera.</li>
+<li>Handoff tylko do Lidera: bezwzględna ścieżka kandydata, rezultat, własne pliki, dowody i ich ograniczenia (albo pytanie, przeszkoda i fakty). Bez relacji z checklisty i pojedynczych kontroli. <code>--voice-text</code> zalecany przy pytaniu do Lidera, przy innych operacjach opcjonalny (skill <code>user-communication</code>).</li>
+</ol>
+<h2 id="e7-granica-tury">E7. Granica tury</h2>
+<ol>
+<li>Zwykły postęp (analiza, odczyt, nieudana komenda z alternatywą) nie kończy tury; znany następny krok wykonujesz bez raportu postępu.</li>
+<li>Turę kończy handoff do Lidera po jednym z czterech zdarzeń: kompletny kandydat (<code>task submit-candidate</code>), pytanie wymagające decyzji Lidera (<code>task request-lead-decision</code>), zewnętrzna przeszkoda albo eskalacja bramki (to samo z <code>--cause external</code>), wstrzymanie zadania przez Lidera (<code>task suspend</code>). <code>--actor &lt;id&gt;</code> to Twój identyfikator (brakujący dopisze hook, cudzy odrzuci).</li>
+<li>Gdy narzędzie zawiedzie, odczytaj pełny stderr i użyj alternatywy zgodnej z procesem, zanim uznasz blokadę.</li>
+<li>Po pytaniu albo przeszkodzie czekasz na Lidera; odpowiedzi nie zgadujesz ani nie dopisujesz przeszkody, żeby zakończyć turę. Lider wznawia Cię przez SendMessage — kontynuuj od stanu zadania i pierwszego nieodhaczonego punktu.</li>
+</ol>
+<h2 id="kolejność-operacyjna">Kolejność operacyjna</h2>
+<ol>
+<li>Czas mierzy się sam; stosuj <code>execution_protocol.executor_checks</code>.</li>
+<li>Po każdej zmianie <code>process task gates --task-id &lt;ID&gt;</code>, aż bramki przejdą.</li>
+<li>Po ostatniej zmianie raz <code>process task gates --task-id &lt;ID&gt; --final</code> (cały diff, testy spoza wymagań zadania i slow według reguł). <code>submit-candidate</code> wymaga zielonego przebiegu końcowego bieżącej wersji; regresja z niego to zwykła poprawka.</li>
+</ol>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/task-execution/SKILL.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanoniczny pakiet prototypu produktu</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="process-testing.html">Testowanie procesu</a></li><li class="current"><a href="prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../skills/acceptance-review.html">acceptance-review</a></li><li><a href="../skills/architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../skills/change-design.html">change-design</a></li><li><a href="../skills/designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../skills/knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../skills/lead-fork.html">lead-fork</a></li><li><a href="../skills/leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../skills/product-architecture-design.html">product-architecture-design</a></li><li><a href="../skills/product-publication.html">product-publication</a></li><li><a href="../skills/product-showcase.html">product-showcase</a></li><li><a href="../skills/product-start.html">product-start</a></li><li><a href="../skills/product-takeover.html">product-takeover</a></li><li><a href="../skills/prototype-design.html">prototype-design</a></li><li><a href="../skills/prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../skills/python-project-environment.html">python-project-environment</a></li><li><a href="../skills/requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../skills/requirement-specification.html">requirement-specification</a></li><li><a href="../skills/task-acceptance.html">task-acceptance</a></li><li><a href="../skills/task-authoring.html">task-authoring</a></li><li><a href="../skills/task-delegation.html">task-delegation</a></li><li><a href="../skills/task-execution.html">task-execution</a></li><li><a href="../skills/task-plan-review.html">task-plan-review</a></li><li><a href="../skills/task-planning.html">task-planning</a></li><li><a href="../skills/task-process-audit.html">task-process-audit</a></li><li><a href="../skills/user-communication.html">user-communication</a></li><li><a href="../skills/visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><!-- knowledge-read: whole-document -->
+
+<h1 id="kanoniczny-pakiet-prototypu-produktu">Kanoniczny pakiet prototypu produktu</h1>
+<h2 id="zasada">Zasada</h2>
+<p>Prototyp jest kontraktem designu, nie kodem aplikacji. Źródłem prawdy o widoku
+jest wyrenderowany DOM oraz fixture. Manifest jest wyłącznie małym indeksem
+potrzebnym przed otwarciem strony; nie opisuje drugi raz elementów, widoczności,
+wariantów, układu ani interakcji.</p>
+<h2 id="układ-paczki">Układ paczki</h2>
+<pre><code class="language-text">prototype/
+  README.md
+  prototype-manifest.json
+  index.html
+  catalog.html
+  responsive-spec.md
+  assets/fixtures.json
+  assets/&lt;grafika&gt;.{svg,png,jpg,webp}
+  assets/&lt;obraz&gt;.json           # plik pochodzenia obrazu z generatora
+  assets/prompts/&lt;obraz&gt;.txt    # prompt obrazu z generatora
+  changelog.md
+  checksums.sha256
+</code></pre>
+<p>Katalog <code>prototype/showcase/</code> (pokaz produktu Lidera, skill <code>product-showcase</code>) nie należy do paczki: nie wchodzi do
+ZIP-a Designera, <code>checksums.sha256</code>, akceptacji rewizji ani publikacji prototypu i nie jest zastępowany przy
+akceptacji.</p>
+<p>Grafiki są lokalnymi plikami w <code>assets/</code>. Obraz rastrowy z generatora
+(<code>process image generate</code>, Q862) ma obok plik pochodzenia <code>&lt;obraz&gt;.json</code>
+(model, prompt, wzorce z sha256, proporcja, koszt) i prompt w
+<code>assets/prompts/</code>, a <code>changelog.md</code> wymienia takie obrazy; obraz rastrowy bez
+pliku pochodzenia jest zasobem niewiadomego pochodzenia. Gdy jedno wywołanie
+dało kilka obrazów (<code>&lt;obraz&gt;-1.png</code>, <code>&lt;obraz&gt;-2.png</code>), opisuje je jeden plik
+<code>&lt;obraz&gt;.json</code> z listą <code>images</code>.</p>
+<p><code>README.md</code> zawiera krótki <strong>Raport kontroli</strong>: układ ZIP-a i checksumy,
+manifest, lokalne zasoby, reprezentatywny smoke test zmienionego zakresu oraz
+podstawowe błędy konsoli i układu.</p>
+<h2 id="retencja-referencyjnych-capture">Retencja referencyjnych capture</h2>
+<p>Designer nie dołącza masowej kolekcji PNG do przekazywanego ZIP-a. Dopiero po
+rzeczywistej akceptacji rewizji przez Użytkownika Lider generuje <strong>jeden</strong>
+referencyjny zestaw pełnych capture dla każdego targetu skonfigurowanego dla
+tego produktu i zapisuje go obok zaakceptowanej paczki:</p>
+<pre><code class="language-text">prototype/          (jedyna rewizja produktu; numer rewizji podaje manifest)
+  captures/
+    &lt;target_id&gt;/
+      &lt;state_id&gt;.png
+    manifest.json
+</code></pre>
+<p>Ścieżka jest względem repozytorium produktu. <code>captures/manifest.json</code> zapisuje
+<code>revision_id</code>, tożsamość paczki, targety oraz dokładną listę stanów. Pełne
+capture wykonuje wyłącznie wspólny renderer procesu; nie tworzymy ręcznych
+wycinków ani drugiego renderera. Wycinki komponentów i porównania aplikacji
+pozostają dowodami konkretnych zadań pod <code>tmp/</code>.</p>
+<p>Nie wykonuj ponownie cropa referencyjnego, jeżeli od jego wykonania nie
+zmieniła się rewizja prototypu ani żadne wejście wpływające na renderowanie
+tego cropa: stan, fixture, target, geometria powierzchni capture lub środowisko
+renderowania. W przeciwnym razie utwórz nowy kompletny zestaw dla nowej rewizji;
+nie nadpisuj poprzedniego. Katalog <code>captures/</code> nie należy do ZIP-a Designera ani
+do publikacji GitHub Pages.</p>
+<h2 id="stały-render">Stały render</h2>
+<pre><code class="language-text">index.html?mode=capture&amp;state=&lt;state_id&gt;&amp;target=&lt;target_id&gt;
+index.html?mode=capture&amp;state=&lt;state_id&gt;&amp;target=&lt;target_id&gt;&amp;capture_scenario=&lt;capture_scenario_id&gt;
+index.html?mode=user_preview&amp;state=&lt;state_id&gt;&amp;target=&lt;target_id&gt;
+</code></pre>
+<p><code>mode=capture</code> wymaga obu parametrów. Nieznany parametr lub niedozwolona para
+kończy się jawnym błędem, bez wartości domyślnych. Tryb nie pokazuje debuggera,
+nie używa sieci, czasu, losowości ani preferencji lokalnych i po gotowości nie
+zmienia DOM bez interakcji.</p>
+<h2 id="uruchamianie-podglądu">Uruchamianie podglądu</h2>
+<p>Link do prototypu przekazany przez Designera otwieraj wyłącznie przez lokalny
+origin HTTP(S), na przykład <code>http://127.0.0.1:&lt;port&gt;/index.html</code> albo
+<code>https://localhost:&lt;port&gt;/index.html</code>. Nie otwieraj <code>index.html</code> przez
+<code>file://</code>: paczka może wymagać lokalnego serwera do załadowania wbudowanego
+runtime&#39;u oraz fixture&#39;ów, a pusty lub diagnostyczny widok z <code>file://</code> nie jest
+dowodem stanu prototypu.</p>
+<p><code>README.md</code> paczki określa polecenie uruchomienia i konkretny port; po jego
+wykonaniu przekazuj użytkownikowi URL HTTP(S), nigdy ścieżkę pliku. Wymóg nie
+oznacza publikacji ani dostępu z sieci — serwer ma nasłuchiwać wyłącznie lokalnie.</p>
+<p><code>capture_scenario</code> jest opcjonalnym semantycznym ID widocznego wyniku
+interakcji, np. hovera. Gdy występuje, prototyp renderuje dokładnie ten wynik,
+bez współrzędnych kursora i bez powrotu do stanu bazowego. Anchor potwierdza go
+literalnie przez <code>data-capture-scenario-id</code>; nieobsługiwany scenariusz kończy
+render jawnym błędem. Scenariusz nie trafia do minimalnego manifestu, ponieważ
+nie jest indeksem stanu ani targetu.</p>
+<p>W poprawnym renderze capture dokładnie raz występuje nieinteraktywny anchor:</p>
+<pre><code class="language-text">data-element-id=&quot;element.product-work-surface&quot;
+</code></pre>
+<p>Ma logiczny rozmiar <code>width × height</code> wybranego targetu, nie zawiera otoczki
+prototypu ani <code>data-prototype-tool</code>, a po gotowym renderze ma
+<code>data-prototype-ready=&quot;true&quot;</code>. <code>mode=user_preview</code> może mieć narzędzia i jego
+zachowanie bez parametrów nie należy do kontraktu capture.</p>
+<h2 id="pasek-narzędzi-podglądu">Pasek narzędzi podglądu</h2>
+<p>Każdy prototyp ma w <code>mode=user_preview</code> ten sam pasek narzędzi, żeby przegląd
+wyglądał jednakowo we wszystkich produktach. Pasek jest narzędziem prototypu,
+nie UI produktu: ma <code>data-prototype-tool</code>, leży poza
+<code>element.product-work-surface</code> i nie występuje w <code>mode=capture</code>.</p>
+<ul>
+<li><strong>Wygląd:</strong> ciemne tło (prawie czarne), biały tekst, przyklejony do dołu
+okna; powierzchnia robocza nad nim nie jest przez niego zasłaniana.</li>
+<li><strong>Pierwszy rząd:</strong> odnośnik „Katalog komponentów” oraz wybór stanu: lista
+rozwijana z etykietą „Ekran / stan”, strzałki ‹ › do poprzedniego i
+następnego stanu i licznik „bieżący / wszystkie”.</li>
+<li><strong>Drugi rząd:</strong> przyciski profili z tekstem <code>target_id szerokość×wysokość</code>
+w kolejności z manifestu; wybrany profil jest podświetlony (jasne tło,
+ciemny tekst).</li>
+<li><strong>Trzeci rząd:</strong> pole „Uwagi do tego stanu” zapisywane w przeglądarce
+osobno dla każdej pary stan + profil, z akcjami „Wyczyść” i „Kopiuj”
+(kopiuje uwagi wszystkich stanów z ich <code>state_id</code> i <code>target_id</code>).</li>
+<li>Zmiana stanu albo profilu aktualizuje parametry <code>state</code> i <code>target</code> w adresie,
+więc adres zawsze otwiera to, co widać.</li>
+</ul>
+<p>Katalog (<code>catalog.html</code>) ma ten sam pasek bez wyboru stanu.</p>
+<h2 id="minimalny-manifest-v3">Minimalny manifest v3</h2>
+<p>Manifest ma dokładnie te pola:</p>
+<pre><code class="language-json">{
+  &quot;schema_version&quot;: 3,
+  &quot;revision_id&quot;: &quot;r2.3&quot;,
+  &quot;id_migrations&quot;: [],
+  &quot;targets&quot;: [
+    { &quot;target_id&quot;: &quot;iphone-16&quot;, &quot;width&quot;: 393, &quot;height&quot;: 852 }
+  ],
+  &quot;states&quot;: [
+    { &quot;state_id&quot;: &quot;gold-overview.ready&quot;, &quot;fixture_id&quot;: &quot;default&quot; },
+    {
+      &quot;state_id&quot;: &quot;gold-overview.ready-details-expanded&quot;,
+      &quot;fixture_id&quot;: &quot;default&quot;,
+      &quot;target_ids&quot;: [&quot;iphone-16&quot;]
+    }
+  ]
+}
+</code></pre>
+<ul>
+<li><code>revision_id</code> identyfikuje paczkę.</li>
+<li><code>id_migrations</code> zawiera wyłącznie świadome zastąpienia publicznych ID w tej
+rewizji. Brak migracji to <code>[]</code>; pełna historia należy do <code>changelog.md</code>.</li>
+<li><code>targets[]</code> zawiera rzeczywiste targety oraz dodatnie logiczne wymiary
+powierzchni roboczej. Kolejność list nie ma znaczenia.</li>
+<li><code>states[]</code> zawiera publiczne stany i fixture. Opcjonalne <code>target_ids</code> jest
+pełną listą dozwolonych targetów; brak oznacza wszystkie.</li>
+</ul>
+<p>Nie zapisuje się: <code>base_revision</code>, nazwy produktu, ekranów, selectorów, URL-i,
+entrypointów, komponentów, instancji, wariantów, widoczności, szablonów,
+reguł responsywności, list fixture ani map interakcji.</p>
+<h2 id="dom-fixture-i-dokumentacja">DOM, fixture i dokumentacja</h2>
+<p>DOM po renderze wskazuje <code>data-screen-id</code>, <code>data-state-id</code>,
+<code>data-component-id</code>, <code>data-element-id</code> i <code>data-interaction-id</code>, faktyczną
+obecność elementów, warianty i rezultat kliknięć. Capture pobiera geometrię
+z DOM, a nie z manifestu.</p>
+<p><code>assets/fixtures.json</code> ma jeden rejestr:</p>
+<pre><code class="language-json">{ &quot;fixtures&quot;: { &quot;default&quot;: {} } }
+</code></pre>
+<p>Każdy <code>fixture_id</code> stanu wskazuje istniejący klucz tego rejestru.</p>
+<p><code>catalog.html</code> jest katalogiem komponentów. <code>responsive-spec.md</code> pozostaje
+wymaganym opisem dla człowieka: geometrii, kolejności, widoczności, scrolla i
+wariantów między targetami. Nie jest maszynową listą DOM.</p>
+<p>Designer wykonuje proporcjonalną kontrolę eksportu, nie pełny odbiór. Pełne
+capture, crop i porównanie aplikacji z prototypem należą do naszych narzędzi.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>process/docs/prototype-package-standard.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

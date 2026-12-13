@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: examples/sumlands</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="przykład-zweryfikowany-sumlands-gra-logiczna-turowa">Przykład zweryfikowany: Sumlands (gra logiczna turowa)</h1>
+<p><strong>Spis treści</strong></p>
+<ul>
+<li><a href="#1-natura-i-scenariusze">1. Natura i scenariusze</a></li>
+<li><a href="#2-koncepcje">2. Koncepcje</a></li>
+<li><a href="#3-wsp%C3%B3lny-j%C4%99zyk-fragment">3. Wspólny język (fragment)</a></li>
+<li><a href="#4-domain-model-model-domeny">4. Domain Model (model domeny)</a></li>
+<li><a href="#56-stan-i-jego-zmiana">5–6. Stan i jego zmiana</a></li>
+<li><a href="#technologia-wybrana-przed-architektur%C4%85">Technologia (wybrana przed architekturą)</a></li>
+<li><a href="#711-komponenty-uk%C5%82ad-zale%C5%BCno%C5%9Bci">7–11. Komponenty, układ, zależności</a></li>
+<li><a href="#13-projekt-zmiany">13. Projekt zmiany</a></li>
+<li><a href="#lekcje-z-rozmowy">Lekcje z rozmowy</a></li>
+<li><a href="#%C5%BAr%C3%B3d%C5%82a-por%C3%B3wnania-z-sekcji-1-sprawdzone-2026-10-27">Źródła porównania z sekcji 1 (sprawdzone 2026-10-27)</a></li>
+</ul>
+<p>Jedyny przykład, który przeszedł całą metodę z Tomaszem: rozmowę od natury
+produktu do kodu typów, trzy rundy świeżych agentów (zrozumiałość, plany
+hipotetycznych funkcji, spójność) i zmianę ramy po pierwszych zadaniach
+implementacji (SUM-26 i następne, 2026-11-02–05). Pełny dokument leży w
+repozytorium produktu Sumlands: <code>architecture/product-architecture.md</code>. Tu jest
+skrót łańcucha obecnej ramy z kluczowymi fragmentami i lekcje z obu rozmów.
+Rozwiązań nie przenosisz do innego produktu bez przejścia łańcucha. Pominięte
+w skrócie: sekcje 10, 12, 14, 15. Nazwy komponentów, warstw i wzorców są
+angielskie, jak w kodzie i w ramie Sumlands (Q770).</p>
+<h2 id="1-natura-i-scenariusze">1. Natura i scenariusze</h2>
+<p>Gra logiczna dla jednej osoby: na kole 7 płytek z działaniami (np. „3·4”),
+gracz łączy płytki ścieżką, a suma wartości ma zbić jedną z niezbitych liczb
+celu. Krainy → poziomy → koła. Web, później telefon; bez kont i sieci.</p>
+<p>Cechy różnicujące: dyskretne kroki bez osi czasu; złożoność w regułach;
+deterministyczne reguły; mało stanu trwałego (tylko postęp); kilka platform z
+różnym zapisem. <strong>Trzy najważniejsze:</strong> złożoność w regułach, dyskretne kroki,
+kilka platform. Rozważone i nieistotne: współbieżność, integracje, dane
+wrażliwe, duże wolumeny.</p>
+<p>Jak budowane są podobne produkty: gry czasu rzeczywistego — Game Loop i ECS
+(R. Nystrom, „Game Programming Patterns”) — nie pasują, bo nie ma osi czasu;
+gry turowe — stan i ruchy zamieniające jeden stan na następny (dokumentacja
+boardgame.io) — pasują do QA1 i QA2; aplikacje z bogatymi regułami — DDD
+(E. Evans, V. Vernon) — pasują do QA4.</p>
+<p>Wybrane scenariusze (pełny dokument ma ich dziewięć):</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kontekst</th>
+<th>Bodziec</th>
+<th>Reakcja</th>
+<th>Metryka</th>
+<th>Priorytet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>QA1</td>
+<td>gracz w trakcie poziomu</td>
+<td>puszcza ścieżkę</td>
+<td>wynik widoczny; stan gry zmienia się tylko po Input Event od gracza, poza jednorazowym przywróceniem zapisu przed pierwszym zdarzeniem</td>
+<td>&lt; 100 ms; 0 zmian stanu gry bez Input Event poza przywróceniem przy starcie</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>QA2</td>
+<td>reguły gry</td>
+<td>ten sam stan i ruch</td>
+<td>ten sam wynik</td>
+<td>testy reguł bez interfejsu &lt; 1 s</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>QA4 (zmiana)</td>
+<td>autor reguł</td>
+<td>zmienia regułę zbicia</td>
+<td>zmiana w jednym module domeny</td>
+<td>0 zmian w Presentation</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>QA6 (wymiana)</td>
+<td>wersja na telefon</td>
+<td>inna platforma ma własny adapter zapisu</td>
+<td>reguły i port zapisu bez zmian; środek adaptera poza scenariuszem</td>
+<td>0 zmian w domenie i w porcie <code>GameStateStorage</code>; nowy adapter przechodzi wspólne testy portu</td>
+<td>średni</td>
+</tr>
+<tr>
+<td>QA7 (wymiana)</td>
+<td>gra z interfejsem w React</td>
+<td>interfejs przechodzi na renderer 3D w innej technologii</td>
+<td>nowa Presentation obserwuje ten sam <code>GameEngine</code> i <code>PersistenceStore</code>; Game Engine nie jest pisany pod cechy Reacta</td>
+<td>0 zmian w Game Engine (<code>source/app/game-engine/model/</code>, <code>source/app/game-engine/store/</code>) i w kontrakcie <code>GameEngine</code></td>
+<td>średni</td>
+</tr>
+<tr>
+<td>QA8 (mierzalność)</td>
+<td>model zmienia kod</td>
+<td>powstaje kandydat zmiany</td>
+<td>istotne cechy kodu mierzą deterministyczne narzędzia</td>
+<td>każdy QA i każda reguła sekcji 11 ma pomiar jedną komendą albo zapisany powód</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>QA9 (analizowalność)</td>
+<td>model zmienia element kodu</td>
+<td>musi ustalić, co zmiana dotyka</td>
+<td>zależności jawne w zwykłym kodzie, wyliczane narzędziem</td>
+<td>po jednej komendzie na listę; 0 nazw składanych w działaniu</td>
+<td>wysoki</td>
+</tr>
+</tbody></table>
+<p>QA6 mierzy kontrakt portu, nie sposób zapisu: postęp nie przechodzi między
+urządzeniami (decyzja Tomasza Q240). QA7 mierzą trzy pomiary: brak importów
+interfejsu w Game Engine, test Observer bez Reacta przez publiczny kontrakt
+i reguła „stan Game Engine bez stanu Presentation” — sam zakaz importów nie
+wykryje kontraktu pisanego pod Reacta (Q243).</p>
+<h2 id="2-koncepcje">2. Koncepcje</h2>
+<p><strong>Całość jednym zdaniem:</strong> Observable State Store z obserwatorami
+(<a href="../reference/architectures/observable-state-store.html">observable state store</a>).
+Game Engine (silnik gry) jest z zewnątrz magazynem stanu gry; jego Observer
+to Persistence (stan gry między uruchomieniami) i Presentation (interfejs),
+która wysyła do Game Engine działania gracza i sama prowadzi nawigację.
+Persistence sama jest magazynem statusu zapisu, który obserwuje Presentation.
+Log jest wspólną biblioteką. Całość łączy przy starcie Composition Root
+(miejsce składania komponentów).</p>
+<p><strong>Komponenty na dwóch poziomach</strong> (z zewnątrz i w środku to osobne decyzje):</p>
+<table>
+<thead>
+<tr>
+<th>Komponent</th>
+<th>Z zewnątrz (kontrakt)</th>
+<th>W środku (budowa)</th>
+<th>Zależy od</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Log</td>
+<td>funkcja <code>createLog(source, output)</code> → <code>Log</code> (<code>error</code>, <code>info</code>), bez stanu</td>
+<td>jedno wyjście <code>LogOutput</code> (dziś konsola) podane przez Composition Root</td>
+<td>nikogo</td>
+</tr>
+<tr>
+<td>Game Engine <code>GameEngine</code></td>
+<td><a href="../reference/architectures/observable-state-store.html">observable state store</a>: <code>dispatch</code>, <code>getGameState</code>, <code>subscribe</code>, <code>onEvent</code>; <code>restore(durableState)</code> tylko przed pierwszym zdarzeniem</td>
+<td><a href="../reference/architectures/ddd.html">DDD</a>: jeden zmienny byt — Aggregate <code>GameState</code> z częścią <code>LevelPlay</code> — i treść gry jako Value Objects; jedna tablica Input Event Handlers; Unidirectional Data Flow</td>
+<td>Log</td>
+</tr>
+<tr>
+<td>Persistence <code>PersistenceStore</code></td>
+<td>magazyn statusu zapisu: <code>getStatus</code>, <code>subscribe</code>; <code>restoreSavedGame()</code> (raz przy starcie), <code>retrySave()</code> (na prośbę gracza); Observer Game Engine: <code>GameEngine</code> w konstruktorze, subskrypcja <code>DurableGameStateChanged</code></td>
+<td><a href="../reference/architectures/ports-and-adapters.html">ports and adapters</a> wobec technologii zapisu: port <code>GameStateStorage</code>, adapter przeglądarki (dziś) i telefonu (QA6); format zapisu w Data Model Persistence</td>
+<td>Game Engine (tylko przez jego wejście), Log</td>
+</tr>
+<tr>
+<td>Presentation</td>
+<td>brak API dla innych komponentów; Observer Game Engine, Persistence i Global Error Handler</td>
+<td>mechanizm frameworka: komponenty <a href="../reference/technologies/react.html">React</a>, <code>useSyncExternalStore</code>; własny stan: ekran, komunikaty, animacje; Global Error Handler <code>UnexpectedErrorStore</code></td>
+<td>Game Engine, Persistence, Log</td>
+</tr>
+<tr>
+<td>Composition Root</td>
+<td>brak kontraktu — działa raz przy starcie</td>
+<td>tworzy i łączy wszystkich, wpina Global Error Handler w zdarzenia błędów okna</td>
+<td>wszystkich (tylko przy starcie)</td>
+</tr>
+</tbody></table>
+<p>Graf zależności kodu (strzałka: „importuje”; bez cykli, sprawdza
+dependency-cruiser):</p>
+<pre><code> main.tsx      ──► Presentation, Persistence, Game Engine, Log   (tylko przy starcie)
+ Presentation  ──► Persistence, Game Engine, Log
+ Persistence   ──► Game Engine (tylko przez game-engine/index.ts), Log
+ Game Engine   ──► Log
+ Log           ──► (nic)
+</code></pre>
+<p>Kierunek przepływu danych nie jest kierunkiem zależności: Game Engine
+przekazuje Persistence <code>DurableGameStateChanged</code>, choć jej nie zna —
+Persistence sama się na to zdarzenie zapisuje.</p>
+<p>Zasady całości:</p>
+<ul>
+<li><strong>Komponent definiuje swoje API, a komponenty znają się przez te API;
+Event Bus nie ma</strong> (Q576). Presentation i tak czyta stan Game Engine i
+Persistence wprost, więc Event Bus ukrywałby tylko, kto komu co przekazuje.</li>
+<li><strong>Komponent nie zna tych, którzy go używają</strong> (Q577). Persistence nie zna
+Presentation: jej status zapisu mówi, czy dane są zapisane, a Presentation
+go obserwuje.</li>
+<li><strong>Każdy stan ma jednego właściciela.</strong> <code>GameState</code> — Game Engine,
+<code>PersistenceStatus</code> — Persistence, ekran — Presentation.</li>
+<li><strong>Game Engine decyduje, co jest trwałe; Persistence — jak i gdzie</strong> (Q613).
+Ten sam typ <code>DurableGameState</code> płynie w obie strony: z Game Engine w
+<code>DurableGameStateChanged</code>, do Game Engine w <code>engine.restore(durableState)</code>.</li>
+<li><strong>Wynik zapisu nie wraca do Game Engine</strong> (Q573): nie zmienia gry.
+<strong>Nieudany zapis nie jest ponawiany samoczynnie</strong> (Q596, Q603): gracz widzi
+komunikat z przyciskiem „Spróbuj ponownie”, a gra działa dalej.</li>
+<li><strong>Programmer Error (błąd programisty) idzie do jednego Global Error
+Handler</strong> (Q656, Q667): komponent rzuca wyjątek, nikt po drodze go nie
+łapie, a Global Error Handler zapisuje go w logu i pokazuje pasek „Coś
+poszło nie tak” z „Uruchom ponownie” — jak odpowiedź HTTP 500.</li>
+<li><strong>Logowanie jest dozwolone wszędzie, także w regułach gry</strong> (Q580): wpis w
+logu nie zmienia stanu ani wyniku, więc nie łamie determinizmu QA2.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Koncepcja (poziom)</th>
+<th>Pytanie</th>
+<th>Z czego wynika</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Unidirectional Data Flow (zasada)</td>
+<td>jak zmienia się stan gry</td>
+<td>QA1, QA2: Input Event → metoda bytu → nowy stan i Game Events</td>
+</tr>
+<tr>
+<td>Domain-Driven Design (modelowanie)</td>
+<td>co modelujemy</td>
+<td>QA4: reguła przy obiekcie z wiedzą</td>
+</tr>
+<tr>
+<td>Observer (wzorzec)</td>
+<td>jak Persistence i Presentation dowiadują się o zmianie, a Game Engine ich nie zna</td>
+<td>QA6, QA7</td>
+</tr>
+<tr>
+<td>Ports and Adapters w Persistence (kontrakt jej granicy z platformą)</td>
+<td>jak Game Engine i Persistence nie znają platformy zapisu</td>
+<td>QA6</td>
+</tr>
+</tbody></table>
+<p>Odrzucone, z warunkiem powrotu:</p>
+<table>
+<thead>
+<tr>
+<th>Wariant</th>
+<th>Powód</th>
+<th>Wrócić, gdy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>biblioteka magazynu stanu w interfejsie</td>
+<td>właścicielem stanu byłby interfejs, testy reguł wymagałyby interfejsu</td>
+<td>nigdy przy QA2</td>
+</tr>
+<tr>
+<td>Game Engine wołający Persistence (przez port albo wprost)</td>
+<td>Game Engine zależałby od platformy zapisu (QA6)</td>
+<td>Game Engine będzie musiał czekać na wynik usługi przed zmianą stanu</td>
+</tr>
+<tr>
+<td>Event Bus aplikacji (wszyscy podłączeni do jednego pośrednika)</td>
+<td>Presentation i tak czyta stan komponentów wprost, więc Event Bus nie ukrywa komponentów, tylko zależności (Q576)</td>
+<td>komponenty przestaną czytać nawzajem swój stan</td>
+</tr>
+<tr>
+<td>ekran w stanie Game Engine</td>
+<td>nawigacja nie jest regułą gry (Q566)</td>
+<td>nigdy</td>
+</tr>
+<tr>
+<td>Layered Architecture jako nazwa całości</td>
+<td>Persistence nie leży między Presentation a Game Engine, tylko obok jako Observer (Q601)</td>
+<td>Persistence stanie się jedyną drogą Presentation do Game Engine</td>
+</tr>
+<tr>
+<td>logger jako singleton albo zmienna modułu</td>
+<td>globalny stan; testy nie podmieniłyby wyjścia (Q579)</td>
+<td>nigdy</td>
+</tr>
+</tbody></table>
+<h2 id="3-wspólny-język-fragment">3. Wspólny język (fragment)</h2>
+<table>
+<thead>
+<tr>
+<th>Pojęcie</th>
+<th>W kodzie</th>
+<th>Znaczenie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>kraina, poziom, koło, płytka (słowa gracza)</td>
+<td><code>Land</code>, <code>Level</code>, <code>Wheel</code>, <code>Tile</code></td>
+<td>treść gry</td>
+</tr>
+<tr>
+<td>wskazanie poziomu</td>
+<td><code>GameLocation</code></td>
+<td>numer krainy w grze i numer poziomu w krainie, od 0; numer wystarcza, bo treść zmienia się tylko przez podmianę w tym samym miejscu albo dopisanie (Q622, Q623)</td>
+</tr>
+<tr>
+<td>stan gry</td>
+<td><code>GameState</code></td>
+<td>miejsce gracza w treści gry: ostatnio ukończony poziom i grany poziom z rozgrywką; jedyny zmienny stan Game Engine</td>
+</tr>
+<tr>
+<td>stan trwały gry</td>
+<td><code>DurableGameState</code></td>
+<td>to, co z <code>GameState</code> musi przetrwać restart; decyduje o tym Game Engine</td>
+</tr>
+<tr>
+<td>rozgrywka na poziomie</td>
+<td><code>LevelPlay</code></td>
+<td>gra na jednym poziomie od jego wyboru do wyboru następnego; część <code>GameState</code></td>
+</tr>
+<tr>
+<td>status zapisu</td>
+<td><code>PersistenceStatus</code></td>
+<td>fakty o zapisie bez komunikatów: <code>lastSaveFailed</code>, <code>loadFailed</code></td>
+</tr>
+<tr>
+<td>No-op (ruch bez zmiany)</td>
+<td><code>ok(this)</code></td>
+<td>Input Event, na które reguły gry nie mają reakcji; ta sama wersja bytu, brak zdarzeń, brak wpisu w logu</td>
+</tr>
+<tr>
+<td>Programmer Error (błąd programisty)</td>
+<td><code>Error</code> (wyjątek)</td>
+<td>sytuacja, która przy poprawnym kodzie nie powstaje (np. płytka spoza bieżącego koła)</td>
+</tr>
+<tr>
+<td>Environment Error (błąd środowiska)</td>
+<td>—</td>
+<td>sytuacja przewidziana, niezależna od gracza i kodu (nieudany zapis, nieczytelny zapis); obsługa zaprojektowana w komponencie, który ją wykrywa</td>
+</tr>
+</tbody></table>
+<p>Rozstrzygnięcia nazw: Game Engine (<code>GameEngine</code>), a nie „rdzeń” (<code>core</code>) ani
+<code>GameApp</code> — jedna nazwa w rozmowie, folderze i testach; Persistence
+(<code>PersistenceStore</code>), a nie „zapis postępu”, bo główną odpowiedzialnością jest
+odczyt i zapis między uruchomieniami (Q612); <code>PersistenceStatus</code> („status
+zapisu”), a nie „stan zapisu”, żeby nie mylić go z zapisanymi danymi; Log, a
+nie „dziennik błędów”, bo zapisuje też informacje. Konwencja nazw w kodzie
+(sekcja 3.6 dokumentu, K1–K11): funkcja zwracająca wartość nazywa się tym, co
+zwraca (<code>levelBackgroundImagePath</code>), działanie — czasownikiem z dopełnieniem
+(<code>restoreSavedGame</code>), bez nazw jednoliterowych (lint <code>id-length</code>).</p>
+<h2 id="4-domain-model-model-domeny">4. Domain Model (model domeny)</h2>
+<table>
+<thead>
+<tr>
+<th>Byt</th>
+<th>Kategoria</th>
+<th>Dowód</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Game</code> → <code>Land</code> → <code>Level</code> → <code>Wheel</code> → <code>Tile</code></td>
+<td>Value Objects</td>
+<td>stała treść bez cyklu życia</td>
+</tr>
+<tr>
+<td><code>GameState</code></td>
+<td>Entity, Aggregate Root</td>
+<td>trwa przez całą grę i między uruchomieniami; zmienia się z każdym ruchem, pozostając miejscem tego samego gracza</td>
+</tr>
+<tr>
+<td><code>LevelPlay</code></td>
+<td>Entity, część Aggregate <code>GameState</code></td>
+<td>cykl życia od wyboru poziomu do wyboru następnego; z zewnątrz zmienia ją tylko <code>GameState</code></td>
+</tr>
+<tr>
+<td><code>Path</code></td>
+<td>Value Object w <code>LevelPlay</code></td>
+<td>sama wartość: płytki w kolejności</td>
+</tr>
+</tbody></table>
+<pre><code class="language-ts">interface GameLocation { readonly landIndex: number; readonly levelIndex: number }   // oba od 0
+interface Tile  { readonly value: number; readonly label: string }   // label: &quot;84 {div} 6&quot;; domena go nie interpretuje
+interface Wheel { readonly target: number; readonly tiles: readonly Tile[] }
+interface Level { readonly wheels: readonly Wheel[] }
+interface Land  { readonly id: string; readonly levels: readonly Level[] }   // id: klucz nazw zasobów, np. &#39;valley-of-twenty&#39;
+interface Game  { readonly lands: readonly Land[] }                         // kolejność = kolejność odblokowania
+
+// source/app/game-engine/model/durable-game-state.ts — co Game Engine każe przechować
+export interface DurableGameState {
+  readonly lastCompletedLevelLocation: GameLocation | null;   // null — nic nie ukończono
+}
+
+// source/app/game-engine/model/game-state.ts — sygnatury
+export class GameState {
+  private constructor(
+    readonly lastCompletedLevelLocation: GameLocation | null,
+    readonly currentLevelPlay: LevelPlay,             // zawsze obecny: Game Engine nie zna ekranu
+  ) {}
+  static newGame(game: Game): GameState;
+  static fromDurableState(durableState: DurableGameState, game: Game): GameState | null;   // null — zapis nie pasuje do treści
+  toDurableState(): DurableGameState;
+  startPath(tile: Tile): Outcome&lt;GameState&gt;;
+  reachTile(tile: Tile): Outcome&lt;GameState&gt;;
+  releasePath(game: Game): Outcome&lt;GameState&gt;;
+  cancelPath(): Outcome&lt;GameState&gt;;
+  selectLevel(levelLocation: GameLocation, game: Game): Outcome&lt;GameState&gt;;
+  isLevelUnlocked(levelLocation: GameLocation, game: Game): boolean;
+}
+
+// gracz ukończył Poziom 1 Doliny Dwudziestki; po przywróceniu zapisu gra Poziom 2 od nowa
+const gameState = GameState.fromDurableState({ lastCompletedLevelLocation: { landIndex: 0, levelIndex: 0 } }, game);
+// gameState?.currentLevelPlay.levelLocation → { landIndex: 0, levelIndex: 1 }; hitTargets [], ścieżka pusta
+</code></pre>
+<p>Przypadki brzegowe: <code>toDurableState</code> po <code>fromDurableState</code> daje ten sam stan
+trwały; zapis wskazujący poziom spoza treści → <code>fromDurableState</code> zwraca
+<code>null</code>, gra startuje od nowa z komunikatem (nie cichy brak postępu); powtórka
+ukończonego poziomu kończy poziom, ale nie przesuwa postępu; dotarcie do
+płytki przedostatniej w ścieżce cofa ostatnią.</p>
+<p>Rozstrzygnięcie po drodze: dawne osobne korzenie <code>LevelPlay</code> i <code>Progress</code>
+połączyły się w jeden Aggregate <code>GameState</code> (Q566, Q585). Byty były osobne, bo
+rozgrywka istniała tylko na ekranie poziomu; bez ekranu w Game Engine grany
+poziom jest zawsze, a ukończenie poziomu i przesunięcie postępu to jedna
+granica spójności. Postęp nie ma klasy: osobny byt z jednym polem byłby drugim
+kształtem tego samego pojęcia.</p>
+<h2 id="56-stan-i-jego-zmiana">5–6. Stan i jego zmiana</h2>
+<table>
+<thead>
+<tr>
+<th>Stan</th>
+<th>Właściciel</th>
+<th>Trwałość</th>
+<th>Po restarcie</th>
+<th>Uszkodzony zapis</th>
+<th>Współbieżność</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GameState.lastCompletedLevelLocation</code></td>
+<td><code>GameState</code> w Game Engine</td>
+<td>trwały: kopia na urządzeniu przez Persistence, format wersjonowany</td>
+<td>przywrócony przez <code>restore</code> przed pierwszym zdarzeniem</td>
+<td>nowa gra, <code>loadFailed: true</code>, komunikat</td>
+<td>nie dotyczy: jeden gracz, jedno okno</td>
+</tr>
+<tr>
+<td><code>GameState.currentLevelPlay</code></td>
+<td><code>GameState</code></td>
+<td>pamięć</td>
+<td>pierwszy nieukończony poziom od nowa</td>
+<td>nie dotyczy</td>
+<td>nie dotyczy</td>
+</tr>
+<tr>
+<td><code>PersistenceStatus</code></td>
+<td><code>PersistenceStore</code></td>
+<td>pamięć</td>
+<td><code>lastSaveFailed: false</code>, <code>loadFailed</code> z odczytu</td>
+<td>nie dotyczy</td>
+<td>jeden zapis naraz</td>
+</tr>
+<tr>
+<td>ekran i komunikaty</td>
+<td>Presentation</td>
+<td>pamięć</td>
+<td>mapa krain</td>
+<td>nie dotyczy</td>
+<td>nie dotyczy</td>
+</tr>
+</tbody></table>
+<pre><code class="language-ts">// source/app/persistence/model/persistence-status.ts — Data Model Persistence
+export interface PersistenceStatus {
+  readonly lastSaveFailed: boolean;   // true po nieudanym zapisie; false po udanym (także z retrySave)
+  readonly loadFailed: boolean;       // zapis przy starcie nieczytelny albo niepasujący do treści
+}
+const persistenceStatus: PersistenceStatus = { lastSaveFailed: true, loadFailed: false };
+// Presentation pokazuje „Nie udało się zapisać postępu” z przyciskiem „Spróbuj ponownie”
+</code></pre>
+<p>Zdarzenia (fakty, nie polecenia; każde ma nazwanego odbiorcę):</p>
+<table>
+<thead>
+<tr>
+<th>Zdarzenie</th>
+<th>Wytwarza</th>
+<th>Odbiera</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PathStarted</code>, <code>TileReached</code>, <code>PathReleased</code>, <code>PathCancelled</code>, <code>LevelSelected</code> (Input Events)</td>
+<td>Presentation (gracz)</td>
+<td>metoda <code>GameState</code> przez Input Event Handlers</td>
+</tr>
+<tr>
+<td><code>TargetHit</code>, <code>TargetMissed</code>, <code>PathTooShort</code>, <code>LevelCompleted</code> (Game Events)</td>
+<td><code>GameState</code> (z <code>LevelPlay</code>)</td>
+<td>Presentation</td>
+</tr>
+<tr>
+<td><code>DurableGameStateChanged { durableState }</code> (Game Event)</td>
+<td><code>GameState</code>, zawsze gdy zmieni się <code>toDurableState()</code></td>
+<td>Persistence</td>
+</tr>
+</tbody></table>
+<p>Zdarzenie nazywa zmianę stanu trwałego, nie jej przyczynę, więc nowe pole
+<code>DurableGameState</code> nie wymaga nowego zdarzenia (Q616). Zdarzeń bez odbiorcy
+nie ma (Q589): <code>LevelUnlocked</code> czy <code>GameCompleted</code> zniknęły, bo mapa czyta
+stan pytaniami <code>GameState</code>. Nawigacja nie jest zdarzeniem Game Engine, a
+ponowienie zapisu to wywołanie <code>persistence.retrySave()</code> z Presentation.</p>
+<p>Input Event Handlers — jedna droga od zdarzenia do metody bytu; typ wymusza
+wiersz dla każdego zdarzenia:</p>
+<pre><code class="language-ts">// source/app/game-engine/store/game-engine.ts
+const inputEventHandlers: InputEventHandlers = {
+  PathStarted:   (gameState, inputEvent)       =&gt; gameState.startPath(inputEvent.tile),
+  TileReached:   (gameState, inputEvent)       =&gt; gameState.reachTile(inputEvent.tile),
+  PathReleased:  (gameState, _event, game)     =&gt; gameState.releasePath(game),
+  PathCancelled: (gameState)                   =&gt; gameState.cancelPath(),
+  LevelSelected: (gameState, inputEvent, game) =&gt; gameState.selectLevel(inputEvent.levelLocation, game),
+};
+</code></pre>
+<p>Wynik metody bytu ma jedną postać — bez wariantu „zignorowane” i bez wariantu
+błędu:</p>
+<pre><code class="language-ts">// source/app/game-engine/model/outcome.ts
+export type Outcome&lt;Entity&gt; = { entity: Entity; events: GameEvent[] };   // No-op = ta sama wersja i []
+export const ok = &lt;Entity&gt;(entity: Entity, events: GameEvent[] = []): Outcome&lt;Entity&gt; =&gt; ({ entity, events });
+
+if (this.path.tiles.length === 0) return ok(this);                                    // No-op
+if (!this.isOnCurrentWheel(tile)) throw new Error(`tile ${tile.value} is not on the current wheel`);   // Programmer Error
+return ok(this.changedCopy({ path: Path.empty() }), [targetMissed(this.path.sum)]);  // nowa wersja i zdarzenie
+</code></pre>
+<p>Trzy rodzaje sytuacji i trzy obsługi:</p>
+<table>
+<thead>
+<tr>
+<th>Sytuacja</th>
+<th>Przykład</th>
+<th>Kto wykrywa</th>
+<th>Co widzi gracz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No-op</td>
+<td>ruch palca bez rozpoczętej ścieżki, płytka na ukończonym poziomie</td>
+<td><code>LevelPlay</code> albo <code>GameState</code> (<code>ok(this)</code>)</td>
+<td>nic; bez wpisu w logu</td>
+</tr>
+<tr>
+<td>Programmer Error</td>
+<td>płytka spoza bieżącego koła, wybór zablokowanego poziomu, wyjątek Observer</td>
+<td>miejsce wykrycia rzuca wyjątek; <code>dispatch</code> i publikacja go przepuszczają</td>
+<td>pasek „Coś poszło nie tak” z „Uruchom ponownie”; zapisany postęp zostaje</td>
+</tr>
+<tr>
+<td>Environment Error</td>
+<td>nieudany zapis, nieczytelny zapis przy starcie</td>
+<td><code>PersistenceStore</code> (fakt w <code>PersistenceStatus</code>)</td>
+<td>komunikat z akcją („Spróbuj ponownie”) albo informacją; gra działa dalej</td>
+</tr>
+</tbody></table>
+<p>Przywrócenie zapisu nie jest Input Event (Q614): zapisany stan to punkt
+wyjścia, nie działanie gracza. <code>engine.restore(durableState)</code> działa raz i
+tylko przed pierwszym zdarzeniem; później zwraca <code>false</code>, żeby nie nadpisać
+rozgrywki.</p>
+<h2 id="technologia-wybrana-przed-architekturą">Technologia (wybrana przed architekturą)</h2>
+<p>W Sumlands technologia — TypeScript, React, później Tauri — była wybrana przed
+architekturą; to jedna z lekcji niżej. Według dzisiejszej metody wybór zapada
+dopiero po części koncepcyjnej. Mechanizm frameworka użyty w części
+technicznej: Presentation obserwuje Game Engine i Persistence przez
+<code>useSyncExternalStore</code>, a zależności z Composition Root dostaje przez React
+Context (Dependency Injection), bez biblioteki magazynu stanu. Teksty gry są w
+standardowym formacie i18next.</p>
+<h2 id="711-komponenty-układ-zależności">7–11. Komponenty, układ, zależności</h2>
+<table>
+<thead>
+<tr>
+<th>Komponent</th>
+<th>Rola</th>
+<th>Test usunięcia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GameEngine</code></td>
+<td>Observable State Store stanu gry, Input Event Handlers, kolejka wejściowa</td>
+<td>bez niego stan trzymałby React, a Persistence wykrywałaby postęp porównaniem stanów</td>
+</tr>
+<tr>
+<td><code>PersistenceStore</code> + port <code>GameStateStorage</code></td>
+<td>Observer Game Engine i magazyn statusu zapisu</td>
+<td>bez niego Game Engine albo Presentation znałyby platformę zapisu (QA6)</td>
+</tr>
+<tr>
+<td><code>UnexpectedErrorStore</code></td>
+<td>Global Error Handler: jedyne miejsce obsługi Programmer Error</td>
+<td>bez niego każdy byt i Observer wybierałby własny punkt powrotu</td>
+</tr>
+</tbody></table>
+<p>Interfejs Persistence w kontekście (<code>source/app/persistence/persistence-store.ts</code>,
+tworzy go Composition Root, <code>retrySave</code> woła Presentation):</p>
+<pre><code class="language-ts">export class PersistenceStore {
+  constructor(storage: GameStateStorage, log: Log, engine: GameEngine);   // tu subskrybuje DurableGameStateChanged
+  restoreSavedGame(): Promise&lt;void&gt;;     // raz przy starcie: odczyt, engine.restore(durableState), loadFailed przy false
+  retrySave(): void;                     // na prośbę gracza; zapis asynchroniczny, wynik w statusie; bez niezapisanego postępu nic nie robi
+  getStatus(): PersistenceStatus;
+  subscribe(listener: () =&gt; void): () =&gt; void;
+}
+
+// main.tsx — Composition Root
+const engine = new GameEngine(game, createLog(&#39;game-engine&#39;, consoleOutput));
+const persistence = new PersistenceStore(new LocalStorageGameStateStorage(), createLog(&#39;persistence&#39;, consoleOutput), engine);
+await persistence.restoreSavedGame();
+</code></pre>
+<p>Reguła sprawdzana narzędziem: Game Engine (<code>source/app/game-engine/**</code>)
+importuje tylko Log, a Persistence i Presentation wchodzą do niego tylko przez
+<code>source/app/game-engine/index.ts</code> (dependency-cruiser; nazwy reguł mówią, kto
+czego nie importuje, np. <code>game-engine-imports-only-log</code>). Przykład naruszenia:
+<code>game-state.ts</code> czyta <code>localStorage</code>, żeby sam zapisać postęp — lint zgłasza
+<code>no-restricted-globals: localStorage</code>; poprawnie: <code>GameState</code> ogłasza
+<code>DurableGameStateChanged</code>, a zapisuje Persistence.</p>
+<p><strong>Układ folderów</strong> (norma produktu Q421–Q441, układ <code>source/</code> Q553–Q562,
+wzorzec dla nowych produktów). Najwyższy poziom odpowiada elementom procesu,
+a <code>source/</code> — częściom gry od góry: najpierw to, co dostaje gracz
+(aplikacja), i narzędzia, których nie dostaje (generator); potem części
+aplikacji; potem odpowiedzialności w części. Folder nazywa rzeczownikiem rolę
+zawartości, technologię pokazuje rozszerzenie pliku, nie nazwa folderu:</p>
+<pre><code>requirements/        wymagania i katalog testów (requirements.json, test-catalog.json)
+prototype/           jedyna obowiązująca rewizja prototypu
+architecture/        product-architecture.md, implementation-decisions.md
+process/             dodatki procesu produktu: onboarding/, backlog/ (poza Gitem),
+                     adapters/ (zrzuty, sesja testowa, analiza kodu),
+                     technology-commands-adapters.json, capture-targets.json, doc-references.json
+source/
+  app/               aplikacja: to, co gracz uruchamia w przeglądarce
+    game-engine/     Game Engine bez przeglądarki: index.ts = jedyne wejście z zewnątrz,
+                     model/ (Data Model i reguły gry), store/ (Observable State Store)
+    presentation/    Presentation: screens/, components/ (katalog prototypu), wheel/,
+                     timing/, view-choice/, dependencies/, i18n/, unexpected-error/
+    persistence/     Persistence: magazyn, port, adaptery; model/ (status i format zapisu)
+    log/             Log: createLog, wyjście konsoli
+    content/         treść gry z generatora: game.json, images/
+    test-support/    pomoce testów wspólne dla folderów aplikacji
+    main.tsx         Composition Root: wybór adapterów i połączenie komponentów
+  generator/         narzędzia, których gracz nie dostaje: levels/, artwork/;
+                     zapisują wynik do app/content/
+tests/               testy wymagań (pisze je Wykonawca według projektu testów)
+  wheel-play/ lands-and-levels/ progress/ platform/      R-1…R-4
+  architecture/ prototype-match/ code-quality/           S-1…S-3
+  support/           wspólne pomoce testów i profile urządzeń
+tmp/                 dowody zadań, telemetria i pliki robocze (do usunięcia)
+</code></pre>
+<p>Testy jednostkowe leżą obok sprawdzanego pliku
+(<code>source/app/game-engine/store/game-engine.test.ts</code>). Data Model leży w
+dwóch folderach — <code>source/app/game-engine/model/</code> i
+<code>source/app/persistence/model/</code> — bo Data Model to każdy istotny model
+aplikacji, nie tylko model Game Engine (Q599, Q607); oba wymienia lista w polu
+<code>layout.data_model</code>. Jeden pakiet zamiast osobnych pakietów Game Engine i
+aplikacji: granice między folderami sprawdza dependency-cruiser.</p>
+<h2 id="13-projekt-zmiany">13. Projekt zmiany</h2>
+<p><strong>13.1 Receptura.</strong> Nowa funkcja zaczyna się od ramy: (1) co ma sens
+domenowo — nowe zachowanie <code>GameState</code> albo <code>LevelPlay</code>, nowe Input Event
+albo Game Event, czy tylko nowy sposób pokazania (Presentation, w tym
+nawigacja); (2) który wymóg ramy tego dotyczy (scenariusz, zasada, reguła
+zależności); (3) który wzorzec z sekcji 10 to realizuje; (4) gdzie to leży
+(reguła miejsca). Brak wzorca w (3) albo naruszony wymóg w (2) — zmiana ramy
+albo sprzeczność.</p>
+<p><strong>13.2 Przykłady</strong>, po jednym z każdej klasy:</p>
+<p><strong>Przycisk „Zacznij poziom od nowa” — w ramie.</strong></p>
+<ol>
+<li>Klasyfikacja: w ramie — nowy wytwórca istniejącego Input Event:
+<code>LevelSelected</code> zawsze zaczyna wybrany poziom od nowa (Q582).</li>
+<li>Domena: bez zmian.</li>
+<li>Zdarzenia: bez nowych; Presentation wysyła
+<code>engine.dispatch({ type: &#39;LevelSelected&#39;, levelLocation: gameState.currentLevelPlay.levelLocation })</code>;
+grany poziom jest odblokowany, więc <code>selectLevel</code> nie rzuca wyjątku.</li>
+<li>Pliki i interfejsy: <code>source/app/presentation/screens/LevelScreen.tsx</code>,
+teksty w <code>i18n/</code>; Game Engine i Persistence bez zmian.</li>
+<li>Testy: test w przeglądarce — dotknięcie przycisku → ten sam poziom, zbite
+liczby i ścieżka puste.</li>
+</ol>
+<p><strong>Dźwięk przy trafieniu — zmiana ramy.</strong> Dźwięk jest dziś poza zakresem
+produktu, więc najpierw decyzja Tomasza o zakresie. Potem nowy komponent aplikacji
+(<code>source/app/sound/</code> z portem <code>SoundOutput</code> i adapterem platformy) i nowa
+reguła zależności („Sound zależy tylko od Game Engine i Log”). Po
+procedurze komponent dostaje <code>GameEngine</code> w konstruktorze
+(<code>new SoundPlayer(sound, log, engine)</code> w Composition Root), zapisuje się na
+istniejące <code>TargetHit</code>, błąd odtwarzania loguje, a gra trwa.</p>
+<p><strong>Limit czasu na poziom — sprzeczne ze scenariuszem jakości.</strong> QA1 mówi, że
+stan gry zmienia się tylko po Input Event od gracza, a Game Engine nie zna
+czasu; najpierw decyzja Tomasza o nowym scenariuszu jakości i o tym, kto poza
+Presentation może wołać <code>dispatch</code>, potem ponowna klasyfikacja.</p>
+<h2 id="lekcje-z-rozmowy">Lekcje z rozmowy</h2>
+<p>Rozmowa o pierwszej ramie (2026-10-26–27):</p>
+<table>
+<thead>
+<tr>
+<th>Co się stało</th>
+<th>Wniosek dla metody</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>kod i technologia powstały przed architekturą i trzeba je dostosowywać</td>
+<td>architektura koncepcyjna przed technologią i przed pierwszym zadaniem</td>
+</tr>
+<tr>
+<td>modelowanie ujawniło luki w zatwierdzonych wymaganiach (jedna kombinacja na koło, różne wartości płytek, punkt powrotu po błędzie)</td>
+<td>część koncepcyjna przed zatwierdzeniem wymagań; luki wracają jako pytania</td>
+</tr>
+<tr>
+<td><code>Land</code> uznany za Entity, „bo postęp na nią wskazuje”</td>
+<td>dowód kategorii z tego, czym byt jest</td>
+</tr>
+<tr>
+<td>pomieszane poziomy pojęć (Flux, warstwy, Evans)</td>
+<td>nazywaj poziom: zasada, styl, wzorzec, biblioteka, modelowanie</td>
+</tr>
+<tr>
+<td>całość długo nazywana „architekturą zdarzeń”, choć wszyscy czytali jeden stan</td>
+<td>katalog podejść z warunkami koniecznymi i granicami wobec podobnych; każdy mechanizm sprawdzany z warunkami wybranego wpisu</td>
+</tr>
+<tr>
+<td>Game Engine miał wołać zapis postępu przez port, zamiast ogłosić zdarzenie</td>
+<td>port rozstrzyga wymianę technologii, nie kierunek wywołania; komponent opisany osobno z zewnątrz i w środku</td>
+</tr>
+<tr>
+<td><code>LevelPlayService</code> zaproponowany i wprowadzony bez zgody</td>
+<td>jedna rekomendacja, zapis dopiero po zgodzie</td>
+</tr>
+<tr>
+<td>opisy zamiast typów i danych</td>
+<td>pokazuj typy z instancjami, jeden element naraz</td>
+</tr>
+<tr>
+<td>świeże agenty znalazły błąd <code>Path.extend</code>, brak definicji typów, sprzeczne reguły</td>
+<td>sprawdzenie świeżymi agentami przed akceptacją</td>
+</tr>
+</tbody></table>
+<p>Zmiana ramy po pierwszych zadaniach implementacji (SUM-26 i następne,
+2026-11-02–05):</p>
+<table>
+<thead>
+<tr>
+<th>Co się stało</th>
+<th>Wniosek dla metody</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>pierwsza rama prowadziła wszystkie zdarzenia aplikacji, także wynik zapisu i błędy, przez „rdzeń”, który miał tabelę subskrypcji ścieżek stanu i osobny <code>switch</code> na nawigację</td>
+<td>jedna droga obsługi zdarzenia; zdarzenie bez odbiorcy nie powstaje; wynik pracy Observer nie wraca do magazynu, gdy nie zmienia jego stanu</td>
+</tr>
+<tr>
+<td>ekran i fakt „zapis się udał” były w stanie „rdzenia”, „żeby Presentation miała co pokazać”</td>
+<td>stan komponentu zawiera tylko jego fakty; to, co pokazać, wylicza ten, kto pokazuje</td>
+</tr>
+<tr>
+<td>rozważany Event Bus aplikacji, choć Presentation i tak czytała stan komponentów wprost</td>
+<td>Event Bus ma sens tylko wtedy, gdy komponenty się nie znają; gdy któryś czyta stan innego, zależność jest jawna i Event Bus tylko ją ukrywa</td>
+</tr>
+<tr>
+<td>zapis miał „znać Presentation”, żeby pokazać porażkę</td>
+<td>przy każdej zależności pytaj, kto kogo musi znać; komponent nie zna tych, którzy go używają, a jego stan mówi wystarczająco</td>
+</tr>
+<tr>
+<td>zapis sprawdzał, czy zapisany poziom istnieje w treści gry</td>
+<td>co jest trwałe i czy pasuje do treści, wie komponent znający znaczenie danych; Persistence wie tylko, jak i gdzie; ten sam typ w odczycie i zapisie</td>
+</tr>
+<tr>
+<td>wynik metody miał wariant <code>ignored</code> z powodem, choć nikt go nie czytał</td>
+<td>No-op to ta sama wersja i brak zdarzeń; wariant wyniku istnieje tylko, gdy ktoś na nim podejmuje decyzję</td>
+</tr>
+<tr>
+<td>każdy byt wybierał punkt powrotu po błędzie kodu (poziom od nowa, mapa)</td>
+<td>Programmer Error idzie wyjątkiem do jednego Global Error Handler, jak odpowiedź HTTP 500; punkty powrotu projektuje się tylko dla Environment Error</td>
+</tr>
+<tr>
+<td>zapis miał ponawiać nieudany zapis samoczynnie</td>
+<td>ponowienie bez zmiany warunków zakłada, że coś się zmieniło; Environment Error eskaluje do użytkownika z akcją</td>
+</tr>
+<tr>
+<td>dziennik błędów był Observer zdarzeń „rdzenia”, a logowanie w regułach uznano za efekt uboczny</td>
+<td>Log to biblioteka podawana komponentom; wpis nie zmienia stanu ani wyniku, więc nie łamie determinizmu</td>
+</tr>
+<tr>
+<td>nazwy <code>SaveState</code>, <code>core</code> obok „silnik gry”, <code>t</code>, <code>n</code></td>
+<td>nazwa mówi, czym byt jest (status, a nie stan zapisanych danych); jedna nazwa jednej rzeczy w rozmowie, kodzie i folderze; konwencja nazw w kodzie jest częścią ramy</td>
+</tr>
+<tr>
+<td>poziom miał stały klucz tekstowy, bo pierwsza rozmowa zakładała przegenerowanie treści przesuwające pozycje; potem ustaliliśmy, że treść zmienia się tylko przez podmianę poziomu w miejscu albo dopisanie (Q622, Q623)</td>
+<td>pozycja wystarcza jako wskazanie trwałe, gdy zapisany warunek zmian listy wyklucza przesunięcie; bez takiego warunku — stały klucz</td>
+</tr>
+<tr>
+<td>Data Model rozumiany jako sam model „rdzenia”</td>
+<td>Data Model to każdy istotny model aplikacji, także format zapisu Persistence; lokalny stan interfejsu nim nie jest</td>
+</tr>
+</tbody></table>
+<h2 id="źródła-porównania-z-sekcji-1-sprawdzone-2026-10-27">Źródła porównania z sekcji 1 (sprawdzone 2026-10-27)</h2>
+<table>
+<thead>
+<tr>
+<th>Źródło</th>
+<th>Co potwierdza w porównaniu</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R. Nystrom, „Game Programming Patterns”, rozdział „Game Loop” — <a href="https://gameprogrammingpatterns.com/game-loop.html">https://gameprogrammingpatterns.com/game-loop.html</a></td>
+<td>Game Loop działa także bez wejścia gracza, w przeciwieństwie do programów sterowanych zdarzeniami — dlatego nie pasuje do gry bez osi czasu; cytat: „games keep moving even when the user isn&#39;t providing input”</td>
+<td>odczytane online</td>
+</tr>
+<tr>
+<td>boardgame.io, „Concepts” — <a href="https://github.com/boardgameio/boardgame.io/blob/main/docs/documentation/concepts.md">https://github.com/boardgameio/boardgame.io/blob/main/docs/documentation/concepts.md</a></td>
+<td>stan gry <code>G</code> i ruchy jako funkcje zmieniające wyłącznie <code>G</code>, bez efektów ubocznych — wzorzec gier turowych; cytat: „must not depend on external state or have any side-effects”</td>
+<td>odczytane online</td>
+</tr>
+<tr>
+<td>E. Evans, „Domain-Driven Design Reference” — <a href="https://www.domainlanguage.com/ddd/reference/">https://www.domainlanguage.com/ddd/reference/</a></td>
+<td>streszczenie wzorców i definicji DDD z książki z 2004 r. (strona opisu)</td>
+<td>strona odczytana online; treść PDF z definicjami encji i agregatów nieodczytana — niezweryfikowane</td>
+</tr>
+<tr>
+<td>V. Vernon, „Implementing Domain-Driven Design” — <a href="https://www.informit.com/store/implementing-domain-driven-design-9780321834577">https://www.informit.com/store/implementing-domain-driven-design-9780321834577</a></td>
+<td>książka ma rozdział „Aggregates” (spis treści wydawcy)</td>
+<td>odczytany tylko spis treści; treść niezweryfikowana</td>
+</tr>
+</tbody></table>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/examples/sumlands.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

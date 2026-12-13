@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model procesu Software Factory</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li class="current"><a href="process.html">Model procesu Software Factory</a></li><li><a href="process/guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="process/process-requirements.html">Wymagania procesu</a></li><li><a href="process/reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="process/reference/process-testing.html">Testowanie procesu</a></li><li><a href="process/reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="process/reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="process/roles/principles.html">Zasady Tomasza</a></li><li><a href="process/software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="process/telemetry.html">Model telemetrii Software Factory</a></li><li><a href="process/terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="process/guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="process/guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="process/guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="process/guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="process/reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="process/reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="process/roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="process/roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="process/roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="process/roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="process/roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="process/roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="process/roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="process/roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="process/onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="process/onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="process/skills/acceptance-review.html">acceptance-review</a></li><li><a href="process/skills/architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="process/skills/change-design.html">change-design</a></li><li><a href="process/skills/designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="process/skills/knowledge-authoring.html">knowledge-authoring</a></li><li><a href="process/skills/lead-fork.html">lead-fork</a></li><li><a href="process/skills/leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="process/skills/product-architecture-design.html">product-architecture-design</a></li><li><a href="process/skills/product-publication.html">product-publication</a></li><li><a href="process/skills/product-showcase.html">product-showcase</a></li><li><a href="process/skills/product-start.html">product-start</a></li><li><a href="process/skills/product-takeover.html">product-takeover</a></li><li><a href="process/skills/prototype-design.html">prototype-design</a></li><li><a href="process/skills/prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="process/skills/python-project-environment.html">python-project-environment</a></li><li><a href="process/skills/requirement-elicitation.html">requirement-elicitation</a></li><li><a href="process/skills/requirement-specification.html">requirement-specification</a></li><li><a href="process/skills/task-acceptance.html">task-acceptance</a></li><li><a href="process/skills/task-authoring.html">task-authoring</a></li><li><a href="process/skills/task-delegation.html">task-delegation</a></li><li><a href="process/skills/task-execution.html">task-execution</a></li><li><a href="process/skills/task-plan-review.html">task-plan-review</a></li><li><a href="process/skills/task-planning.html">task-planning</a></li><li><a href="process/skills/task-process-audit.html">task-process-audit</a></li><li><a href="process/skills/user-communication.html">user-communication</a></li><li><a href="process/skills/visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><!-- knowledge-read: whole-document -->
+
+
+<h1 id="model-procesu-software-factory">Model procesu Software Factory</h1>
+<h2 id="1-cel-i-granice">1. Cel i granice</h2>
+<p>Cel procesu i jego wymagania są w <a href="process/process-requirements.html">wymaganiach procesu</a>;
+ten model opisuje mechanizm, który je realizuje.</p>
+<p>Dokument opisuje ogólny przebieg zadania: od backlogu do odbioru, wstrzymania
+albo anulowania. Działa w Claude Code, gdzie Lider produktu prowadzi pracę
+w głównej sesji, Wykonawca pracuje jako subagent uruchomiony przez Lidera i wznawiany
+przez niego wiadomością <code>SendMessage</code>, a skrypty wykonują kontrole.</p>
+<p>Opis obejmuje role, komunikację, przebieg zadania, maszynę stanów i granicę
+między raportem Wykonawcy lub wynikiem technicznym skryptu a decyzją Lidera
+produktu. Sam nadawca ani techniczny wynik nie czynią raportu lub wyniku faktem
+kontraktu ani decyzją o stanie.
+Publikowany <a href="process/terminology.html">słownik procesu</a> scala kanoniczne ID i definicje z wkładów ich właścicieli;
+ten dokument opisuje ich użycie w przebiegu zadania.
+Nie definiuje wymagań konkretnego produktu, semantyki rezultatu, architektury,
+testów ani implementacji skryptów. Te elementy należą do kontraktu zadania oraz
+do dokumentów projektu.</p>
+<h2 id="2-uczestnicy-procesu">2. Uczestnicy procesu</h2>
+<ul>
+<li><strong><a href="process.html#user">Użytkownik</a></strong> określa wartość produktu, podejmuje decyzje zmieniające jego zachowanie i udziela akceptacji, gdy wymaga jej <a href="process/reference/glossary.html#task-contract">kontrakt zadania</a>.</li>
+<li><strong><a href="process.html#llm-agent">Konkretny agent LLM</a></strong> działa w jednej sesji albo jednym subagencie Claude Code przez kolejne tury pracy. Nie jest pojedynczą turą ani nazwą modelu.</li>
+<li><strong><a href="process.html#process-role">Rola w procesie</a></strong> określa odpowiedzialność przypisaną konkretnemu agentowi LLM. Dwaj Wykonawcy mogą mieć tę samą rolę, lecz są różnymi konkretnymi agentami LLM.</li>
+<li><strong><a href="process.html#product-lead">Lider produktu</a></strong> prowadzi <a href="process/reference/glossary.html#backlog">Backlog</a>, zleca pracę, odczytuje <a href="process/reference/glossary.html#task-execution-plan">plan wykonania zadania</a> oraz <a href="process/reference/glossary.html#task-candidate">zgłoszony rezultat wykonania zadania do odbioru</a>, rozdziela ich obserwacje, ograniczenia oraz dowody od decyzji, a następnie ocenia je względem kontraktu. Tylko on podejmuje decyzje o stanie i zamknięciu zadania swojego produktu. Wyjątkiem jest techniczna rejestracja własnego zgłoszonego rezultatu przez Wykonawcę przed przekazaniem go Liderowi.</li>
+<li><strong><a href="process.html#process-lead">Lider procesu</a></strong> jest jedyną sesją, która zmienia wspólny proces (skille, agentów, hooki, narzędzia, onboarding, dokumenty procesu). Prowadzi zadania <code>PROC-&lt;cel&gt;</code> w backlogu repozytorium procesu, przyjmuje zgłoszenia problemów procesu od Liderów produktów i robi kwartalną ocenę procesu. Lider produktu nie zmienia procesu: zgłasza problem Liderowi procesu.</li>
+<li><strong><a href="process.html#executor">Wykonawca</a></strong> jest konkretnym agentem LLM pracującym jako przydzielony subagent Claude Code. Przygotowuje <a href="process/reference/glossary.html#task-execution-plan">plan wykonania zadania</a>, realizuje zaakceptowany plan i rejestruje własny <a href="process/reference/glossary.html#task-candidate">zgłoszony rezultat wykonania zadania do odbioru</a> przed przekazaniem gotowości Liderowi. Nie zmienia kontraktu, nie odbiera, nie zamyka ani nie wykonuje commitu.</li>
+<li><strong>Role pomocnicze</strong> to subagenci uruchamiani przez Lidera (produktu albo procesu) w świeżym kontekście: recenzent (<code>acceptance-reviewer</code>) ocenia zgłoszony rezultat ze wskazanych punktów widzenia, a audytor procesu (<code>process-auditor</code>) przygotowuje dowody, RCA i projekt oceny wymagania procesu. Recenzent i audytor tylko czytają; ich wynik jest materiałem dla decyzji Lidera, który ich uruchomił.</li>
+<li><strong><a href="process.html#product-representative">Reprezentant produktu</a></strong> (<code>product-representative</code>) podejmuje za Użytkownika decyzje o produkcie, gdy produkt to zapisuje w <code>process/product-decisions.json</code> (<code>decided_by: product_representative</code>): wymagania, architekturę produktu, model danych, prototyp i odbiór. Decyduje według Zasad Tomasza (<code>process/docs/principles.md</code>, sekcje 0 i 13: część wspólna i zasady domyślne dla produktu) i instrukcji szczegółowych produktu (<code>process/onboarding/product-representative.md</code> produktu, Q887). O procesie (zadania <code>PROC-*</code>, skille, hooki, narzędzia) Reprezentant produktu nie decyduje: decyduje Użytkownik albo, w trybie autonomicznym włączonym przez niego na okres (<code>process/process-decisions.json</code>), Reprezentant procesu (<code>process-representative</code>) według <code>process/docs/principles.md</code>; o płatnych usługach i o stylu grafiki i muzyki (Q892) decyduje zawsze Użytkownik; narzędzia odrzucają zgodę Reprezentanta produktu w zadaniu procesu, a zgodę produktu oznaczają jako jego i sprawdzają, że wypowiedział ją Reprezentant tego produktu.</li>
+<li><strong>Designer</strong> robi klikalny prototyp produktu: <a href="process.html#external-designer">Designer zewnętrzny</a> dostarcza paczkę rewizji przez Lidera, a przy <a href="process.html#lead-prototype-design">projekcie Lidera</a> prototyp robi sam Lider produktu (skill <code>prototype-design</code>, duże partie w forku Lidera) wprost w <code>prototype/</code> repozytorium produktu. Którego sposobu używa produkt, mówi <code>designer</code> w <code>process/product-decisions.json</code> (<code>external</code>, <code>internal</code> — projekt Lidera, <code>none</code>; domyślnie zewnętrzny). Kwestie wyglądu rozstrzyga Lider z decydującym o produkcie.</li>
+</ul>
+<h2 id="3-stan-i-narzędzia-procesu">3. Stan i narzędzia procesu</h2>
+<ul>
+<li><strong><a href="process.html#process-tools">Narzędzia procesu</a></strong> odczytują lub zapisują <a href="process.html#process-local-state">lokalny stan procesu</a>, walidują dozwolone przejścia oraz uruchamiają kontrole. Nie podejmują decyzji produktowych.</li>
+<li><strong><a href="process.html#process-local-state">Lokalny stan procesu</a></strong> nie jest wersjonowany w Git.</li>
+<li><strong><a href="process/reference/glossary.html#backlog">Backlog</a></strong> jest jedną uporządkowaną listą zadań projektu.</li>
+</ul>
+<h2 id="4-obiekty-cyklu-zadania">4. Obiekty cyklu zadania</h2>
+<h4 id="kontrakt-zadania"><a href="process/reference/glossary.html#task-contract">Kontrakt zadania</a></h4>
+<blockquote>
+<p>Pełny zapis rezultatu, granic, źródeł prawdy, kryteriów odbioru i protokołu wykonania jednego zadania.</p>
+</blockquote>
+<h4 id="plan-wykonania-zadania"><a href="process/reference/glossary.html#task-execution-plan">Plan wykonania zadania</a></h4>
+<blockquote>
+<p>Plan Wykonawcy w tmp/tasks/<ID>/plan.md: jak zrealizuje kontrakt i czym udowodni każde kryterium. Lider ocenia go przed kodem tylko przy zmianie ramy albo trwałego modelu danych; nie jest zapisywany w rekordzie zadania.</p>
+</blockquote>
+<h4 id="zgłoszony-rezultat-wykonania-zadania-do-odbioru"><a href="process/reference/glossary.html#task-candidate">Zgłoszony rezultat wykonania zadania do odbioru</a></h4>
+<blockquote>
+<p>Rezultat wykonania całego bieżącego zadania, przekazany Liderowi produktu wraz z dowodem dla każdego kryterium odbioru.</p>
+</blockquote>
+<h4 id="odbiór-zadania"><a href="process/reference/glossary.html#task-acceptance">Odbiór zadania</a></h4>
+<blockquote>
+<p>Decyzja Lidera produktu, że zgłoszony rezultat wykonania całego zadania spełnia kontrakt. Nie jest nią udany test ani sama akceptacja użytkownika.</p>
+</blockquote>
+<h2 id="5-przeszkody-i-wyjątki">5. Przeszkody i wyjątki</h2>
+<h4 id="przeszkoda-zewnętrzna"><a href="process.html#external-blocker">Przeszkoda zewnętrzna</a></h4>
+<blockquote>
+<p>Brak decyzji, dostępu albo działania poza zakresem i uprawnieniami Wykonawcy; nie jest nim nieudany test.</p>
+</blockquote>
+<p>W dokumentacji naturalnej używane są polskie nazwy ról. Techniczne wartości
+pola danych <code>role</code> są zdefiniowane osobno w słowniku. Imiona nadawców oraz wybór
+głosu są techniczną konfiguracją adaptera komunikacji głosowej; nie są nazwami
+ról ani elementem modelu procesu.</p>
+<h2 id="6-komunikacja-lider-produktu--wykonawca">6. Komunikacja Lider produktu — Wykonawca</h2>
+<p>Wykonawca nie podejmuje decyzji produktowej o stanie zadania. Pisze dla siebie
+<a href="process/reference/glossary.html#task-execution-plan">plan wykonania zadania</a> i rejestruje:</p>
+<ol>
+<li><a href="process/reference/glossary.html#task-candidate">zgłoszony rezultat wykonania zadania do odbioru</a>
+(<code>submit_candidate</code>: <code>implementing</code> → <code>awaiting_verification</code>);</li>
+<li>pytanie wymagające decyzji (<code>request_lead_decision</code>), także pytanie o plan
+(<code>--cause plan_review</code>) przy zmianie ramy albo trwałego modelu danych;</li>
+<li>zgłoszenie przeszkody zewnętrznej (<code>request_lead_decision --cause external</code>).</li>
+</ol>
+<p>Lider produktu ocenia zgłoszenie względem kontraktu i jego wymaganych dowodów.
+Zgłoszenie rezultatu, pytania albo przeszkody nie jest samo przez się
+decyzją o stanie. Po tej ocenie Lider może odpowiedzieć (także zgodą albo
+uwagami do planu), zwrócić <a href="process/reference/glossary.html#task-candidate">zgłoszony rezultat wykonania zadania do odbioru</a>,
+zmienić kontrakt albo wstrzymać zadanie z przyczyną, także po potwierdzeniu
+przeszkody zewnętrznej. Błędne zgłoszenie
+nie zmienia stanu. Po odbiorze Lider produktu
+może zapisać ustalenie audytu procesu, jeśli błąd Wykonawcy ujawnił brak
+kontraktu, onboardingu lub narzędzi procesu.</p>
+<h2 id="7-komunikacja-głosowa">7. Komunikacja głosowa</h2>
+<p>Użytkownik słyszy postęp pracy. Komunikat głosowy jest obowiązkowy przy
+<code>close</code> (bez <code>--voice-text</code> narzędzie odrzuca zamknięcie bez zmiany stanu) i
+gdy Użytkownik ma coś zrobić (<code>voice publish</code> przed oddaniem tury); przy
+zleceniu zadania i pytaniu Wykonawcy jest zalecany, przy innych operacjach
+opcjonalny. Tekst pisze nadawca według skilla <code>user-communication</code>. W zadaniu <code>PROC-*</code>
+komunikaty Lidera trafiają do Użytkownika. Wyłączenie odtwarzania
+(<code>voice output --enabled false</code>) nie zmienia tej reguły.</p>
+<h2 id="8-trwałość-danych-procesu-i-git">8. Trwałość danych procesu i Git</h2>
+<p>Bieżący backlog pod <code>process/backlog/backlog.json</code> (razem z uwagami w
+<code>process/backlog/notes.json</code>) pozostaje lokalnym stanem procesu, lecz <strong>nie
+jest wersjonowany w Git</strong>. Katalogi <code>process/backlog/</code> i <code>tmp/</code> muszą być
+ignorowane przez Git projektu. <code>tmp/</code> zawiera dowody zadań, telemetrię i pliki
+robocze; <code>process tmp clean</code> usuwa z niego dane starsze niż 14 dni, z
+wyjątkiem folderów zadań niezakończonych.</p>
+<p>Do Git należą kod procesu, źródłowa dokumentacja, skille, konfiguracje,
+wymagania produktu oraz raporty ocen wymagań procesu (<code>process/assessments/</code>
+repozytorium procesu), bo ich porównanie w czasie wymaga trwałego zapisu. Do lokalnego runtime należą backlog i jego stan, telemetria,
+raporty audytowe, migawki, wyniki kontroli, logi komend, capture, kolejki głosu,
+blokady oraz aktywny kontekst zadania.</p>
+<h2 id="9-zasady-prowadzenia-zadania">9. Zasady prowadzenia zadania</h2>
+<p>Przebieg zadania produktowego (stany z rozdziału 10):</p>
+<ol>
+<li><strong>Wymaganie.</strong> Lider wydobywa je rozmową rundami i Użytkownik jawnie je
+zatwierdza. Użytkownik zatwierdza wymaganie, nie testy; kluczową zmianę
+modelu danych zatwierdza osobno.</li>
+<li><strong>Projekt testów</strong> w stanie <code>open</code> jest częścią kontraktu: przypadki testów
+(wejście, akcja, oczekiwany wynik, poziom) projektuje Lider; Użytkownik zatwierdza wymaganie, nie testy (Q932, Q965). <code>start</code> odmawia bez pełnego projektu,
+zdolności technologii dla jego poziomów, projektu zmiany albo środowiska
+docelowego.</li>
+<li><strong>Plan i pętla wewnętrzna.</strong> <code>start</code> uruchamia preflighty kontroli i
+przechodzi do implementing. Wykonawca pisze
+<a href="process/reference/glossary.html#task-execution-plan">plan</a> dla siebie; plan zadania „w ramie” bez
+zmiany modelu danych nie czeka na ocenę Lidera, który czyta go przy
+odbiorze. Przy zadaniu „zmiana ramy” i zadaniu, którego kontrakt ma
+<code>plan_review_required</code> (zmiana trwałego modelu danych; Q931), Wykonawca
+przed pierwszą zmianą poza <code>tmp/</code> pyta Lidera o plan i czeka z edycjami
+na odpowiedź. Potem Wykonawca pisze kod razem z testami
+wymagań zaprojektowanych przypadków, z podłączeniem według punktów
+testowalności projektu zmiany; treść przypadku zmienia tylko decyzja o
+wymaganiu (Q932). Wykonawca sam przechodzi bramki deterministyczne
+(<code>task gates</code>) do zielonego wyniku albo do dwóch kolejnych porażek tej
+samej bramki i zgłasza kandydata (Q841).</li>
+<li><strong>Pętla zewnętrzna.</strong> Runner uruchamia testy wymagań
+<a href="process/reference/glossary.html#task-candidate">kandydata</a>, a jeden świeży subagent ocenia
+kandydata z punktów widzenia wymagania i architektury, a modelu danych
+wtedy, gdy zadanie go zmienia (Q935); potwierdza też, że napisane testy
+realizują zaprojektowane przypadki, a komplet przyjęć bieżącej próby (requirement i architecture) bez zwrotu
+zapisuje ich odcisk. Odbiór to ten werdykt, przegląd wizualny w zadaniu UI i <code>close</code>.</li>
+<li><strong>Zwrot albo odbiór.</strong> Zwrot wskazuje bramkę. Odbiór kończy commit Lidera i
+zamknięcie.</li>
+</ol>
+<p>Zasady:</p>
+<ol>
+<li>Każda praca istnieje jako jedno zadanie backlogu w stanie <code>open</code>, z
+kontraktem wskazującym rezultat, zakres, źródła prawdy, kryteria odbioru i
+kontrole.</li>
+<li>Zadanie <code>PROC-*</code> wykonuje Lider bez Wykonawcy (<code>start</code>); rolę
+planu pełni brief zaakceptowany przez Użytkownika albo, w trybie
+autonomicznym (<code>process/process-decisions.json</code>), przez Reprezentanta procesu;
+słowa akceptacji zapisuje <code>start --brief-acceptance</code>.</li>
+<li>Poprawkę techniczną, konieczną do uzgodnionego rezultatu i niezmieniającą
+zachowania produktu, Lider dołącza do kontraktu bez pytania i zgłasza przy
+odbiorze. Nowe zachowanie produktu albo rozszerzenie jakościowe wymaga
+decyzji Użytkownika, tak jak osłabienie albo usunięcie kryterium z jego decyzji.
+Uzasadnienie zmiany kontraktu podaje powód i źródło zgody. Zmiana
+kontraktu po starcie unieważnia kandydata, akceptację Użytkownika i
+przegląd wizualny; które dowody odtworzyć, rozstrzyga Lider przy odbiorze
+(skill <code>task-acceptance</code>). Nowa potrzeba poza rezultatem jest osobnym zadaniem.</li>
+<li>Skrypty dostarczają wyniki kontroli i zapisują dozwolone przejścia; nie
+decydują o stanie, nie oceniają i nie zamykają zadania.</li>
+<li><code>suspended</code> oznacza świadome przerwanie pracy z kategorią przyczyny;
+potwierdzona dowodem przeszkoda zewnętrzna (brak decyzji, dostępu albo
+działania poza uprawnieniami Wykonawcy) ma przyczynę <code>external</code>. Nieudany
+test ani niepewna diagnoza nie są podstawą wstrzymania. Zmiana kontraktu nie
+wymaga wstrzymania.</li>
+<li>Repozytorium ma najwyżej jedno zadanie aktywne (implementing albo
+awaiting_verification). Lider bierze pierwsze zadanie <code>open</code> gotowe do pracy.</li>
+<li>Wykonawca nie commituje. Lider commituje rezultat, a <code>close</code> wymaga
+istniejącego commitu. Lider anuluje zadanie na polecenie Użytkownika albo
+gdy rezultat przestał być potrzebny.</li>
+</ol>
+<h2 id="10-maszyna-stanów">10. Maszyna stanów</h2>
+<p>Wartości stanu w danych i kodzie są angielskie:</p>
+<ul>
+<li><strong>open</strong> — czeka na zlecenie;</li>
+<li><strong>implementing</strong> — Wykonawca planuje i realizuje <a href="process/reference/glossary.html#task-execution-plan">plan wykonania zadania</a> (w <code>PROC-*</code> Lider); ocena planu przy zmianie ramy albo modelu danych jest pytaniem do Lidera, nie stanem;</li>
+<li><strong>awaiting_verification</strong> — zgłoszony rezultat wykonania zadania oczekuje na kontrolę i odbiór przez Lidera produktu;</li>
+<li><strong>suspended</strong> — Lider produktu wstrzymał realizację zadania z podaną przyczyną;</li>
+<li><strong>closed</strong> — Lider produktu odebrał rezultat i zamknął zadanie; rezultat ma wymagany commit;</li>
+<li><strong>cancelled</strong> — Lider produktu zakończył pracę bez odbioru.</li>
+</ul>
+<p>Closed i cancelled są terminalne. Lider produktu podejmuje decyzje, a
+Wykonawca rejestruje wyłącznie kandydata i pytania:</p>
+<pre><code class="language-text">create: -&gt; open
+
+start:                      open -&gt; implementing        (produkt: preflighty; PROC-*: akceptacja briefu)
+
+submit_candidate:           implementing -&gt; awaiting_verification
+return_candidate:           awaiting_verification -&gt; implementing
+close:                      awaiting_verification -&gt; closed
+
+suspend: any non-terminal, not suspended state -&gt; suspended   (z przyczyną)
+resume: suspended -&gt; stan sprzed pauzy
+
+update_contract: any non-terminal state -&gt;
+    open                                  -&gt; open
+    implementing albo awaiting_verification -&gt; implementing (kandydat unieważniony)
+    suspended                             -&gt; suspended (stan wznowienia według tych reguł)
+
+cancel: any non-terminal state -&gt; cancelled
+</code></pre>
+<p>Wstrzymanie zachowuje stan sprzed pauzy, a resume do niego wraca. Zmiana
+kontraktu po starcie unieważnia kandydata; Wykonawca dostosowuje swój plan do
+nowego kontraktu, a przy zadaniu wymagającym oceny planu pyta o nią Lidera
+ponownie.
+Rekord zapisany przed rewizją 2026-12-08 w stanie <code>planning</code> albo
+<code>awaiting_plan_approval</code> (także jako stan wznowienia) wczytuje się jako
+<code>implementing</code>. W zadaniu <code>PROC-*</code> Lider kontynuuje
+implementację, a zmiana z nowej decyzji Użytkownika zapisuje jego słowa jako
+nową akceptację briefu. Po zmianie kontraktu Lider przekazuje ją Wykonawcy,
+który czyta nowy kontrakt (<code>task resume-context</code>); operacje zadania nie
+wymagają potwierdzenia odczytu.</p>
+<p>Mechanizm odrzuca przejście spoza tabeli i zapisuje każde przyjęte przejście.</p>
+<h2 id="11-zależność-od-modelu-telemetrii">11. Zależność od modelu telemetrii</h2>
+<p>Czas pracy klasyfikuje się automatycznie z wywołań narzędzi; agent nie
+deklaruje faz. Zdarzenia, kategorie i ich interpretację definiuje model
+telemetrii.</p>
+<p>Publikowany <a href="process/terminology.html">słownik procesu</a> scala definicje pojęć z wkładów ich właścicieli. Raport jakościowy Lidera jest oceną kontraktu i dowodów. Telemetria może dostarczyć obserwacji przebiegu, lecz nie generuje tej oceny ani jej nie zastępuje.</p>
+<h2 id="12-źródła-prawdy-i-dokumenty-zadania">12. Źródła prawdy i dokumenty zadania</h2>
+<p>Trwałe źródła prawdy produktu (ścieżki względem jego repozytorium) zmieniają
+się razem z tym, co opisują:</p>
+<table>
+<thead>
+<tr>
+<th>Źródło</th>
+<th>Rozstrzyga</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>wymagania (<code>requirements/requirements.json</code>)</td>
+<td>co produkt ma robić</td>
+</tr>
+<tr>
+<td>testy wymagań (<code>requirements/test-catalog.json</code>)</td>
+<td>czy produkt to robi</td>
+</tr>
+<tr>
+<td>prototyp (<code>prototype/</code>)</td>
+<td>jak produkt wygląda</td>
+</tr>
+<tr>
+<td>architektura (<code>architecture/product-architecture.md</code>)</td>
+<td>rama: koncepcje, komponenty, zależności, wzorce z jednym przykładem, zakazy</td>
+</tr>
+<tr>
+<td>kod z modelem danych</td>
+<td>jak produkt jest zrobiony</td>
+</tr>
+<tr>
+<td>decyzje implementacyjne (<code>architecture/implementation-decisions.md</code>)</td>
+<td>dlaczego w danym miejscu zrobiono tak, gdy kod tego nie mówi</td>
+</tr>
+</tbody></table>
+<p>Dokumenty zadania (specyfikacja z projektem zmiany, plan, kandydat, decyzja
+odbioru, receipty) są planem i dowodem jednego zadania. Po jego
+zamknięciu nie są źródłem prawdy: prawdą jest kod i testy oraz zmienione w
+zadaniu wymagania, prototyp albo architektura.</p>
+<p>Decyzja podjęta w trakcie zadania trafia w jedno miejsce (skill
+<code>product-architecture-design</code>, „Gdzie trafia decyzja”): dotycząca kategorii
+problemów — do architektury albo wymagań, za zgodą Użytkownika; lokalna, którą
+pokazują kod i test — nigdzie, bo kod jest przykładem; lokalna, której kod nie
+tłumaczy — do decyzji implementacyjnych. Zadanie w ramie nie zmienia
+architektury (bramka architektury).</p>
+<h2 id="definicje-pojęć-procesu">Definicje pojęć procesu</h2>
+<h3 id="narzędzia-i-dane-procesu">Narzędzia i dane procesu</h3>
+<p><a id="process-tools"></a></p>
+<h4 id="narzędzia-procesu">Narzędzia procesu</h4>
+<p>Zestaw deterministycznych operacji procesu implementowanych przez moduły Python. Agent wywołuje ich publiczne operacje przez komendę <code>process</code> i jej publiczny interfejs wiersza poleceń. Odczytują lub zapisują lokalny stan procesu, walidują dozwolone operacje i uruchamiają kontrole. Nie są uczestnikiem procesu i nie podejmują decyzji produktowych.</p>
+<p><a id="process-local-state"></a></p>
+<h4 id="lokalny-stan-procesu">Lokalny stan procesu</h4>
+<p>Backlog, aktywny kontekst, telemetria, wyniki kontroli oraz inne dane runtime poza Gitem.</p>
+<h3 id="uczestnicy-procesu">Uczestnicy procesu</h3>
+<p><a id="user"></a></p>
+<h4 id="użytkownik">Użytkownik</h4>
+<p>Osoba określająca wartość produktu, podejmująca decyzje zmieniające jego zachowanie i udzielająca akceptacji, gdy wymaga jej kontrakt zadania.</p>
+<p><a id="llm-agent"></a></p>
+<h4 id="konkretny-agent-llm">Konkretny agent LLM</h4>
+<p>Agent działający w jednej sesji albo jednym subagencie Claude Code przez kolejne tury pracy. Nie jest pojedynczą turą ani nazwą modelu.</p>
+<p><a id="process-role"></a></p>
+<h4 id="rola-w-procesie">Rola w procesie</h4>
+<p>Zestaw odpowiedzialności przypisanych konkretnemu agentowi LLM; nie identyfikuje sesji ani modelu.</p>
+<p><a id="product-lead"></a></p>
+<h4 id="lider-produktu">Lider produktu</h4>
+<p>Konkretny agent LLM odpowiedzialny za kontrakt, decyzje o stanie zadania i odbiór.</p>
+<p><a id="process-lead"></a></p>
+<h4 id="lider-procesu">Lider procesu</h4>
+<p>Konkretny agent LLM, jedyny właściciel zmian wspólnego procesu; produktów nie prowadzi.</p>
+<p><a id="executor"></a></p>
+<h4 id="wykonawca">Wykonawca</h4>
+<p>Konkretny agent LLM realizujący zaakceptowany kontrakt i przygotowujący dowody.</p>
+<p><a id="product-representative"></a></p>
+<h4 id="reprezentant-produktu">Reprezentant produktu</h4>
+<p>Konkretny agent LLM podejmujący za Użytkownika decyzje o produkcie, który to zapisuje; nie decyduje o procesie.</p>
+<p><a id="external-designer"></a></p>
+<h4 id="designer-zewnętrzny">Designer zewnętrzny</h4>
+<p>Osoba albo narzędzie poza sesją Lidera, które dostarcza rewizję prototypu jako paczkę do odbioru.</p>
+<p><a id="lead-prototype-design"></a></p>
+<h4 id="projekt-lidera">Projekt Lidera</h4>
+<p>Prototyp produktu projektowany przez samego Lidera produktu (skill <code>prototype-design</code>), gdy <code>designer</code> w <code>process/product-decisions.json</code> ma wartość <code>internal</code>; Lider zmienia wprost najnowszą rewizję prototypu w repozytorium produktu.</p>
+<h3 id="uzasadnianie-i-dowody">Uzasadnianie i dowody</h3>
+<p><a id="observation"></a></p>
+<h4 id="obserwacja">Obserwacja</h4>
+<p>Stwierdzenie o zaobserwowanym stanie lub efekcie, razem ze źródłem i warunkami
+obserwacji. Nie wskazuje samo przez się przyczyny, właściciela mechanizmu ani
+zmiany, która ma zostać wykonana.</p>
+<p><a id="product-norm"></a></p>
+<h4 id="norma-produktu-cel">Norma produktu (cel)</h4>
+<p>Pożądany albo zakazany stan produktu uzgodniony przez Użytkownika lub zapisany
+w wymaganiu. Określa rezultat, lecz nie wybiera implementacji ani nie dowodzi
+przyczyny rozbieżności.</p>
+<p><a id="hypothesis"></a></p>
+<h4 id="hipoteza">Hipoteza</h4>
+<p>Niesprawdzone wyjaśnienie obserwacji. Może kierować badaniem i próbą jej
+obalenia, ale nie jest faktem kontraktu, zakresem implementacji ani podstawą
+odbioru, dopóki nie zostanie zweryfikowana.</p>
+<p><a id="mechanism-owner"></a></p>
+<h4 id="właściciel-mechanizmu">Właściciel mechanizmu</h4>
+<p>Komponent, warstwa albo proces, który faktycznie tworzy, utrzymuje lub
+koordynuje badane zachowanie. Ustala się go z architektury i kodu; może być
+lokalny albo współdzielony. Nie wolno domyślać go z położenia symptomu.</p>
+<p><a id="direct-evidence"></a></p>
+<h4 id="dowód-bezpośredni">Dowód bezpośredni</h4>
+<p>Dowód, który odtwarza lub ujawnia badaną właściwość i jej skutek w warunkach
+istotnych dla kryterium. Dla zgłoszenia widocznego przez Użytkownika obejmuje
+rzeczywistą obserwację tego widoku lub efektu; nie musi używać identycznego
+narzędzia pomiaru, lecz nie może zastąpić właściwości niepowiązanym proxy.</p>
+<p><a id="indirect-evidence"></a></p>
+<h4 id="dowód-pośredni">Dowód pośredni</h4>
+<p>Kod, log, metryka, selektor, status systemowy albo inny sygnał wspierający
+diagnozę, lokalizację regresji lub test automatyczny. Wzmacnia dowód
+bezpośredni, lecz go nie zastępuje, gdy kryterium dotyczy właściwości
+obserwowalnej przez Użytkownika.</p>
+<h3 id="cykl-życia-zadania">Cykl życia zadania</h3>
+<p><a id="task-acceptance-criterion"></a></p>
+<h4 id="kryterium-odbioru-zadania">Kryterium odbioru zadania</h4>
+<p>Sprawdzalny warunek kontraktu, dla którego zgłoszony rezultat musi podać dowód.</p>
+<p><a id="task-check-receipt"></a></p>
+<h4 id="potwierdzenie-kontroli">Potwierdzenie kontroli</h4>
+<p>Zapis wyniku kontroli wraz z wersją kontrolowanego wkładu i definicją kontroli. Jest wspólnym dowodem zapisanym przy zadaniu, a nie koniecznie ręcznie wysyłaną wiadomością.</p>
+<p><a id="task-state"></a></p>
+<h4 id="stan-zadania">Stan zadania</h4>
+<p>Wartość maszyny stanów całego zadania. Mówi, na jakim etapie procesu jest zadanie, nie czym w tej chwili zajmuje się agent.</p>
+<p><a id="external-blocker"></a></p>
+<h4 id="przeszkoda-zewnętrzna-1">Przeszkoda zewnętrzna</h4>
+<p>Brak decyzji, dostępu albo działania poza zakresem i uprawnieniami Wykonawcy; nie jest nim nieudany test.</p>
+<h3 id="adaptery-i-dokumentacja">Adaptery i dokumentacja</h3>
+<p><a id="product-process-configuration"></a></p>
+<h4 id="deklaracja-procesu-produktu">Deklaracja procesu produktu</h4>
+<p>Wersjonowany JSON <code>process/technology-commands-adapters.json</code> względem korzenia repozytorium produktu, wskazujący adapter technologii, nazwane operacje produktu (operacja o nazwie portu komend adaptera realizuje ten port), warianty uruchomienia i — gdy istnieje — źródło raportu pokrycia. Nie zawiera dowolnego argv przekazanego przez agenta.</p>
+<p><a id="technology-adapter"></a></p>
+<h4 id="adapter-technologii-procesu">Adapter technologii procesu</h4>
+<p>Moduł procesu znający zasady wykonania operacji w konkretnej technologii. Obecne adaptery: Flutter obsługuje analyze, test, build i run dla macos, ios, android oraz web; TypeScript uruchamia zadeklarowane skrypty package.json przez <code>pnpm run</code> dla analyze, test, build i run (platformy web, macos i android); Python uruchamia zadeklarowane komendy przez <code>uv run</code> w katalogu z <code>pyproject.toml</code> dla analyze i test (produkt bez interfejsu).</p>
+<h3 id="techniczna-reprezentacja-ról">Techniczna reprezentacja ról</h3>
+<p>Wartości są elementem danych oraz argumentów i wyników komendy <code>process</code>; nie zastępują nazw ról w opisie procesu.</p>
+<table>
+<thead>
+<tr>
+<th>Termin procesu</th>
+<th>Pole danych</th>
+<th>Techniczna wartość</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lider produktu</td>
+<td><code>role</code></td>
+<td><code>product_lead</code></td>
+</tr>
+<tr>
+<td>Wykonawca</td>
+<td><code>role</code></td>
+<td><code>executor</code></td>
+</tr>
+</tbody></table>
+<p>Przykład: dwa subagenty Wykonawców mają tę samą techniczną wartość pola <code>role</code>, lecz są różnymi agentami LLM i mają różne telemetry-actor-id.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>process/docs/process-model.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

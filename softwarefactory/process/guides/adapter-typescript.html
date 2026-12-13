@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adapter technologii: TypeScript (React, Tauri)</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../process.html">Model procesu Software Factory</a></li><li><a href="paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../process-requirements.html">Wymagania procesu</a></li><li><a href="../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../roles/principles.html">Zasady Tomasza</a></li><li><a href="../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="adapter-python.html">Adapter technologii: Python (uv)</a></li><li class="current"><a href="adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../skills/acceptance-review.html">acceptance-review</a></li><li><a href="../skills/architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../skills/change-design.html">change-design</a></li><li><a href="../skills/designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../skills/knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../skills/lead-fork.html">lead-fork</a></li><li><a href="../skills/leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../skills/product-architecture-design.html">product-architecture-design</a></li><li><a href="../skills/product-publication.html">product-publication</a></li><li><a href="../skills/product-showcase.html">product-showcase</a></li><li><a href="../skills/product-start.html">product-start</a></li><li><a href="../skills/product-takeover.html">product-takeover</a></li><li><a href="../skills/prototype-design.html">prototype-design</a></li><li><a href="../skills/prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../skills/python-project-environment.html">python-project-environment</a></li><li><a href="../skills/requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../skills/requirement-specification.html">requirement-specification</a></li><li><a href="../skills/task-acceptance.html">task-acceptance</a></li><li><a href="../skills/task-authoring.html">task-authoring</a></li><li><a href="../skills/task-delegation.html">task-delegation</a></li><li><a href="../skills/task-execution.html">task-execution</a></li><li><a href="../skills/task-plan-review.html">task-plan-review</a></li><li><a href="../skills/task-planning.html">task-planning</a></li><li><a href="../skills/task-process-audit.html">task-process-audit</a></li><li><a href="../skills/user-communication.html">user-communication</a></li><li><a href="../skills/visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="adapter-technologii-typescript-react-tauri">Adapter technologii: TypeScript (React, Tauri)</h1>
+<p>Opis adaptera dla produktów, które deklarują <code>technology.adapter: typescript</code>
+w <code>process/technology-commands-adapters.json</code>. <code>process technology status</code> wskazuje ten
+plik w polu <code>guide</code>. Wzorcem stosu jest jeden pakiet pnpm w korzeniu
+produktu: kod w <code>source/</code> (model danych w <code>source/model/</code> albo w folderze lub
+folderach z pola <code>layout.data_model</code>, np. Sumlands <code>source/app/core/model/</code>; reguły bez
+Reacta i przeglądarki, interfejs React + Vite, obserwatorzy, punkt startowy), testy
+jednostkowe obok kodu, testy wymagań w <code>tests/</code>, konfiguracje narzędzi w
+korzeniu; opakowanie Tauri 2 dla macOS, iOS i Androida ma własny punkt
+startowy w <code>source/</code>. Granice między folderami pilnuje dependency-cruiser. Ogólna metoda
+przeglądu wyglądu jest w skillu <code>visual-capture-comparison</code>.</p>
+<h2 id="porty-komend">Porty komend</h2>
+<p>Proces określa komendy, których potrzebuje od produktu TypeScript (porty,
+decyzje Q424, Q702–Q706). Produkt realizuje port operacją w <code>operations</code> o
+nazwie portu; nie wskazuje operacji w innych polach. Pozostałe operacje są
+własne produktu (np. <code>product-operation run</code>, katalog testów wymagań).</p>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Rodzaj (<code>kind</code>)</th>
+<th>Obowiązkowy</th>
+<th>Kto woła</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>test</code></td>
+<td><code>test</code></td>
+<td>zawsze</td>
+<td>poziomy testów <code>unit</code> i <code>schema</code></td>
+</tr>
+<tr>
+<td><code>typecheck</code>, <code>lint</code>, <code>dependencies</code></td>
+<td><code>analyze</code></td>
+<td>zawsze</td>
+<td>bramka <code>lint</code> w <code>task gates</code></td>
+</tr>
+<tr>
+<td><code>e2e</code></td>
+<td><code>test</code></td>
+<td>produkt z interfejsem (<code>layout.ui</code>)</td>
+<td>poziomy testów <code>visual</code> i <code>e2e</code></td>
+</tr>
+<tr>
+<td><code>capture</code></td>
+<td><code>test</code></td>
+<td>produkt z interfejsem</td>
+<td>zrzut aplikacji web</td>
+</tr>
+<tr>
+<td><code>build-&lt;platforma&gt;</code></td>
+<td><code>build</code> z <code>platform</code> równym <code>technology.platform</code></td>
+<td>zawsze</td>
+<td><code>application prepare</code> i <code>manual</code></td>
+</tr>
+<tr>
+<td><code>test-session-build</code>, <code>-watch</code>, <code>-serve</code></td>
+<td><code>test</code> albo <code>build</code></td>
+<td>sesja <code>engine: playwright</code></td>
+<td>sesja testowa</td>
+</tr>
+<tr>
+<td><code>test-session-start</code>, <code>-stop</code></td>
+<td>dowolny</td>
+<td>sesja <code>{}</code> (bez <code>engine</code>)</td>
+<td>sesja testowa</td>
+</tr>
+</tbody></table>
+<p><code>technology status</code> zwraca pole <code>ports</code>: każdy port z <code>required</code> i <code>declared</code>
+oraz listę <code>missing</code> brakujących wymaganych. <code>task start</code> odmawia tylko
+wtedy, gdy brakuje portu potrzebnego poziomom testów z projektu testów zadania
+(<code>unit</code>, <code>schema</code> → <code>test</code>; <code>visual</code>, <code>e2e</code> → <code>e2e</code>). Operacja o nazwie portu
+z innym rodzajem albo platformą jest błędem deklaracji. Dawne pola wskazujące
+operacje (<code>technology.lint</code>, <code>test_session.build|watch|serve|start|stop</code>,
+<code>web_application.build|capture</code>) są odrzucane z nazwą portu, który je zastępuje.</p>
+<h2 id="poziomy-testów">Poziomy testów</h2>
+<table>
+<thead>
+<tr>
+<th>Poziom</th>
+<th>Jak</th>
+<th>Koszt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>unit</code>, <code>schema</code></td>
+<td>Vitest w pakiecie domeny, bez przeglądarki: reguły, generatory, zapis i odczyt danych</td>
+<td><code>fast</code></td>
+</tr>
+<tr>
+<td><code>e2e</code></td>
+<td>Playwright w Chromium Playwrighta na zbudowanej wersji przeglądarkowej (build e2e bez animacji) w profilach targetów; elementy po roli i nazwie dostępnej (<code>getByRole</code>) albo <code>data-testid</code> z publicznym ID</td>
+<td><code>fast</code> (pojedynczy test ok. 1–2 s); w iteracji <code>task gates</code> biegną tylko e2e wymagań zadania i zmienionych speców, wszystkie wybrane — w przebiegu końcowym</td>
+</tr>
+<tr>
+<td>pomiar czasu (wydajność, czas pakietu)</td>
+<td>osobny wpis z czasem procesora albo czasem z raportu runnera, nie ze ściany</td>
+<td><code>slow</code> (pełna regresja)</td>
+</tr>
+<tr>
+<td><code>visual</code> (zgodność z prototypem)</td>
+<td>zrzut Playwright tego samego stanu i rozmiaru co prototyp HTML, potem ręczny przegląd pary (<code>visual-capture-comparison</code>)</td>
+<td>ręczny</td>
+</tr>
+<tr>
+<td><code>visual</code> (ochrona zatwierdzonego wyglądu)</td>
+<td><code>expect(page).toHaveScreenshot()</code> w Playwright; wzorzec zmienia się tylko, gdy wygląd zmienia zatwierdzone wymaganie</td>
+<td><code>slow</code></td>
+</tr>
+</tbody></table>
+<p>Poziom wybierasz według zasady najszybszego testu dającego ten sam dowód
+(<code>process/docs/test-strategy.md</code>, Q919). Vitest bez przeglądarki sprawdza
+wszystko, co nie jest wyglądem ani przepływem całej aplikacji: reguły i
+obliczenia (także te, których wynik widać w UI), stan, formatowanie, zapis
+danych. Playwright sprawdza wygląd, gest i wejście w przeglądarce oraz
+typową podróż przez aplikację. W iteracji uruchamiasz tylko dotknięte pliki
+w jednym projekcie Playwright (np. <code>--project=&lt;profil Chromium&gt;</code>); pełna
+macierz silników i ekranów biegnie raz w przebiegu końcowym, a WebKit i
+Firefox tylko dla przypadków zależnych od silnika (rysowanie, wejście, ruch;
+Q917). Animacje i opóźnienia testujesz na wirtualnym zegarze
+(<code>page.clock</code> w Playwright, <code>vi.useFakeTimers()</code> w Vitest), bez asercji na
+rzeczywisty czas, bo komputer obciążają też sesje spoza procesu.</p>
+<p>Testy są wpisami <code>commands</code> w <code>requirements/test-catalog.json</code>,
+zwykle jeden wpis na plik testów z polem <code>cases</code> (przypadki <code>test_design</code>,
+które plik pokrywa) — jedno uruchomienie Playwright albo Vitest zamiast
+osobnego uruchomienia każdego przypadku. Nazwa testu zaczyna się od ID
+przypadku (<code>R-1.1-a …</code>).</p>
+<h3 id="dobór-testów-do-zmiany">Dobór testów do zmiany</h3>
+<p>Wpis katalogu ma poziom <code>level</code>: <code>unit</code> (Vitest, sprawdzenie typów) albo
+<code>e2e</code> (Playwright). Katalog deklaruje reguły <code>change_scopes</code>: lista
+<code>{id, paths, runs}</code> sprawdzana po kolei; zmieniony plik dostaje pierwszą
+regułę, której wzorzec ścieżki (glob względem projektu, <code>**</code> dozwolone) do
+niego pasuje. <code>runs</code> to <code>all_fast</code> (wszystkie szybkie), <code>unit</code> (wpisy poziomu
+<code>unit</code>), <code>changed_tests</code> (wpisy, których <code>argv</code> wskazuje zmieniony plik),
+<code>changed_entries</code> (wpisy katalogu dodane albo zmienione względem stanu sprzed
+zadania) i <code>entry:&lt;id&gt;</code> (wpis po ID, także <code>slow</code>); pusta lista to zmiana bez
+testów kodu. Plik bez reguły wybiera wszystkie szybkie. <code>task gates</code> w
+iteracji zawęża wybór do poziomu <code>unit</code>, wymagań zadania i zmienionych testów,
+a <code>task gates --final</code> uruchamia cały wybór przed zgłoszeniem;
+<code>process requirements scope</code> pokazuje wybór dla dowolnego diffu.</p>
+<p>Testy własnej logiki kodu bez kryterium (cały Vitest jako operacja <code>test</code>,
+specy kontrolne fikstur) są wpisami z <code>domain: code</code> i pustym <code>covers</code>, żeby
+reguły mogły je wybrać; ich porażka jest porażką przebiegu.</p>
+<p>Przykład reguł (aplikacja zamówień): <code>source/app/**</code> → <code>all_fast</code>, bo każdy
+test przeglądarkowy przechodzi przez główny ekran; <code>source/app/images/**</code> →
+<code>unit</code> i <code>entry:</code> testów grafiki; <code>tests/**</code> → <code>unit</code> i <code>changed_tests</code>;
+<code>requirements/test-catalog.json</code> → <code>changed_entries</code>; dokumenty → <code>[]</code>.
+Wzorce szersze od potrzeby są w porządku; węższe przepuszczają regresję do
+przebiegu końcowego albo dalej. Porty <code>typecheck</code>, <code>lint</code> i <code>dependencies</code> idą
+zawsze w bramce <code>lint</code>, niezależnie od reguł, więc pusta <code>runs</code> wystarcza dla
+kodu, którego nie czyta żaden test wymagań ani test kodu (np. scenariusz
+zrzutów). Regułę bez testów (pusta <code>runs</code>) stawiaj za
+regułami kodu, żeby plik pasujący do obu dostał testy, a w regule bez testów
+wymieniaj pliki, nie cały folder, gdy w folderze leży moduł importowany przez
+testy (przykład: moduł profili urządzeń obok scenariuszy zrzutów). Przeniesiony
+plik liczy się pod starą i nową ścieżką.</p>
+<p>Zawieszenie testu wykrywa brak postępu, nie łączny czas (Q718): wpis katalogu
+i operacja produktu deklarują <code>silence_timeout_seconds</code> — wrapper kończy
+uruchomienie wynikiem <code>stalled</code>, gdy stdout i stderr nie rosną przez tyle
+sekund, bez łącznego limitu. To pole zastępuje <code>timeout_seconds</code> (oba naraz
+są błędem deklaracji); bez żadnego z nich wpis katalogu ma <code>timeout_seconds</code>
+300, a operacja produktu 600. Wynik zatrzymania przez nadzorcę (<code>stalled</code>,
+<code>timed_out</code>) jest porażką także wtedy, gdy zatrzymana komenda zwróci kod 0.
+Powolny przebieg na obciążonej maszynie nie pada więc na limicie, a
+zawieszony — tak. Działa to tylko wtedy, gdy test regularnie wypisuje postęp:
+reporter Playwright <code>list</code> wypisuje linię po każdym teście, a test dłuższy
+niż cisza wypisuje linię po każdym kroku (np. ekranie). Czekanie na ekran albo
+element ma własny limit kroku w konfiguracji testów; jego przekroczenie to
+błąd aplikacji albo testu. Prototyp HTML i
+aplikacja renderują się tym samym silnikiem, więc ten sam rozmiar powierzchni
+roboczej daje porównywalne zrzuty; nadal oceniasz je ręcznie.</p>
+<p>Pełny zestaw e2e jako kontrola kontraktu deklaruje <code>stage: &quot;final&quot;</code> (biegnie
+raz, w przebiegu końcowym, nie w każdej iteracji; Q903),
+<code>covers_requirement_paths</code> z wzorcami plików, które naprawdę uruchamia (np.
+<code>[&quot;tests/**/*.spec.ts&quot;]</code>, gdy tak mówi <code>testMatch</code> konfiguracji Playwright;
+Q904): jego zielony wynik zwalnia z ponownego uruchomienia tylko wpisy katalogu,
+których komenda wskazuje pasujący plik. Wpisy <code>pnpm lint</code>, <code>pnpm typecheck</code> i
+testy vitest (<code>*.test.ts</code>) nie pasują do takiego wzorca, więc biegną. Na koniec
+deklaruje
+<code>rerun_failed_argv</code>, np. <code>[&quot;pnpm&quot;, &quot;e2e&quot;, &quot;--last-failed&quot;]</code> (Q905): gdy zestaw padnie na pojedynczych
+niestabilnych przypadkach (testy czasu pod obciążeniem), proces raz powtarza
+same nieudane przypadki, a zielona powtórka na niezmienionym kodzie zalicza
+kontrolę z <code>flaky: true</code> zamiast całego przebiegu od nowa. Deklaruje też
+<code>heavy: true</code> (Q909): na całym komputerze naraz biegnie najwyżej jeden ciężki
+zestaw (pełne e2e produktu albo pełne testy procesu), a drugi czeka w kolejce,
+zamiast obu padać na limitach czasu pod obciążeniem. Przebiegi testów jednego
+projektu (kontrole, testy wymagań, <code>command run</code> z runnerem testów, np.
+<code>pnpm exec playwright test …</code>) też idą po kolei (Q906); lint, typecheck i build
+nie czekają. Wpisy katalogu testów wymagań w formie <code>pnpm exec playwright test &lt;plik&gt;</code> (albo <code>pnpm exec vitest run &lt;plik&gt;</code>) biegną jednym wywołaniem runnera z
+wszystkimi wybranymi plikami, więc przeglądarki i serwery startują raz, a nie
+raz na wpis; po nieudanym wywołaniu raz osobno (to jest jego powtórka) biegną
+tylko wpisy, których plik padł według raportu (sekcja „N failed” reportera
+<code>list</code> Playwright, <code>FAIL</code> Vitest), a wpisy, których plik raport pokazuje jako
+zielony (linia ✓ reportera <code>list</code> albo Vitest), zostają zielone; plik bez
+takiej linii (np. pominięty przez <code>bail</code> z konfiguracji) też biegnie osobno;
+gdy raport nie wskazuje pliku (przerwanie, timeout) albo ma porażkę bez
+przypisanego pliku (np. <code>Unhandled Errors</code> Vitest, <code>did not run</code> Playwright),
+osobno biegną wszystkie wpisy wsadu. Wpis z opcją zatrzymania po porażce
+(<code>--bail</code>, <code>--max-failures</code>) nie wchodzi do wsadu, a raport bez końcowego
+podsumowania runnera (przebieg zabity z zewnątrz) uruchamia wszystkie wpisy
+osobno. Wpis, którego plik raport wskazał jako nieudany, zielony osobno na
+niezmienionych wejściach jest niestabilny i trafia do rejestru (Q926); wpis
+uruchomiony osobno bez takiego wskazania nie jest oznaczany. Wpis spoza wsadu, który padł, dostaje
+jedną powtórkę (Q913). Test spoza wsadu zielony dopiero w powtórce trafia do
+rejestru niestabilnych testów
+(<code>requirements flaky</code>): Lider naprawia go albo zmienia w najbliższym zadaniu
+(np. testy czasu animacji na wirtualnym zegarze Playwright). Wpis, który musi
+biec sam (np. pomiar wydajności), deklaruje <code>batch: false</code>.</p>
+<h2 id="szybkie-testy-przeglądarkowe">Szybkie testy przeglądarkowe</h2>
+<p>Reguły wynikają z audytu czasu Sumlands (2026-10-24), w którym pełny przebieg
+testów wymagań trwał 23 min z fałszywymi porażkami, a po zmianach 35 s:</p>
+<ul>
+<li><strong>Chromium Playwrighta, nie systemowy Chrome</strong> (<code>playwright install chromium</code>, bez <code>channel: &#39;chrome&#39;</code>). Powód: systemowy Chrome uruchamia
+aktualizator, który blokuje zamknięcie przeglądarki na minuty, i dzieli
+maszynę z testami innych produktów.</li>
+<li><strong>Build e2e bez animacji</strong> — czasy animacji z mnożnika ustawianego zmienną
+builda (np. <code>VITE_ANIMATION_SCALE=0</code> w <code>webServer.env</code>), bez debugowego
+ekranu; build produkcyjny ma pełne animacje. Powód: test czekał ok. 1,5 s
+po każdym trafieniu, a nie testuje animacji.</li>
+<li><strong>Stała sesja testowa na czas zadania</strong> — silnik procesu (<code>process technology test-session</code>) uruchamia raz build e2e, build w trybie
+obserwacji, serwer podglądu i serwer przeglądarki Playwright (z wersją
+Playwrighta produktu) i zapisuje <code>tmp/test-session/session.json</code>
+<code>{wsEndpoint, port, pids, sources}</code> (<code>sources</code> — lista plików źródłowych
+z chwili startu). Konfiguracja Playwrighta produktu czyta ten plik
+i łączy się z sesją (<code>connectOptions</code>, <code>reuseExistingServer</code>), a bez sesji
+startuje serwer sama tymi samymi skryptami. Każdy test ma świeży kontekst
+przeglądarki. Powód: start i zamykanie przeglądarki oraz budowa przy każdym
+uruchomieniu. Produkt deklaruje w <code>technology.test_session</code>
+<code>{&quot;engine&quot;: &quot;playwright&quot;, &quot;port&quot;: PORT}</code>, a budowę, obserwację i serwer
+podglądu jako porty <code>test-session-build</code>, <code>test-session-watch</code> i
+<code>test-session-serve</code> (np. skrypty <code>e2e:build</code>, <code>e2e:watch</code>, <code>e2e:serve</code>).
+Sesja zapamiętuje listę plików źródłowych
+(<code>web_application.source_identity_paths</code>, bez tej deklaracji <code>app_dir</code>);
+gdy przybędzie albo zniknie plik, <code>task ensure-checks</code> i <code>task gates</code>
+restartują ją przed kontrolami (<code>technology test-session --role refresh</code>),
+bo budowa w trybie obserwacji nie zawsze widzi nowe pliki; forma <code>{}</code> z
+portami <code>test-session-start</code> i <code>test-session-stop</code> służy własnemu silnikowi
+produktu. Proces
+uruchamia start przy <code>task start</code> zadania produktowego i po jego
+wznowieniu do implementacji, a stop przy <code>task close</code>, <code>task cancel</code> i
+<code>task suspend</code>. Sesję silnika playwright zatrzymuje też jej strażnik po
+godzinie bez przebiegu testów projektu (ślad zostawia każda komenda z
+kolejki testów), nigdy w trakcie przebiegu; <code>task ensure-checks</code> i
+<code>task gates</code> uruchamiają sesję zatrzymaną przez strażnika ponownie (jeden
+build, ok. minuty), a sesji zatrzymanej ręcznie albo przy wstrzymaniu nie
+(Q912). Wstrzymanie zatrzymuje sesję tylko wtedy, gdy wstrzymywane zadanie
+jest wybrane. Wynik jest
+polem <code>test_session</code> wyniku komendy; porażka nie cofa przejścia, bo testy
+bez sesji startują przeglądarkę i serwer same.</li>
+<li><strong>Port i build testów</strong> — przy sesji silnika <code>playwright</code> proces przekazuje
+każdemu poleceniu produktu i sesji testowej <code>SF_TEST_PORT</code> (<code>port</code>) i
+<code>SF_TEST_DIST</code> (<code>tmp/test-build/executor</code>, bezwzględna ścieżka w
+repozytorium produktu). Konfiguracja Playwrighta i skrypty budowy produktu
+czytają te zmienne, a sesję łączą tylko przy zgodnym porcie. Dawny klucz
+<code>test_author_port</code> (osobny port autora testów, Q389) jest ignorowany, bo
+testy pisze i uruchamia jedna rola (Q932); usuń go z konfiguracji produktu.</li>
+<li><strong>Katalog wyników testów przebiegu</strong> — wrapper komend (<code>process command run|start</code>, operacje produktu, capture) ustawia każdemu przebiegowi
+<code>SF_TEST_OUTPUT</code>: katalog <code>test-results</code> w folderze tego przebiegu
+(<code>tmp/tasks/&lt;ID&gt;/commands/&lt;n&gt;/</code> albo bez zadania
+<code>tmp/project/commands/&lt;n&gt;/</code> repozytorium produktu). Konfiguracja Playwrighta bierze go jako <code>outputDir</code>, a bez
+zmiennej (uruchomienie poza procesem) używa <code>test-results/</code>. Powód:
+Playwright czyści <code>outputDir</code> na starcie, więc równoległe przebiegi ról we
+wspólnym katalogu kasowały sobie wyniki (N-158).</li>
+<li><strong>Serwer testowy w osobnej grupie procesów</strong> — Playwright uruchamia
+<code>webServer</code> we własnej grupie (<code>detached</code>). Przy przekroczeniu czasu i
+zatrzymaniu wrapper zatrzymuje także osobne grupy procesów potomnych
+komendy, więc serwer nie zostaje na porcie (N-151).</li>
+<li><strong>Stan przez zapis postępu</strong> — test późnego poziomu albo ekranu ustawia
+stan zapisem w formacie produktu i przeładowaniem; rozgrywa publicznymi
+akcjami tylko to, co sprawdza, chyba że celem przypadku jest sama droga.
+Powód: przejście 30 poziomów gestami trwało 9,5 min na profil.</li>
+<li><strong>Synchronizacja przez kontrakt DOM</strong> (<code>data-*</code> stanu, np. gotowość koła),
+jedno zdarzenie wskaźnika na odcinek gestu i odczyt geometrii jednym
+zapytaniem — bez stałych opóźnień.</li>
+<li><strong>Błędy konsoli kończą test</strong> — wspólna fikstura Playwrighta produktu
+(<code>test.extend</code> z automatyczną fiksturą) zbiera <code>console.error</code> i
+<code>pageerror</code> strony i na końcu testu oczekuje pustej listy; testy importują
+<code>test</code> i <code>expect</code> z tej fikstury. Test kontrolny z <code>test.fail()</code> dowodzi,
+że fikstura działa. Powód: błąd w konsoli bywa jedynym śladem usterki,
+której asercje testu nie widzą.</li>
+</ul>
+<h2 id="bramka-lint">Bramka lint</h2>
+<p>Bramka <code>lint</code> w <code>task gates</code> uruchamia zadeklarowane porty <code>typecheck</code>,
+<code>lint</code> i <code>dependencies</code> w tej kolejności (Q704) i przy porażce pokazuje nazwę
+portu i ogon jego wyjścia; bez żadnego z nich bramki nie ma. Narzędzie dochodzi do produktu jako zwykły skrypt <code>package.json</code>;
+jego instalacja jest pobraniem, na które zgodę daje Użytkownik.</p>
+<h2 id="bramka-signals">Bramka signals</h2>
+<p><code>technology.signals</code> to wybrana przez produkt lista zadeklarowanych operacji
+<code>kind: analyze</code>. <code>task gates</code> uruchamia je jako informacyjną bramkę
+<code>signals</code>: dla każdej operacji <code>succeeded</code> albo <code>failed</code> z kodem, ogonem
+wyjścia i ścieżką pełnego wyjścia w receipcie komendy, a wynik bramki nigdy nie blokuje — także przy awarii narzędzia albo
+błędnej deklaracji. Narzędzie sygnału kończy się kodem różnym od 0, gdy ma
+znaleziska (np. jscpd <code>--exit-code</code>, reguły ESLint z poziomem <code>error</code>), żeby
+raport je pokazał. Przykład (Sumlands): knip (martwy kod), jscpd
+(duplikacja), osobna konfiguracja ESLint z <code>max-lines</code> i
+<code>@typescript-eslint/no-magic-numbers</code>. Sygnał staje się blokujący przez
+włączenie jego reguł do skryptu portu <code>lint</code>.</p>
+<h2 id="warunki-zdolności">Warunki zdolności</h2>
+<p><code>technology status</code> dla <code>e2e</code> i <code>visual</code> wymaga <code>@playwright/test</code> w
+zależnościach <code>package.json</code> katalogu aplikacji (<code>technology.app_dir</code>) oraz
+zainstalowanego Chromium Playwrighta (<code>PLAYWRIGHT_BROWSERS_PATH</code> albo domyślny
+katalog <code>ms-playwright</code>). Systemowy Google Chrome nie jest wymagany.</p>
+<p>Argumenty operacji (<code>arguments</code>) trafiają do skryptu po jego nazwie
+(<code>pnpm run SKRYPT ARG…</code>), bez <code>--</code>, które pnpm przekazałby dosłownie.</p>
+<p>Operacja z kluczem usługi deklaruje <code>secrets</code> (zmienna → wpis pęku kluczy), a
+operacja płatna <code>&quot;paid&quot;: true</code>; zasady w <a href="paid-services.html">płatnych usługach</a>.</p>
+<h2 id="budowa-i-platformy">Budowa i platformy</h2>
+<p>Operacje produktu (<code>product-operation run</code>) wywołują skrypty <code>package.json</code>
+przez <code>pnpm run</code>; platformy budowy to <code>web</code>, <code>macos</code>, <code>ios</code> i <code>android</code>.
+Wersja przeglądarkowa jest pierwszą platformą: nie wymaga symulatora.
+Budowa na iOS przez Tauri wymaga środowiska symulatora iOS w Xcode i celów
+Rust <code>aarch64-apple-ios</code> oraz <code>aarch64-apple-ios-sim</code>; na Androida — Android
+SDK i celów Rust dla Androida. Ich instalacja to pobrania, na które zgodę
+daje Użytkownik.</p>
+<h2 id="uruchomienie-zrzuty-i-profile">Uruchomienie, zrzuty i profile</h2>
+<p><code>technology.web_application</code> (<code>artifact</code>, <code>source_identity_paths</code>,
+<code>manual_port</code>; budowa operacją <code>build-web</code> z <code>platform: web</code>, także gdy
+platformą produktu jest np. <code>macos</code>, zrzut portem <code>capture</code>) daje produktowi web te same komendy co
+Flutterowi: <code>application prepare|manual</code> budują artefakt tylko przy zmianie
+źródeł i otwierają go w Chrome Użytkownika, a <code>capture full|crop|compare --source application</code> zapisują zrzut w pamięci podręcznej procesu pod
+tożsamością źródeł (świeżość wynika z tożsamości, nie z daty pliku). Operacja
+portu <code>capture</code> dostaje <code>SF_CAPTURE_TARGET</code>, <code>SF_CAPTURE_STATE</code> i
+<code>SF_CAPTURE_OUTPUT</code>, osiąga stan publicznymi akcjami i zapisuje <code>full.png</code>
+(powierzchnia <code>element.product-work-surface</code>) oraz <code>elements.json</code>
+(prostokąty publicznych ID względem tej powierzchni). Profile Playwrighta
+produkt buduje z <code>process/capture-targets.json</code>: rozmiar z <code>surface</code>,
+dotyk z <code>&quot;input&quot;: &quot;touch&quot;</code> — bez kopii wymiarów w konfiguracji testów.
+<code>source_identity_paths</code> obejmują nie tylko źródła aplikacji, ale też kod i
+deklaracje zrzutów (spec zrzutów, profile, <code>capture-targets.json</code>, konfigurację
+zrzutów); inaczej zmiana ścieżki dojścia do stanu zwróci z pamięci podręcznej
+nieaktualny zrzut.</p>
+<p>Nie przenoś do procesu portów, danych, publicznych ID ani przypadków produktu.</p>
+<footer>Widok tylko do odczytu, wygenerowany z <code>process/docs/adapters/typescript.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>

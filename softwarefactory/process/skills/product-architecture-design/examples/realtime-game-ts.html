@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-architecture-design: examples/realtime-game-ts</title><style>:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e3e0d8;--accent:#1f5f8b;--code:#f1eee7}
+@media (prefers-color-scheme: dark){:root{--bg:#171716;--fg:#e8e6e1;--muted:#a19f98;--line:#33322f;--accent:#7cb4dd;--code:#242321}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex}
+nav{width:290px;flex:none;height:100vh;position:sticky;top:0;overflow:auto;padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}nav li.current a{font-weight:600;color:var(--fg)}main{flex:1;min-width:0;max-width:920px;padding:24px 40px 80px}
+a{color:var(--accent)}code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:.9em}pre{background:var(--code);padding:12px;overflow:auto;border-radius:6px}pre code{padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+blockquote{margin:0;padding:0 14px;border-left:3px solid var(--line);color:var(--muted)}footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:760px){body{display:block}nav{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}</style></head>
+<body><nav><p><a href="../../../../index.html">Baza wiedzy</a></p><h2>Proces</h2><ul><li><a href="../../../../process.html">Model procesu Software Factory</a></li><li><a href="../../../guides/paid-services.html">Płatne usługi: zgoda, limit kosztu i sekrety</a></li><li><a href="../../../process-requirements.html">Wymagania procesu</a></li><li><a href="../../../reference/file-naming-convention.html">Konwencja nazw plików</a></li><li><a href="../../../reference/process-testing.html">Testowanie procesu</a></li><li><a href="../../../reference/prototype-package-standard.html">Kanoniczny pakiet prototypu produktu</a></li><li><a href="../../../reference/test-strategy.html">Najszybszy test dający ten sam dowód</a></li><li><a href="../../../roles/principles.html">Zasady Tomasza</a></li><li><a href="../../../software-factory.html">Software Factory: nasza fabryka oprogramowania</a></li><li><a href="../../../telemetry.html">Model telemetrii Software Factory</a></li><li><a href="../../../terminology.html">Słownik pojęć procesu</a></li></ul><h2>Narzędzia i adaptery</h2><ul><li><a href="../../../guides/adapter-flutter.html">Adapter technologii: Flutter (macOS)</a></li><li><a href="../../../guides/adapter-python.html">Adapter technologii: Python (uv)</a></li><li><a href="../../../guides/adapter-typescript.html">Adapter technologii: TypeScript (React, Tauri)</a></li><li><a href="../../../guides/flutter-responsive-implementation.html">Standard responsywnej implementacji Flutter</a></li><li><a href="../../../reference/glossary.html">Pojęcia techniczne narzędzi procesu</a></li><li><a href="../../../reference/tools.html">Narzędzia procesu</a></li></ul><h2>Wiedza z branży</h2><ul><li><a href="../../../roles/guidance.html">Baza wiedzy Reprezentanta procesu</a></li><li><a href="../../../roles/guidance/evals.html">Evale agentów i instrukcji</a></li><li><a href="../../../roles/guidance/harness-agents.html">Harness, subagenci i kontekst</a></li><li><a href="../../../roles/guidance/openspec-sdd.html">OpenSpec i spec-driven development</a></li><li><a href="../../../roles/guidance/skills.html">Skille (Agent Skills, Claude Code)</a></li><li><a href="../../../roles/guidance/software-factory.html">Fabryka oprogramowania (software factory)</a></li><li><a href="../../../roles/guidance/task-decomposition.html">Dzielenie pracy dla agentów kodujących</a></li><li><a href="../../../roles/guidance/testing-oracle.html">Oracle testowy i szybkość testów</a></li></ul><h2>Onboarding</h2><ul><li><a href="../../../onboarding/executor.html">Onboarding Wykonawcy</a></li><li><a href="../../../onboarding/product-lead.html">Onboarding Lidera produktu</a></li></ul><h2>Skille</h2><ul><li><a href="../../acceptance-review.html">acceptance-review</a></li><li><a href="../../architecture-conformance-review.html">architecture-conformance-review</a></li><li><a href="../../change-design.html">change-design</a></li><li><a href="../../designer-prototype-collaboration.html">designer-prototype-collaboration</a></li><li><a href="../../knowledge-authoring.html">knowledge-authoring</a></li><li><a href="../../lead-fork.html">lead-fork</a></li><li><a href="../../leader-process-change-coordination.html">leader-process-change-coordination</a></li><li><a href="../../product-architecture-design.html">product-architecture-design</a></li><li><a href="../../product-publication.html">product-publication</a></li><li><a href="../../product-showcase.html">product-showcase</a></li><li><a href="../../product-start.html">product-start</a></li><li><a href="../../product-takeover.html">product-takeover</a></li><li><a href="../../prototype-design.html">prototype-design</a></li><li><a href="../../prototype-implementation-diff.html">prototype-implementation-diff</a></li><li><a href="../../python-project-environment.html">python-project-environment</a></li><li><a href="../../requirement-elicitation.html">requirement-elicitation</a></li><li><a href="../../requirement-specification.html">requirement-specification</a></li><li><a href="../../task-acceptance.html">task-acceptance</a></li><li><a href="../../task-authoring.html">task-authoring</a></li><li><a href="../../task-delegation.html">task-delegation</a></li><li><a href="../../task-execution.html">task-execution</a></li><li><a href="../../task-plan-review.html">task-plan-review</a></li><li><a href="../../task-planning.html">task-planning</a></li><li><a href="../../task-process-audit.html">task-process-audit</a></li><li><a href="../../user-communication.html">user-communication</a></li><li><a href="../../visual-capture-comparison.html">visual-capture-comparison</a></li></ul></nav><main><h1 id="przykład-zastosowania-metody-gra-czasu-rzeczywistego-syntetyczny">Przykład zastosowania metody: gra czasu rzeczywistego (syntetyczny)</h1>
+<p><strong>Spis treści</strong></p>
+<ul>
+<li><a href="#wej%C5%9Bcia">Wejścia</a></li>
+<li><a href="#1-natura-produktu-i-scenariusze-jako%C5%9Bci">1. Natura produktu i scenariusze jakości</a></li>
+<li><a href="#2-koncepcje-architektury-i-odrzucone-warianty">2. Koncepcje architektury i odrzucone warianty</a></li>
+<li><a href="#3-wsp%C3%B3lny-j%C4%99zyk">3. Wspólny język</a></li>
+<li><a href="#4-typy-domeny-z-przyk%C5%82adowymi-danymi">4. Typy domeny z przykładowymi danymi</a></li>
+<li><a href="#5-stan-i-jego-cykl-%C5%BCycia">5. Stan i jego cykl życia</a></li>
+<li><a href="#6-wej%C5%9Bcie-i-zdarzenia">6. Wejście i zdarzenia</a></li>
+<li><a href="#technologia-product-start-krok-3">Technologia (product-start, krok 3)</a></li>
+<li><a href="#7-komponenty-test-usuni%C4%99cia">7. Komponenty (test usunięcia)</a></li>
+<li><a href="#9-uk%C5%82ad-kodu">9. Układ kodu</a></li>
+<li><a href="#10-reprezentacja-komponent%C3%B3w-ecs-w-bitecs">10. Reprezentacja komponentów ECS w bitECS</a></li>
+<li><a href="#11-zale%C5%BCno%C5%9Bci-i-regu%C5%82a-sprawdzalna-narz%C4%99dziem">11. Zależności i reguła sprawdzalna narzędziem</a></li>
+<li><a href="#133-zmiana-ramy-tablica-wynik%C3%B3w-z-weryfikacj%C4%85">13.3 Zmiana ramy: tablica wyników z weryfikacją</a></li>
+<li><a href="#%C5%BAr%C3%B3d%C5%82a-sprawdzone-2026-10-27">Źródła (sprawdzone 2026-10-27)</a></li>
+<li><a href="#punkty-niezweryfikowane">Punkty niezweryfikowane</a></li>
+</ul>
+<p>Produkt wymyślony na potrzeby skilla, nie sprawdzony implementacją. <strong>Ta sama
+metoda</strong> co w przykładzie gry turowej (<a href="sumlands.html">sumlands.md</a>), ale inna natura produktu daje inne koncepcje: pętla
+gry, ECS i stały krok symulacji zamiast obserwowalnego magazynu sterowanego
+zdarzeniami. <code>[S…]</code> to źródła na końcu. Numery sekcji są numerami spisu
+treści skilla; pominięte są sekcje 8, 12, 14, 15 i podsekcje 13.1, 13.2, 13.4.</p>
+<h2 id="wejścia">Wejścia</h2>
+<ul>
+<li>Wymagania MVP (syntetyczne): <strong>Asteroid Drift</strong> — statek gracza na ekranie
+960×540 omija i rozbija asteroidy; duża asteroida rozpada się na dwie
+mniejsze; trzy życia; wynik za rozbite asteroidy; najlepszy wynik pamiętany
+na urządzeniu; platformy: przeglądarka, macOS, iOS i Android. Technologii
+jeszcze nie ma; wybór jest w bloku „Technologia” po sekcji 6.</li>
+</ul>
+<h2 id="1-natura-produktu-i-scenariusze-jakości">1. Natura produktu i scenariusze jakości</h2>
+<p><strong>Cechy napędzające</strong> (★ — trzy najważniejsze):</p>
+<ul>
+<li>★ <strong>Czas płynie bez gracza.</strong> Stan zmienia się w każdej klatce, także bez
+wejścia; cel pętli gry: „Decouple the progression of game time from user
+input and processor speed” [S1].</li>
+<li>★ <strong>Wiele jednorodnych obiektów naraz.</strong> Do 80 obiektów o wspólnych
+zachowaniach (ruch, kolizja, czas życia), złożonych z niezależnych aspektów [S4].</li>
+<li>★ <strong>Deterministyczny krok.</strong> To samo ziarno i te same wejścia na krokach
+dają ten sam stan. Zmienny krok czasu czyni grę „non-deterministic and
+unstable” [S1]; stały krok daje „exact reproducibility … given the same
+inputs” [S7].</li>
+<li><strong>Mało pojęć i reguł.</strong> Złożoność leży w czasie i liczbie obiektów, nie w
+regułach domeny — DDD z encjami i agregatami nie wnosi tu wartości.</li>
+<li><strong>Mało stanu trwałego</strong> (najlepszy wynik) i <strong>kilka platform</strong> (zależy od nich tylko jego zapis).</li>
+</ul>
+<p>Nieistotne: współbieżność, integracje, konta, dane wrażliwe (do zmiany z sekcji 13).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Kontekst</th>
+<th>Bodziec</th>
+<th>Reakcja</th>
+<th>Metryka</th>
+<th>Priorytet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>QA1</td>
+<td>80 obiektów, średni telefon z Androidem</td>
+<td>kolejne klatki ekranu 60 Hz albo 120 Hz</td>
+<td>płynny obraz; tempo gry niezależne od częstotliwości ekranu</td>
+<td>krok symulacji ≤ 2 ms p95; klatka ≤ 16,7 ms p95 przy 60 Hz; ten sam stan po 600 krokach przy 60 i 120 Hz</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>QA2</td>
+<td>trwa rozgrywka</td>
+<td>gracz dotyka przycisku ognia</td>
+<td>pocisk widoczny</td>
+<td>≤ 2 klatki od dotknięcia do obrazu z pociskiem</td>
+<td>średni</td>
+</tr>
+<tr>
+<td>QA3</td>
+<td>symulacja w testach</td>
+<td>zapisana rozgrywka (ziarno + wejścia, 5400 kroków = 90 s)</td>
+<td>ten sam stan końcowy, bez renderera i interfejsu</td>
+<td>100% identycznych skrótów stanu; przebieg &lt; 200 ms</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>QA4 (zmiana)</td>
+<td>autor gry</td>
+<td>nowy rodzaj obiektu (np. mina)</td>
+<td>nowe komponenty i system, nowa grafika</td>
+<td>0 zmian w pętli gry i w istniejących systemach</td>
+<td>średni</td>
+</tr>
+</tbody></table>
+<h2 id="2-koncepcje-architektury-i-odrzucone-warianty">2. Koncepcje architektury i odrzucone warianty</h2>
+<p><strong>W jednym zdaniu:</strong> <strong>symulacja ze stałym krokiem (fixed-step simulation)</strong>
+zbudowana jako <strong>ECS (Entity–Component–System)</strong>, napędzana przez <strong>pętlę gry
+(game loop)</strong> wołaną przez platformę, z <strong>rendererem tylko do odczytu</strong>
+interpolującym między dwoma ostatnimi stanami.</p>
+<pre><code> wejście gracza ─► próbnik sterowania ─► ShipControl (jedna wartość na krok)
+                                                 │
+ klatka platformy ─► pętla gry ── step(world, control) × n ─► SYMULACJA (ECS)
+                          │                                       │ SimEvent[] (wyjście kroku)
+                          └── draw(world, alpha) ─► renderer ◄────┤ (tylko odczyt)
+                                                   dźwięk, wynik ◄┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Koncepcja</th>
+<th>Pytanie</th>
+<th>Dlaczego (wymóg)</th>
+<th>Źródło</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>pętla gry: stały krok, zmienny render</td>
+<td>jak czas gry ma się do klatek ekranu</td>
+<td>QA1, QA3; „updates with a fixed time step, but it can drop rendering frames”</td>
+<td>[S1]</td>
+</tr>
+<tr>
+<td>akumulator z limitem kroków na klatkę</td>
+<td>co, gdy klatka trwa dłużej niż krok</td>
+<td>QA1: reszta czasu „is passed on to the next frame via the accumulator”; limit chroni przed „spiral of death”</td>
+<td>[S7]</td>
+</tr>
+<tr>
+<td>pętla należy do platformy</td>
+<td>kto woła pętlę</td>
+<td>„Use the platform&#39;s event loop: It&#39;s simple.”</td>
+<td>[S2]</td>
+</tr>
+<tr>
+<td>ECS</td>
+<td>jak modelować wiele obiektów o wspólnych zachowaniach</td>
+<td>QA1, QA4: nowy rodzaj obiektu = nowe komponenty i system</td>
+<td>[S6], [S4]</td>
+</tr>
+<tr>
+<td>interpolacja dwóch stanów (wariant Double Buffer)</td>
+<td>jak rysować płynnie między krokami</td>
+<td>QA1: „interpolate between the previous and current physics state”</td>
+<td>[S7], [S5]</td>
+</tr>
+<tr>
+<td>kolejka wejścia (Event Queue)</td>
+<td>jak asynchroniczne wejście trafia do kroku</td>
+<td>QA3: wejście należy do numeru kroku, nie do chwili zdarzenia</td>
+<td>[S3]</td>
+</tr>
+<tr>
+<td>Ports and Adapters (tylko najlepszy wynik)</td>
+<td>jak gra zapisuje na urządzeniu</td>
+<td>jedyny kontakt ze światem zależny od platformy</td>
+<td>[S15]</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Odrzucone</th>
+<th>Dlaczego nie</th>
+<th>Wrócić, gdy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>obserwowalny magazyn sterowany zdarzeniami (jak w przykładzie gry turowej)</td>
+<td>stan zmienia się co krok bez zdarzenia; zdarzenie na każdą zmianę pozycji to tysiące zdarzeń na sekundę</td>
+<td>stan zmienia się tylko po wejściu gracza (np. tryb turowy)</td>
+</tr>
+<tr>
+<td>magazyn zdarzeń (Event Sourcing)</td>
+<td>zapisuje „all changes to application state … as a sequence of events” [S8], a tu zmianą jest upływ czasu; do odtworzenia wystarcza ziarno i wejścia — „play back a replay of recorded inputs” [S9]</td>
+<td>stanu nie da się już wyliczyć z ziarna i wejść (np. zdarzenia od serwera w grze wieloosobowej)</td>
+</tr>
+<tr>
+<td>niezmienny stan</td>
+<td>80 obiektów × 60 kroków/s to stałe alokacje; niezmienność zastępuje reguła: stan zmienia tylko <code>step</code></td>
+<td>potrzebne migawki do cofania kroków (np. sieć z rollbackiem), a pomiar pokaże zapas w QA1</td>
+</tr>
+<tr>
+<td>obiekty z metodą <code>update()</code> (Update Method)</td>
+<td>przy wielu zachowaniach rozwiązaniem stały się komponenty [S17]; hierarchia klas łamie QA4</td>
+<td>zostanie kilka rodzajów obiektów bez wspólnych zachowań i QA4 przestanie obowiązywać</td>
+</tr>
+<tr>
+<td>zmienny krok czasu (<code>dt</code> z klatki)</td>
+<td>niedeterministyczny [S1] — łamie QA3 i QA1</td>
+<td>zniknie wymóg odtwarzalności (QA3): bez powtórek i weryfikacji wyników</td>
+</tr>
+</tbody></table>
+<h2 id="3-wspólny-język">3. Wspólny język</h2>
+<table>
+<thead>
+<tr>
+<th>Pojęcie</th>
+<th>W kodzie</th>
+<th>Znaczenie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>krok / klatka</td>
+<td><code>step</code> / —</td>
+<td>zmiana świata o stały czas 1/60 s, jedyny zegar gry / jeden obraz platformy, 0…n kroków na klatkę</td>
+</tr>
+<tr>
+<td>encja</td>
+<td><code>EntityId</code></td>
+<td>numer obiektu gry; sama nie ma danych</td>
+</tr>
+<tr>
+<td>komponent ECS</td>
+<td><code>Motion</code>, <code>Collider</code>, <code>Ship</code>, …</td>
+<td>jeden aspekt danych encji; <strong>nie</strong> komponent architektury z sekcji 7</td>
+</tr>
+<tr>
+<td>system</td>
+<td>funkcja <code>(world, control) =&gt; void</code></td>
+<td>zmienia komponenty encji, które je mają</td>
+</tr>
+<tr>
+<td>świat</td>
+<td><code>SimWorld</code></td>
+<td>encje, komponenty i kontekst rozgrywki</td>
+</tr>
+<tr>
+<td>sterowanie / zapis rozgrywki</td>
+<td><code>ShipControl</code> / <code>RunRecord</code></td>
+<td>wejście na jeden krok / ziarno i sterowania kolejnych kroków</td>
+</tr>
+<tr>
+<td>zdarzenie wyjściowe</td>
+<td><code>SimEvent</code></td>
+<td>fakt z kroku dla elementów poza symulacją</td>
+</tr>
+<tr>
+<td>alpha</td>
+<td><code>alpha</code></td>
+<td>część kroku (0..1) do interpolacji obrazu</td>
+</tr>
+</tbody></table>
+<h2 id="4-typy-domeny-z-przykładowymi-danymi">4. Typy domeny z przykładowymi danymi</h2>
+<p>Notacja TypeScript jako zapis neutralny, nie wybór technologii. Encja to
+numer, komponenty to dane przypisane do numeru, systemy to funkcje na świecie
+[S6]; reprezentacja w bibliotece ECS jest w sekcji 10.</p>
+<pre><code class="language-ts">type EntityId = number;
+interface Vector   { x: number; y: number }
+interface Motion   { position: Vector; previousPosition: Vector; velocity: Vector } // px w świecie 960×540; velocity w px na krok
+interface Collider { radius: number }
+interface Ship     { heading: number }      // kąt w radianach, 0 = w prawo
+interface Asteroid { size: 1 | 2 | 3 }      // 3 rozpada się na dwie 2, 2 na dwie 1
+interface Bullet   { stepsLeft: number }    // czas życia w krokach
+interface SimContext {
+  step: number; rngState: number;  // numer kroku — jedyny zegar; stan PRNG z ziarna — jedyne źródło losowości
+  score: number; lives: number; status: &#39;running&#39; | &#39;over&#39;;
+  events: SimEvent[];              // zdarzenia wyjściowe bieżącego kroku
+}
+interface SimWorld {
+  context: SimContext;
+  motion: Map&lt;EntityId, Motion&gt;; collider: Map&lt;EntityId, Collider&gt;; ship: Map&lt;EntityId, Ship&gt;;
+  asteroid: Map&lt;EntityId, Asteroid&gt;; bullet: Map&lt;EntityId, Bullet&gt;;
+}
+interface ShipControl { readonly turn: -1 | 0 | 1; readonly thrust: boolean; readonly fire: boolean }
+interface RunRecord   { readonly seed: number; readonly controls: readonly ShipControl[] } // controls[k] = krok k
+type SimEvent =
+  | { readonly type: &#39;AsteroidDestroyed&#39;; readonly size: 1 | 2 | 3; readonly x: number; readonly y: number }
+  | { readonly type: &#39;ShipHit&#39;; readonly livesLeft: number }
+  | { readonly type: &#39;RunEnded&#39;; readonly score: number; readonly step: number };
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Encja (krok 1200)</th>
+<th>Komponenty</th>
+<th>Wartości</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>Ship</code>, <code>Motion</code>, <code>Collider</code></td>
+<td>heading 0, (480, 270), (0.5, 0), r 12</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>Asteroid</code>, <code>Motion</code>, <code>Collider</code></td>
+<td>size 3, (100, 40), (1.5, 0.75), r 36</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>Bullet</code>, <code>Motion</code>, <code>Collider</code></td>
+<td>stepsLeft 31, (510, 270), (8, 0), r 2</td>
+</tr>
+</tbody></table>
+<p>Kontekst: <code>{ step: 1200, rngState: 2891336453, score: 140, lives: 2, status: &#39;running&#39;, events: [] }</code>.</p>
+<p><strong>Systemy w ustalonej kolejności</strong> (część determinizmu): <code>savePreviousPositions</code>,
+<code>applyControl</code>, <code>fireBullets</code>, <code>move</code>, <code>wrapAroundEdges</code>, <code>resolveCollisions</code>,
+<code>expireBullets</code>, <code>spawnWaves</code>, <code>checkRunEnd</code>. Przypadek brzegowy:
+<code>wrapAroundEdges</code> przy przejściu przez krawędź ustawia też <code>previousPosition</code>
+na nową pozycję — inaczej interpolacja narysowałaby obiekt lecący przez ekran.</p>
+<h2 id="5-stan-i-jego-cykl-życia">5. Stan i jego cykl życia</h2>
+<table>
+<thead>
+<tr>
+<th>Stan</th>
+<th>Właściciel</th>
+<th>Trwałość</th>
+<th>Po restarcie / przejściu w tło</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>świat (<code>SimWorld</code>)</td>
+<td>symulacja; zmienia go tylko <code>step</code></td>
+<td>pamięć, jedna rozgrywka</td>
+<td>restart: nowa rozgrywka; tło: pauza (pętla wstrzymana)</td>
+</tr>
+<tr>
+<td>akumulator, czas poprzedniej klatki</td>
+<td>pętla gry</td>
+<td>pamięć</td>
+<td>po powrocie z tła czas klatki zerowany, żeby nie nadrabiać pauzy</td>
+</tr>
+<tr>
+<td><code>RunRecord</code></td>
+<td>próbnik sterowania</td>
+<td>pamięć, jedna rozgrywka</td>
+<td>odrzucany (w sekcji 13 wysyłany do weryfikacji)</td>
+</tr>
+<tr>
+<td>obiekty graficzne</td>
+<td>renderer</td>
+<td>pamięć</td>
+<td>odtwarzane ze świata; nie są stanem gry</td>
+</tr>
+<tr>
+<td>najlepszy wynik</td>
+<td>obserwator najlepszego wyniku przez port zapisu</td>
+<td>trwały</td>
+<td>wczytany w punkcie startowym; uszkodzony → 0</td>
+</tr>
+<tr>
+<td>status zapisu najlepszego wyniku (<code>lastSaveFailed</code>)</td>
+<td><code>BestScoreKeeper</code></td>
+<td>pamięć</td>
+<td><code>lastSaveFailed: false</code>; niezapisany wynik przepada po zamknięciu aplikacji</td>
+</tr>
+<tr>
+<td>czy wystąpił błąd programisty</td>
+<td>globalna obsługa błędów</td>
+<td>pamięć</td>
+<td><code>false</code> — ponowne uruchomienie to nowy start</td>
+</tr>
+</tbody></table>
+<p><strong>Wersjonowanie zapisu najlepszego wyniku:</strong> format <code>{ &quot;version&quot;: 1, &quot;bestScore&quot;: 140 }</code>.
+Wersję sprawdza <code>BestScoreKeeper</code>, nie adapter, więc zasada jest jedna na
+wszystkich platformach: starsza wersja → migracja do bieżącej; uszkodzony → 0
+i nadpisanie przy pierwszym zapisie; nieznana nowsza (po cofnięciu aplikacji)
+→ 0 bez zapisu, żeby nie zniszczyć danych nowszej wersji. Nowe pole bez zmiany
+znaczenia nie podnosi wersji. Stan renderera nie wraca do symulacji. Współbieżność: nie
+dotyczy (jeden gracz).</p>
+<h2 id="6-wejście-i-zdarzenia">6. Wejście i zdarzenia</h2>
+<ul>
+<li><strong>Wejście.</strong> Próbnik sterowania składa wejście w <code>ShipControl</code>; pętla
+pobiera jedną wartość na krok (Event Queue: „Decouple when a message or event
+is sent from when it is processed” [S3]), więc <code>controls[step]</code> w pełni
+opisuje rozgrywkę (QA3).</li>
+<li><strong>Zdarzenia wyjściowe.</strong> System dopisuje <code>SimEvent</code> do <code>world.context.events</code>;
+odbiorcy czytają je po kroku. Zdarzenie jest <strong>skutkiem</strong> kroku, nie
+przyczyną zmiany stanu — odwrotnie niż w przykładzie gry turowej.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Zdarzenie</th>
+<th>Kto wytwarza</th>
+<th>Kto reaguje</th>
+<th>Błąd → punkt powrotu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>AsteroidDestroyed</code></td>
+<td>system <code>resolveCollisions</code></td>
+<td>renderer (wybuch w <code>x</code>, <code>y</code>), dźwięk</td>
+<td>dźwięk niedostępny (np. przed pierwszym dotknięciem) → odbiorca pomija efekt; gra trwa</td>
+</tr>
+<tr>
+<td><code>ShipHit</code></td>
+<td>system <code>resolveCollisions</code></td>
+<td>renderer (efekt trafienia, liczba żyć), dźwięk</td>
+<td>jak wyżej; liczba żyć jest w świecie, więc obraz jest poprawny w następnej klatce</td>
+</tr>
+<tr>
+<td><code>RunEnded</code></td>
+<td>system <code>checkRunEnd</code></td>
+<td>obserwator najlepszego wyniku (zapis przez port, gdy <code>score</code> większy), renderer (ekran końca), pętla gry (przestaje wołać <code>step</code>)</td>
+<td>nieudany <code>save</code> (błąd środowiska) → wynik zostaje w pamięci <code>BestScoreKeeper</code>, a jego status ma <code>lastSaveFailed: true</code>; ekran końca pokazuje wynik i komunikat „Nie udało się zapisać rekordu” z przyciskiem „Spróbuj ponownie”; pętla nie czeka na zapis</td>
+</tr>
+</tbody></table>
+<p>Nieudanego zapisu <code>BestScoreKeeper</code> nie ponawia sam: bez zmiany warunków
+ponowienie da ten sam wynik, a gracz, który wie o porażce, decyduje, czy
+spróbować ponownie. Nowy, lepszy wynik z kolejnej rozgrywki zapisuje się jak
+zawsze — to nowe dane, nie ponowienie. Niedostępny dźwięk to też błąd
+środowiska, obsłużony przez odbiorcę (pomija efekt). Błąd programisty w
+odbiorcy (nieprzewidziany wyjątek) odbiorca przepuszcza do jednej globalnej
+obsługi błędów, która zatrzymuje pętlę i pokazuje komunikat z ponownym
+uruchomieniem.</p>
+<h2 id="technologia-product-start-krok-3">Technologia (product-start, krok 3)</h2>
+<p>Podejście: technologie web w natywnej powłoce; w nim jedno narzędzie na rolę.</p>
+<table>
+<thead>
+<tr>
+<th>Kryterium</th>
+<th>Wybór i uzasadnienie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>jedna baza kodu</td>
+<td>TypeScript w przeglądarce, <strong>Tauri 2</strong> jako powłoka dla macOS, iOS i Androida; ta sama aplikacja web wdrożona statycznie [S16]</td>
+</tr>
+<tr>
+<td>generowanie przez AI</td>
+<td>TypeScript: popularny język z typami</td>
+</tr>
+<tr>
+<td>dojrzałe narzędzia</td>
+<td>Vitest dla symulacji w Node [S21], dependency-cruiser dla reguł zależności [S19], <code>tsconfig</code> ograniczający typy środowiska [S20]</td>
+</tr>
+<tr>
+<td>jedno rozwiązanie na podejście</td>
+<td><strong>renderer: PixiJS 8</strong> — „an advanced, open-source 2D rendering engine” [S11]; tylko rysuje, nie narzuca pętli ani fizyki, więc symulacja zostaje osobnym pakietem (QA3); własna pętla przez <code>init({ autoStart: false })</code> i ręczne <code>app.render()</code> [S12]. <strong>ECS: bitECS 0.4</strong> (wydanie 2025-12, repozytorium aktywne w 2026) — „Flexible, minimal, data-oriented ECS library for Typescript” [S13]; komponenty jako tablice (SoA), systemy jako funkcje [S14]. <strong>Fizyka: bez silnika</strong> — <code>position += velocity</code> na krok, kolizje okrąg–okrąg; ~3200 par na krok powinno zmieścić się w QA1 bez podziału przestrzeni (do potwierdzenia pomiarem)</td>
+</tr>
+</tbody></table>
+<h2 id="7-komponenty-test-usunięcia">7. Komponenty (test usunięcia)</h2>
+<table>
+<thead>
+<tr>
+<th>Komponent</th>
+<th>Odpowiedzialność</th>
+<th>Test usunięcia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>packages/sim</code> (<code>step</code>, systemy, komponenty ECS)</td>
+<td>ruch, kolizje, wynik, losowość z ziarna</td>
+<td>reguły trafiłyby do renderera, a test rozgrywki wymagałby przeglądarki (QA3)</td>
+</tr>
+<tr>
+<td><code>GameLoop</code></td>
+<td>akumulator, limit kroków, pauza w tle, alpha</td>
+<td>tempo gry zależałoby od częstotliwości ekranu (QA1)</td>
+</tr>
+<tr>
+<td><code>PointerControlSampler</code></td>
+<td>Pointer Events → <code>ShipControl</code> na krok; <code>RunRecord</code></td>
+<td>systemy czytałyby DOM, rozgrywki nie dałoby się odtworzyć (QA3)</td>
+</tr>
+<tr>
+<td><code>PixiRenderer</code> / <code>SoundPlayer</code></td>
+<td>sprite&#39;y, interpolacja, efekty / dźwięki z <code>SimEvent</code></td>
+<td>symulacja musiałaby znać sprite&#39;y i dźwięk — zakazane w sekcji 11</td>
+</tr>
+<tr>
+<td><code>BestScoreKeeper</code> + port <code>BestScoreStorage</code> (<code>load</code>, <code>save</code>)</td>
+<td>najlepszy wynik po <code>RunEnded</code>; magazyn statusu zapisu (<code>getStatus</code>, <code>subscribe</code>) obserwowany przez ekran końca; <code>retrySave()</code> woła ekran końca po „Spróbuj ponownie”</td>
+<td>zapis zależny od platformy trafiłby do symulacji</td>
+</tr>
+<tr>
+<td>globalna obsługa błędów <code>UnexpectedErrorStore</code></td>
+<td>jedyne miejsce obsługi błędu programisty: wpis w logu, zatrzymanie pętli, komunikat z ponownym uruchomieniem</td>
+<td>każdy odbiorca i system wybierałby własny punkt powrotu po błędzie kodu</td>
+</tr>
+<tr>
+<td>punkt startowy <code>main.ts</code></td>
+<td>tworzy świat, renderer, sampler, odbiorców, adapter, globalną obsługę błędów (wpiętą w zdarzenia błędów okna) i pętlę</td>
+<td>komponenty tworzyłyby się nawzajem</td>
+</tr>
+</tbody></table>
+<p>Mechanizmy platformy: pętlą jest <code>requestAnimationFrame</code>, wstrzymywany w tle
+[S10]; powrót z tła sygnalizuje <code>visibilitychange</code> [S26]; Pointer Events dają
+jeden model myszy i dotyku [S18].</p>
+<p><strong>Interfejs <code>step</code> w kontekście</strong> (<code>packages/sim/src/step.ts</code>):</p>
+<pre><code class="language-ts">export const STEP_SECONDS = 1 / 60;
+export function createWorld(seed: number): SimWorld;               // świat przed krokiem 0
+export function step(world: SimWorld, control: ShipControl): void; // zmienia world w miejscu
+</code></pre>
+<ul>
+<li>Niezmienniki: <code>context.step</code> rośnie o 1; <code>context.events</code> ma tylko zdarzenia
+tego kroku; systemy w kolejności z sekcji 4; ten sam świat i sterowanie →
+ten sam wynik. Tryby błędów: nie rzuca wyjątków, nie czyta zegara, DOM ani
+<code>Math.random</code>; przy <code>status: &#39;over&#39;</code> nie zmienia świata.</li>
+<li>Kto woła: <code>GameLoop</code> (do <code>MAX_STEPS_PER_FRAME</code> razy na klatkę) i test
+odtworzenia w Node (QA3); w sekcji 13 także Worker.</li>
+</ul>
+<pre><code class="language-ts">// apps/game/src/loop.ts (fragment)
+const MAX_STEPS_PER_FRAME = 5; // limit przeciw spirali śmierci [S7]
+function frame(now: DOMHighResTimeStamp): void {
+  if (previousTime !== null) accumulator += Math.min((now - previousTime) / 1000, MAX_STEPS_PER_FRAME * STEP_SECONDS);
+  previousTime = now;
+  while (accumulator &gt;= STEP_SECONDS &amp;&amp; world.context.status === &#39;running&#39;) {
+    step(world, sampler.next(world.context.step));
+    for (const listener of eventListeners) listener.consume(world.context.events); // renderer, dźwięk, wynik
+    accumulator -= STEP_SECONDS;
+  }
+  renderer.draw(world, accumulator / STEP_SECONDS); // alpha 0..1: interpolacja [S7]
+  frameHandle = requestAnimationFrame(frame);
+}
+</code></pre>
+<h2 id="9-układ-kodu">9. Układ kodu</h2>
+<p><code>packages/sim/</code> (czysty TypeScript, <code>test/</code> z zapisanymi rozgrywkami);
+<code>apps/game/src/{main.ts, loop.ts, input/, render/, sound/, best-score/}</code>; <code>apps/game/src-tauri/</code>.</p>
+<h2 id="10-reprezentacja-komponentów-ecs-w-bitecs">10. Reprezentacja komponentów ECS w bitECS</h2>
+<p>W bitECS 0.4 komponent to tablice indeksowane numerem encji (SoA) [S14];
+<code>Motion</code> rozpada się na <code>Position</code>, <code>PreviousPosition</code> i <code>Velocity</code>, a
+<code>SimWorld</code> to kontekst świata bitECS z polami <code>SimContext</code>.</p>
+<pre><code class="language-ts">// packages/sim/src/components.ts (pozostałe komponenty analogicznie)
+export const Position = { x: [] as number[], y: [] as number[] }; // px w świecie 960×540
+export const Ship = { heading: [] as number[] };                  // kąt w radianach (sekcja 4)
+</code></pre>
+<h2 id="11-zależności-i-reguła-sprawdzalna-narzędziem">11. Zależności i reguła sprawdzalna narzędziem</h2>
+<p><strong>Reguła: symulacja nie importuje renderera ani aplikacji.</strong> Wynika z QA3 i z
+zasady, że renderer tylko czyta świat. Sprawdza ją dependency-cruiser; reguła
+to warunki <code>from</code> i <code>to</code> [S19]:</p>
+<pre><code class="language-js">// .dependency-cruiser.cjs (fragment)
+forbidden: [{ name: &#39;sim-not-to-renderer&#39;, severity: &#39;error&#39;,
+  from: { path: &#39;^packages/sim&#39; }, to: { path: &#39;^(apps/|node_modules/pixi\\.js)&#39; } }],
+</code></pre>
+<p>Kompilator pilnuje tej samej granicy: <code>packages/sim/tsconfig.json</code> ma <code>&quot;lib&quot;: [&quot;ES2022&quot;]</code> i <code>&quot;types&quot;: []</code>, więc typy przeglądarki (<code>document</code>, <code>window</code>,
+<code>requestAnimationFrame</code>) nie istnieją [S20]; Vitest działa domyślnie w <code>node</code> [S21].</p>
+<p><strong>Naruszenie:</strong> <code>resolveCollisions</code> importuje <code>Sprite</code> z <code>pixi.js</code>, żeby od
+razu pokazać wybuch. <strong>Co zgłosi narzędzie:</strong> dependency-cruiser kończy się
+błędem reguły <code>sim-not-to-renderer</code> z parą <em>z</em> → <em>do</em> (plik systemu w
+<code>packages/sim/</code> → moduł <code>pixi.js</code>); <code>tsc</code> dla <code>packages/sim</code> nie znajdzie
+typów DOM, gdy kod sięgnie po <code>document</code>. <strong>Poprawnie:</strong> <code>SimEvent</code>
+<code>AsteroidDestroyed</code>, który renderer czyta po kroku.</p>
+<h2 id="133-zmiana-ramy-tablica-wyników-z-weryfikacją">13.3 Zmiana ramy: tablica wyników z weryfikacją</h2>
+<p><strong>Prośba:</strong> globalna tablica wyników (poza MVP). <strong>Łańcuch:</strong> wymóg — wynik
+wiarygodny → rozumowanie — determinizm pozwala serwerowi <strong>odtworzyć</strong>
+rozgrywkę zamiast ufać wynikowi → wzorzec — odtworzenie <code>RunRecord</code> tą samą
+symulacją na serwerze → przykład — punkty 2–5.</p>
+<ol>
+<li><strong>Klasyfikacja: zmiana ramy</strong> — nowa jednostka wdrożenia (serwer
+weryfikujący) i nowy scenariusz <strong>QA5</strong>: rozgrywka nagrana na iOS daje w
+weryfikacji serwera ten sam wynik w 100% przypadków testowych. Powód:
+determinizm „w tym samym silniku” przestaje wystarczać. Worker działa na V8
+[S23], a Tauri na macOS i iOS używa WebKit (WKWebView) [S16]. <code>Math.sin</code>,
+<code>Math.cos</code>, <code>Math.atan2</code> są przybliżone — „some latitude is allowed in the
+choice of approximation algorithms” [S24]; <code>Math.sqrt</code> i arytmetyka są
+określone dokładnie, <code>Math.random</code> zależy od implementacji [S24]; ten sam
+problem opisuje Fiedler [S9]. Najpierw procedura „Zmiana istniejącej ramy”
+(nowy scenariusz, nowe zakazy w sekcji 11) i zgoda Tomasza, potem projekt.</li>
+<li><strong>Domena przed i po.</strong><pre><code class="language-ts">// przed: Ship { heading: number } — kąt w radianach, np. { heading: 1.5708 }
+// po:    Ship { heading: number } — indeks 0..63 w DIRECTIONS, np. { heading: 16 }
+export const DIRECTIONS: readonly Vector[] = [/* 64 wektory zapisane jako stałe */];
+interface ScoreSubmission extends RunRecord { readonly claimedScore: number; readonly simVersion: string }
+const submission: ScoreSubmission = { seed: 42, controls: [{ turn: 0, thrust: true, fire: false } /* … 5400 */],
+  claimedScore: 140, simVersion: &#39;1.0.0&#39; };
+</code></pre>
+<code>heading</code> czytają trzy miejsca: <code>applyControl</code> (obrót <code>(heading + turn) &amp; 63</code>,
+ciąg wzdłuż <code>DIRECTIONS[heading]</code>), <code>fireBullets</code> (prędkość pocisku wzdłuż
+<code>DIRECTIONS[heading]</code> zamiast <code>cos</code>/<code>sin</code> kąta) i renderer (obrót sprite&#39;a
+z indeksu). Pozostałe systemy bez zmian.</li>
+<li><strong>Zdarzenia i przepływ.</strong> <code>RunEnded</code> dostaje nowego odbiorcę:
+<code>LeaderboardSubmitter</code> składa <code>ScoreSubmission</code> z <code>RunRecord</code> i wysyła ją
+portem <code>LeaderboardClient</code>. Worker wykonuje <code>createWorld(seed)</code> i <code>step</code>
+dla każdego elementu <code>controls</code>, porównuje wynik z <code>claimedScore</code> i dopiero
+przy zgodności zapisuje wiersz w D1 („managed, serverless database with
+SQLite&#39;s SQL semantics” [S22]). Punkt powrotu przy odrzuceniu: wynik
+zostaje tylko lokalnym najlepszym wynikiem.</li>
+<li><strong>Pliki i interfejsy.</strong> <code>packages/sim/src/directions.ts</code> (<code>DIRECTIONS</code>);
+zmienione systemy <code>applyControl</code> i <code>fireBullets</code> w <code>packages/sim</code>;
+<code>apps/game/src/render/</code> — <code>sprite.rotation = heading * (2 * Math.PI / 64)</code>
+(trygonometria poza symulacją nie dotyka determinizmu);
+<code>apps/game/src/leaderboard/leaderboard-client.ts</code> — port
+<code>LeaderboardClient { submit(submission: ScoreSubmission): Promise&lt;&#39;accepted&#39; | &#39;rejected&#39;&gt; }</code>;
+<code>apps/leaderboard-worker/src/index.ts</code> — Worker importujący <code>packages/sim</code>,
+możliwe tylko dlatego, że reguła z sekcji 11 trzyma symulację bez DOM i
+renderera. Nowe zakazy w <code>packages/sim</code>: z operacji liczbowych dozwolone
+tylko <code>+ - * /</code> i <code>Math.sqrt</code> (określone dokładnie [S24]) oraz operacje
+całkowite na indeksach i licznikach — <code>&amp;</code>, <code>%</code>, <code>Math.floor</code> (np. obrót
+<code>(heading + turn) &amp; 63</code>); pozostałe właściwości <code>Math</code> i operator <code>**</code>
+zakazane; losowość tylko z PRNG z ziarna. Lint w <code>packages/sim</code> dopasowany
+do tej listy: <code>no-restricted-syntax</code> z selektorami
+<code>MemberExpression[object.name=&#39;Math&#39;][property.name!=/^(sqrt|floor)$/]</code>
+(wszystko z <code>Math</code> poza <code>sqrt</code> i <code>floor</code>, w tym <code>sin</code>, <code>cos</code>, <code>atan2</code>,
+<code>random</code>) i <code>BinaryExpression[operator=&#39;**&#39;]</code>.</li>
+<li><strong>Testy.</strong> QA5: ta sama nagrana rozgrywka w Node (V8) i w WebKit daje ten
+sam skrót stanu. <code>fireBullets</code>: przy <code>heading</code> 16 pocisk dostaje prędkość
+wzdłuż <code>DIRECTIONS[16]</code>; <code>applyControl</code>: <code>turn</code> −1 przy <code>heading</code> 0 daje<ol start="63">
+<li>Renderer: <code>heading</code> 16 → <code>sprite.rotation</code> = π/2. Worker: zawyżony <code>claimedScore</code> → <code>&#39;rejected&#39;</code>, bez
+wiersza w D1. Pomiar: Workers Free ma 10 ms CPU na żądanie, Paid 5 min
+[S25]; odtworzenie 5400 kroków × 80 obiektów zmierzyć przed wyborem planu.
+Bez zmian: pętla gry, kolejność systemów.</li>
+</ol>
+</li>
+</ol>
+<h2 id="źródła-sprawdzone-2026-10-27">Źródła (sprawdzone 2026-10-27)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Źródło</th>
+<th>Sekcja</th>
+<th>Cytat (≤ 15 słów)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S1</td>
+<td>R. Nystrom, „Game Programming Patterns”, <a href="https://gameprogrammingpatterns.com/game-loop.html">https://gameprogrammingpatterns.com/game-loop.html</a></td>
+<td>Intent; Motivation; Design Decisions › How do you control gameplay speed?</td>
+<td>„Decouple the progression of game time from user input and processor speed.”</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>jw., Game Loop</td>
+<td>Design Decisions › Do you own the game loop, or does the platform?</td>
+<td>„Use the platform&#39;s event loop: It&#39;s simple.”</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>R. Nystrom, <a href="https://gameprogrammingpatterns.com/event-queue.html">https://gameprogrammingpatterns.com/event-queue.html</a></td>
+<td>Intent</td>
+<td>„Decouple when a message or event is sent from when it is processed.”</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>R. Nystrom, <a href="https://gameprogrammingpatterns.com/component.html">https://gameprogrammingpatterns.com/component.html</a></td>
+<td>Intent</td>
+<td>„Allow a single entity to span multiple domains without coupling the domains to each other.”</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>R. Nystrom, <a href="https://gameprogrammingpatterns.com/double-buffer.html">https://gameprogrammingpatterns.com/double-buffer.html</a></td>
+<td>Intent</td>
+<td>„Cause a series of sequential operations to appear instantaneous or simultaneous.”</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>Bevy, <a href="https://bevy.org/learn/quick-start/getting-started/ecs/">https://bevy.org/learn/quick-start/getting-started/ecs/</a></td>
+<td>ECS</td>
+<td>„ECS is a software pattern that involves breaking your program up into Entities, Components, and Systems.” (definicja wzorca; Bevy to Rust, implementacją w TS jest S13)</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>G. Fiedler, „Fix Your Timestep!”, <a href="https://gafferongames.com/post/fix_your_timestep/">https://gafferongames.com/post/fix_your_timestep/</a></td>
+<td>Semi-fixed timestep; Free the physics; The final touch</td>
+<td>„interpolate between the previous and current physics state”</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>M. Fowler, „Event Sourcing”, <a href="https://martinfowler.com/eaaDev/EventSourcing.html">https://martinfowler.com/eaaDev/EventSourcing.html</a></td>
+<td>wstęp</td>
+<td>„all changes to application state are stored as a sequence of events”</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>G. Fiedler, „Floating Point Determinism”, <a href="https://gafferongames.com/post/floating_point_determinism/">https://gafferongames.com/post/floating_point_determinism/</a></td>
+<td>Introduction</td>
+<td>„play back a replay of recorded inputs on the same machine”</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>MDN, <code>Window.requestAnimationFrame()</code>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame">https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame</a></td>
+<td>opis metody</td>
+<td>„paused in most browsers when running in background tabs”</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>PixiJS, <a href="https://pixijs.com/8.x/guides/getting-started/intro">https://pixijs.com/8.x/guides/getting-started/intro</a></td>
+<td>What Is PixiJS?</td>
+<td>„an advanced, open-source 2D rendering engine”</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>PixiJS API, <a href="https://pixijs.download/release/docs/app.Application.html">https://pixijs.download/release/docs/app.Application.html</a></td>
+<td><code>render()</code></td>
+<td>„Custom rendering loop (if TickerPlugin is disabled)”</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>bitECS README, <a href="https://github.com/NateTheGreatt/bitECS">https://github.com/NateTheGreatt/bitECS</a></td>
+<td>nagłówek</td>
+<td>„Flexible, minimal, data-oriented ECS library for Typescript.”</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>bitECS, <a href="https://github.com/NateTheGreatt/bitECS/blob/main/docs/Intro.md">https://github.com/NateTheGreatt/bitECS/blob/main/docs/Intro.md</a></td>
+<td>Introduction</td>
+<td>„Implement systems as a series of functions (function pipeline).”</td>
+</tr>
+<tr>
+<td>S15</td>
+<td>A. Cockburn, „Hexagonal Architecture”, <a href="https://alistair.cockburn.us/hexagonal-architecture">https://alistair.cockburn.us/hexagonal-architecture</a></td>
+<td>Intent</td>
+<td>„Allow an application to equally be driven by users, programs, automated test”</td>
+</tr>
+<tr>
+<td>S16</td>
+<td>Tauri 2, <a href="https://v2.tauri.app/">https://v2.tauri.app/</a> oraz <a href="https://v2.tauri.app/reference/webview-versions/">https://v2.tauri.app/reference/webview-versions/</a></td>
+<td>Cross Platform; WebKit (macOS, iOS, &amp; Linux)</td>
+<td>„Build your app for Linux, macOS, Windows, Android and iOS”</td>
+</tr>
+<tr>
+<td>S17</td>
+<td>R. Nystrom, <a href="https://gameprogrammingpatterns.com/update-method.html">https://gameprogrammingpatterns.com/update-method.html</a></td>
+<td>Motivation; When to Use It</td>
+<td>„the solution that emerged was the Component pattern”</td>
+</tr>
+<tr>
+<td>S18</td>
+<td>MDN, Pointer events, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events">https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events</a></td>
+<td>wstęp</td>
+<td>„The pointer is a hardware-agnostic device”</td>
+</tr>
+<tr>
+<td>S19</td>
+<td>dependency-cruiser, rules reference, <a href="https://github.com/sverweij/dependency-cruiser/blob/main/doc/rules-reference.md">https://github.com/sverweij/dependency-cruiser/blob/main/doc/rules-reference.md</a></td>
+<td>The structure of an individual rule</td>
+<td>„A rule consists at least of a from and a to attribute”</td>
+</tr>
+<tr>
+<td>S20</td>
+<td>TypeScript, TSConfig <code>lib</code>, <a href="https://www.typescriptlang.org/tsconfig/lib.html">https://www.typescriptlang.org/tsconfig/lib.html</a></td>
+<td>lib</td>
+<td>„type definitions for things found in browser environments (like document)”</td>
+</tr>
+<tr>
+<td>S21</td>
+<td>Vitest, Test Environment, <a href="https://vitest.dev/guide/environment">https://vitest.dev/guide/environment</a></td>
+<td>Test Environment</td>
+<td>„node is default environment”</td>
+</tr>
+<tr>
+<td>S22</td>
+<td>Cloudflare D1, <a href="https://developers.cloudflare.com/d1/">https://developers.cloudflare.com/d1/</a></td>
+<td>Overview</td>
+<td>„managed, serverless database with SQLite&#39;s SQL semantics”</td>
+</tr>
+<tr>
+<td>S23</td>
+<td>Cloudflare Workers, How Workers works, <a href="https://developers.cloudflare.com/workers/reference/how-workers-works/">https://developers.cloudflare.com/workers/reference/how-workers-works/</a></td>
+<td>wstęp</td>
+<td>„the Workers runtime uses the V8 engine”</td>
+</tr>
+<tr>
+<td>S24</td>
+<td>ECMA-262, <a href="https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-function-properties-of-the-math-object">https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-function-properties-of-the-math-object</a></td>
+<td>21.3.2 (Note); 21.3.2.28 Math.random; 21.3.2.33 Math.sqrt</td>
+<td>„some latitude is allowed in the choice of approximation algorithms”</td>
+</tr>
+<tr>
+<td>S25</td>
+<td>Cloudflare Workers, Limits, <a href="https://developers.cloudflare.com/workers/platform/limits/">https://developers.cloudflare.com/workers/platform/limits/</a></td>
+<td>Account plan limits › CPU time</td>
+<td>tabela: CPU time „10 ms” (Free), „5 min” (Paid)</td>
+</tr>
+<tr>
+<td>S26</td>
+<td>MDN, Page Visibility API, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API">https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API</a></td>
+<td>Concepts and usage</td>
+<td>„the API sends a visibilitychange event”</td>
+</tr>
+</tbody></table>
+<h2 id="punkty-niezweryfikowane">Punkty niezweryfikowane</h2>
+<ul>
+<li>Kolizje okrąg–okrąg bez podziału przestrzeni (~3200 par na krok) w QA1 i
+odtworzenie 5400 kroków w limicie CPU Workers — do potwierdzenia pomiarem.</li>
+<li>PRNG z ziarna i tablica <code>DIRECTIONS</code> (64 wektory) to decyzje
+implementacyjne bez cytowanego źródła.</li>
+<li>Dokładność <code>&amp;</code>, <code>%</code> i <code>Math.floor</code> na wartościach całkowitych w V8 i
+WebKit: wniosek, nie sprawdzony w ECMA-262 (S24 cytuje tylko notę o
+przybliżeniach, <code>Math.random</code> i <code>Math.sqrt</code>); selektory
+<code>no-restricted-syntax</code> z 13.3 nie były uruchomione.</li>
+<li>Sygnatury bitECS 0.4 sprawdzone tylko w README i Intro.md; kod jest
+ilustracyjny. Komunikat dependency-cruiser z sekcji 11 opisany ogólnie, nie
+skopiowany z uruchomienia.</li>
+<li>Liczby i priorytety w scenariuszach jakości są przykładowe.</li>
+</ul>
+<footer>Widok tylko do odczytu, wygenerowany z <code>.claude/skills/product-architecture-design/examples/realtime-game-ts.md</code> komendą <code>knowledge/cli docs html</code>; zmiany robi się w źródle.</footer></main></body></html>
