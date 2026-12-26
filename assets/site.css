@@ -116,6 +116,7 @@ h1, h2, h3, h4, .lede, .lead { font-family: var(--serif); font-weight: 400; }
 .apps li:first-child .app-image { aspect-ratio: auto; padding: 44px 40px 34px; background: var(--night); }
 .apps li:first-child .app-image img { height: auto; overflow: visible; }
 .app-text { max-width: 36em; color: var(--body); }
+.apps li:first-child .app-text { max-width: none; }
 
 /* ---- portfolio: experience ---- */
 .job { display: grid; grid-template-columns: 170px 1fr; gap: 12px 40px; padding: 32px 0; border-bottom: 1px solid var(--rule); }
