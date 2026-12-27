@@ -440,6 +440,11 @@ h1, h2, h3, h4, .lede, .lead { font-family: var(--serif); font-weight: 400; }
   .adapter-table .products :is(th, td) { border-top: 2px solid var(--blue); }
 }
 
+@container surface (min-width: 861px) and (max-width: 980px) {
+  .pipeline { grid-template-columns: repeat(4, 1fr); row-gap: 28px; }
+  .parts { grid-template-columns: repeat(2, 1fr); }
+}
+
 /* ---- phone ---- */
 @container surface (max-width: 860px) {
   .page { padding: 0 20px; }
