@@ -140,7 +140,7 @@ h1, h2, h3, h4, .lede, .lead { font-family: var(--serif); font-weight: 400; }
 .kio-head { padding: 40px 0 56px; }
 .kio-status { color: var(--teal-dark); }
 .kio-head h1 { max-width: 11em; margin: 10px 0 24px; font-size: clamp(40px, 6.6cqw, 80px); line-height: 1; letter-spacing: -0.035em; }
-.kio-head .lead { max-width: 34em; font-size: 24px; line-height: 1.42; }
+.kio-head .lead { font-size: 24px; line-height: 1.42; }
 .ask { display: grid; grid-template-columns: 7fr 5fr; margin-bottom: 96px; background: #fff; }
 .ask blockquote { margin: 0; padding: 52px 48px; font: 400 clamp(25px, 2.9cqw, 36px)/1.25 var(--serif); letter-spacing: -0.012em; text-wrap: pretty; }
 .answer { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 52px 40px; background: var(--deep); color: #fff; }
@@ -206,7 +206,7 @@ h1, h2, h3, h4, .lede, .lead { font-family: var(--serif); font-weight: 400; }
 .pipeline .by-code .who { color: var(--muted); }
 .pipeline h3 { margin: 2px 0 18px; font-size: 22px; }
 .pipeline .value { margin-bottom: 10px; font: 400 25px/1.15 var(--serif); letter-spacing: -0.01em; white-space: nowrap; }
-.note { max-width: 42em; margin-top: 36px; color: var(--body); }
+.note { margin-top: 36px; color: var(--body); }
 
 /* ---- KIO: quality ---- */
 .results { width: 100%; border-collapse: collapse; font-size: 18px; }
@@ -241,7 +241,7 @@ h1, h2, h3, h4, .lede, .lead { font-family: var(--serif); font-weight: 400; }
 .factory-head { padding: 36px 0 20px; }
 .factory-head .back { margin-bottom: 44px; }
 .factory-head h1 { font-size: clamp(50px, 9.4cqw, 132px); line-height: 0.94; letter-spacing: -0.045em; }
-.factory-head .lead { max-width: 36em; margin-top: 28px; font-size: clamp(21px, 2.2cqw, 28px); line-height: 1.42; color: #c9d1d9; }
+.factory-head .lead { margin-top: 28px; font-size: clamp(21px, 2.2cqw, 28px); line-height: 1.42; color: #c9d1d9; }
 .belt { margin: 44px 0 120px; }
 .belt img { width: 100%; height: auto; overflow: visible; }
 .belt ol { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 22px; text-align: center; color: var(--muted); }
@@ -249,7 +249,7 @@ h1, h2, h3, h4, .lede, .lead { font-family: var(--serif); font-weight: 400; }
 .statement { display: grid; grid-template-columns: 4fr 8fr; gap: 24px 64px; padding-bottom: 88px; }
 .statement.one-task { padding-bottom: 72px; }
 .statement .lead { font-size: clamp(23px, 2.5cqw, 33px); line-height: 1.32; text-wrap: pretty; }
-.statement p + p { max-width: 40em; margin-top: 22px; font-size: 18px; color: var(--body); }
+.statement p + p { margin-top: 22px; font-size: 18px; color: var(--body); }
 
 /* ---- Software Factory: principles ---- */
 .rules { display: grid; grid-template-columns: 200px 1fr; gap: 24px 56px; padding-bottom: 128px; }
@@ -271,7 +271,7 @@ h1, h2, h3, h4, .lede, .lead { font-family: var(--serif); font-weight: 400; }
 /* ---- Software Factory: pictures ---- */
 .shot { margin-bottom: 136px; }
 .shot img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 12px; }
-.shot figcaption { max-width: 46em; margin-top: 16px; color: var(--muted); }
+.shot figcaption { margin-top: 16px; color: var(--muted); }
 
 /* ---- Software Factory: state machine ---- */
 .path { padding-bottom: 136px; }
@@ -305,7 +305,6 @@ h1, h2, h3, h4, .lede, .lead { font-family: var(--serif); font-weight: 400; }
 /* ---- Software Factory: one task ---- */
 .station { display: grid; grid-template-columns: 4fr 7fr; gap: 32px 72px; align-items: center; padding-bottom: 128px; }
 .station.wide { grid-template-columns: 1fr; }
-.station.wide .prose { max-width: 44em; }
 .station.reversed { grid-template-columns: 7fr 5fr; }
 .station.reversed .prose { order: 2; }
 .paper { padding: 40px 44px 28px; background: var(--paper); color: #1a1d20; }
@@ -367,7 +366,7 @@ h1, h2, h3, h4, .lede, .lead { font-family: var(--serif); font-weight: 400; }
 .gate-row p { font-size: 15.5px; line-height: 1.5; color: var(--muted); }
 .gate-row .st { margin-top: 14px; font-size: 14px; }
 .gate-row .st b { display: block; font: 400 30px/1.2 var(--serif); color: var(--ink); }
-.gsrc { max-width: 60em; margin: 28px 12px 0; font-size: 14px; color: #8b96a2; }
+.gsrc { margin: 28px 12px 0; font-size: 14px; color: #8b96a2; }
 .atts { margin: 88px 0 96px; }
 .atts h4 { margin-bottom: 18px; font: 400 30px/1.15 var(--serif); }
 .gleg { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 28px; font-size: 15px; color: var(--muted); }
