@@ -36,4 +36,16 @@
     <xhtml:link rel="alternate" hreflang="pl" href="https://bialobrzeg.pl/pl/kio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bialobrzeg.pl/kio/"/>
   </url>
+  <url>
+    <loc>https://bialobrzeg.pl/gardeneroffarawaylands/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bialobrzeg.pl/gardeneroffarawaylands/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bialobrzeg.pl/pl/gardeneroffarawaylands/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bialobrzeg.pl/gardeneroffarawaylands/"/>
+  </url>
+  <url>
+    <loc>https://bialobrzeg.pl/pl/gardeneroffarawaylands/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bialobrzeg.pl/gardeneroffarawaylands/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://bialobrzeg.pl/pl/gardeneroffarawaylands/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bialobrzeg.pl/gardeneroffarawaylands/"/>
+  </url>
 </urlset>

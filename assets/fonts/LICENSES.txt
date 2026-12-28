@@ -3,5 +3,6 @@ Fonts in this directory are distributed under the SIL Open Font License 1.1
 
 - IBM Plex Sans — Copyright © 2017 IBM Corp. (Reserved Font Name "Plex")
 - Source Serif 4 — Copyright 2014–2021 Adobe (http://www.adobe.com/), with Reserved Font Name "Source"
+- Figtree — Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 
 Files are unmodified WOFF2 subsets (latin, latin-ext) as served by Google Fonts.
