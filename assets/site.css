@@ -74,14 +74,14 @@ h1, h2, h3, h4, .lede, .lead { font-family: var(--serif); font-weight: 400; }
 .top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
 .brand { display: flex; gap: 12px; align-items: center; color: var(--ink); text-decoration: none; font: 400 19px var(--serif); }
 .brand img { width: 34px; height: 28px; object-fit: contain; }
-.dark .brand img { background: #fff; padding: 3px; }
 .langs { display: flex; font-size: 15px; }
 .langs a { display: flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; color: var(--muted); text-decoration: none; }
 .langs a[aria-current] { color: var(--ink); font-weight: 600; text-decoration: underline 2px var(--teal); text-underline-offset: 6px; }
 .bottom { display: flex; justify-content: space-between; padding: 24px 0 40px; border-top: 1px solid var(--ink); }
 .dark .bottom { border-color: #272e37; }
 .dark .bottom > span { color: var(--muted); }
-.back { display: inline-block; margin-bottom: 56px; }
+.back { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--muted); text-decoration: none; }
+.back:hover { text-decoration: underline; text-underline-offset: 6px; }
 
 /* ---- portfolio: top of the page ---- */
 .hero { display: grid; grid-template-columns: 1fr auto; gap: 64px; align-items: end; padding: 56px 0 88px; }
@@ -240,7 +240,6 @@ h1, h2, h3, h4, .lede, .lead { font-family: var(--serif); font-weight: 400; }
 
 /* ---- Software Factory: opening, production line and statements ---- */
 .factory-head { padding: 36px 0 20px; }
-.factory-head .back { margin-bottom: 44px; }
 .factory-head h1 { font-size: clamp(50px, 9.4cqw, 132px); line-height: 0.94; letter-spacing: -0.045em; }
 .factory-head .lead { margin-top: 28px; font-size: clamp(21px, 2.2cqw, 28px); line-height: 1.42; color: #c9d1d9; }
 .belt { margin: 44px 0 120px; }
@@ -449,7 +448,6 @@ h1, h2, h3, h4, .lede, .lead { font-family: var(--serif); font-weight: 400; }
 /* ---- phone ---- */
 @container surface (max-width: 860px) {
   .page { padding: 0 20px; }
-  .back { margin-bottom: 28px; }
   .hero { grid-template-columns: 1fr; gap: 36px; padding: 28px 0 56px; }
   .hero img { grid-row: 1; width: 180px; height: 219px; padding: 7px; }
   .row { grid-template-columns: 1fr; padding-bottom: 56px; }
